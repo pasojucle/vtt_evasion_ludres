@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionFormHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Entity\MemberGardian;
 use App\Form\GardianType;
 use App\State\Gardian\Processor\GardianUpdateProcessor;
@@ -26,7 +26,7 @@ class GardianController extends AbstractController
         Request $request,
         GardianReadProvider $provider,
         MemberGardian $gardian,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle(
             $request,

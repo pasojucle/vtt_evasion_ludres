@@ -7,25 +7,30 @@ export default class extends Controller {
         console.log("nav toggle", this.containerTarget, this.triggerTarget)
         event.preventDefault();
         const nav = this.containerTarget;
-        nav.classList.toggle('nav-active');
-        const trigger = this.triggerTarget;
-        console.log("trigger", trigger)
-        trigger.classList.toggle('nav-hide');
-        
-        if (nav.classList.contains('nav-active')) {
+        const isActive = nav.classList.contains('-translate-x-full');
+
+        if (isActive) {
+           nav.classList.replace('-translate-x-full', 'translate-x-0'); 
             this.dispatch("hideNotifications", { 
                 prefix: "notifications",
             });
-            document.body.classList.add('overflow-hidden', 'touch-none');
+            this.lockScroll();
             return;
-        }
+        } 
+        
+        nav.classList.replace('translate-x-0', '-translate-x-full'); 
+
         this.releaseScroll();
     }
 
     hideNav() {
-        document.querySelector('nav').classList.remove('nav-active')
-        document.querySelector('.nav-bar .btn').classList.remove('nav-hide');
+        console.log("navbar hide", document.querySelector('nav'));
+        document.querySelector('nav').classList.replace('translate-x-0', '-translate-x-full')
         closeDropdown();
+    }
+
+    lockScroll() {
+        document.body.classList.add('overflow-hidden', 'touch-none');
     }
 
     releaseScroll() {

@@ -1,12 +1,7 @@
 <turbo-frame id="{{ view.id }}" class="block !mt-0">
     <div class="m-3">
         {% if view.items is empty %}
-            <div class="flex flex-col items-center justify-center p-2 text-slate-400">
-                <div class="mb-2 opacity-20">
-                    {{ ux_icon('lucide:circle-x', {class: 'size-8'}) }}
-                </div>
-                <p class="text-xs font-medium">Aucune données</p>
-            </div>
+            {% include "components/_empty.html.twig" with {icon: 'lucide:circle-x', message: 'Aucune données'} %}
         {% else %}
             <ul class="divide-y divide-border/50">
                 {% for item in view.items %}

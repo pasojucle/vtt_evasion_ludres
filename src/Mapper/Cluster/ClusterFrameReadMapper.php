@@ -98,7 +98,7 @@ class ClusterFrameReadMapper
                 value: (string) $availability['total'],
                 icon: $availability['enum']->getIcon(),
                 content: $content,
-                actions: [
+                addons: [
                     new LinkView(
                         url: $this->urlContextService->generateUrl('admin_bike_ride_framer_list', [
                             'bikeRide' => $bikeRide->getId(),

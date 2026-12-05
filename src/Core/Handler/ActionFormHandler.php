@@ -15,6 +15,7 @@ use App\Core\Contract\View\ComponentFormViewInterface;
 use App\Core\Dto\ActionPayload;
 use App\Core\Dto\FlashMessage;
 use App\Core\Dto\HandlerContext;
+use App\Core\Dto\JsonProcessorResult;
 use App\Core\Dto\RedirectProcessorResult;
 use App\Core\Dto\StreamDownloadProcessorResult;
 use App\Core\Dto\TurboStreamProcessorResult;
@@ -23,6 +24,7 @@ use Symfony\Component\Form\ClearableErrorsInterface;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -64,6 +66,7 @@ readonly class ActionFormHandler
         ], $provider->getFormOptions($formData, $context)));
 
         $form->handleRequest($request);
+
         if (!$request->isMethod('POST') || !$form->isSubmitted()) {
             return $this->renderFormView($provider, $formData, $context, $form);
         }
@@ -133,6 +136,7 @@ readonly class ActionFormHandler
 
             return new RedirectResponse($result->targetUrl, Response::HTTP_SEE_OTHER);
         }
+        dump($result, $provider);
 
         if ($result instanceof TurboStreamProcessorResult && $provider instanceof TurboStreamProviderInterface) {
             $flash = $result->messageKey ? new FlashMessage($result->flashType, $result->messageKey) : null;
@@ -155,6 +159,10 @@ readonly class ActionFormHandler
                 $provider->basename($data),
                 $provider->contentType(),
             );
+        }
+
+        if ($result instanceof JsonProcessorResult) {
+            return new JsonResponse($result->data);
         }
 
         throw new \LogicException(sprintf(

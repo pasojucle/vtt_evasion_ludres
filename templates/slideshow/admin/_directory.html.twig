@@ -1,0 +1,23 @@
+<div class="group relative flex flex-col overflow-hidden rounded-sm border border-slate-200 bg-white shadow-2xs transition duration-150 hover:-translate-y-0.5 hover:shadow-md">
+     <a 
+        href="{{ directory.url}}" 
+        class="absolute inset-0 z-10" 
+        title="Ouvrir le répertoire" 
+    >
+        <span class="sr-only">Ouvrir le répertoire</span>
+    </a>
+
+    <div class="relative aspect-4/3 w-full overflow-hidden bg-slate-300 flex items-center justify-center">
+        {{ ux_icon('lucide:folder', {class: "size-15 text-slate-100"}) }}
+        <div class="absolute top-2 right-2 z-20">
+            {% include directory.dropdown.template with {(directory.dropdown.name): directory.dropdown} %}
+        </div>
+    </div>
+
+    <div
+        class="name truncate bg-slate-100 px-3 py-2 text-xs font-medium upercase"
+        title="{{ directory.name }}"
+    >
+        {{ directory.name }}
+    </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="slideshow-element group relative flex flex-col overflow-hidden rounded-sm border border-slate-200 bg-white shadow-2xs transition duration-150 hover:-translate-y-0.5 hover:shadow-md">
+    <div class="slideshow-thumbnail relative aspect-4/3 w-full overflow-hidden bg-slate-100">
+        <img
+            src="{{ image.path }}"
+            alt="{{ image.filename }}"
+            loading="lazy"
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        >
+        <div class="absolute top-2 right-2 z-20 group-hover:bg-slate-100 rounded-full">
+            {% include image.dropdown.template with {(image.dropdown.name): image.dropdown} %}
+        </div>
+    </div>
+
+    <div
+        class="name truncate border-t border-slate-100 px-3 py-2 text-xs font-medium text-slate-700"
+        title="{{ image.filename }}"
+    >
+        {{ image.filename }}
+    </div>
+</div>

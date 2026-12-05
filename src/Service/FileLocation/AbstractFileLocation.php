@@ -20,7 +20,7 @@ abstract class AbstractFileLocation implements FileLocationInterface
     abstract public function getBaseDirectoryName(): string;
     abstract public function supports(string $className): bool;
 
-    public function getPath(UploadableInterface $media): ?string
+    public function getFilePath(UploadableInterface $media): ?string
     {
         if (null === $media->getFilename()) {
             return null;
@@ -29,7 +29,12 @@ abstract class AbstractFileLocation implements FileLocationInterface
         return $this->fileService->join($this->projectDir, 'data', $this->getBaseDirectoryName(), $media->getFilename());
     }
 
-    public function getDirectory(?UploadableInterface $media = null): string
+    public function getDirectoryPath(?UploadableInterface $media = null): string
+    {
+        return $this->fileService->join($this->projectDir, 'data', $this->getBaseDirectoryName());
+    }
+
+    public function getBaseDirectoryPath(): string
     {
         return $this->fileService->join($this->projectDir, 'data', $this->getBaseDirectoryName());
     }

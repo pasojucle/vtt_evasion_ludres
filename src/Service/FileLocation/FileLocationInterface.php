@@ -12,7 +12,11 @@ interface FileLocationInterface
 {
     public function supports(string $className): bool;
 
-    public function getPath(UploadableInterface $media): ?string;
+    public function getFilePath(UploadableInterface $media): ?string;
 
     public function getBaseDirectoryName(): string;
+    
+    public function getDirectoryPath(?UploadableInterface $media = null): string;
+
+    public function getBaseDirectoryPath(): string;
 }

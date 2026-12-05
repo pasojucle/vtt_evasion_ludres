@@ -19,7 +19,7 @@ class SkillCategoryUpdateProvider implements FormComponentProviderInterface
         $action = $data->getId() ? 'Modifier' : 'Ajouter';
         return new SheetView(
             title: 'Catégorie',
-            description: sprintf('%s une catégorie d\e compétence.', $action),
+            description: sprintf('%s une catégorie d\'e compétence.', $action),
             action: $action,
         );
     }

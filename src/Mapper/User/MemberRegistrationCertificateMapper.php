@@ -36,7 +36,6 @@ class MemberRegistrationCertificateMapper
         $pathName = $this->pdfService->makePdf($renderPdf, $filename, $dirName);
         try {
             if ($this->filesystem->exists($pathName)) {
-                dump($pathName);
                 readfile($pathName);
                 flush();
             }

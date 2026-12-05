@@ -10,7 +10,7 @@ use App\Dto\Enum\ColorVariant;
 readonly class WidgetView implements ComponentViewInterface
 {
     /**
-     * @param LinkView[] $actions
+     * @param ComponentViewInterface[] $addons
      */
     public function __construct(
         public string $title,
@@ -18,7 +18,7 @@ readonly class WidgetView implements ComponentViewInterface
         public string $content,
         public string $icon,
         public ColorVariant $variant = ColorVariant::DEFAULT,
-        public array $actions = [],
+        public array $addons = [],
     ) {
     }
 

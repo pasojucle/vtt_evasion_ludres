@@ -15,7 +15,7 @@
         {% endblock %}
     </head>
     <body 
-        class="bg-slate-50 text-slate-800 select-none min-h-screen overflow-x-hidden text-base font-display"
+        class="bg-slate-50 text-slate-800 select-none min-h-screen text-base font-display"
         data-controller="nav-sm context-collapse"
         data-action="collapse:opened->context-collapse#closeOthers dropdown:opened->context-collapse#closeOthers"
         data-context-collapse-collapse-outlet="[data-controller='collapse']"
@@ -31,7 +31,7 @@
         <div class="security" data-role="ROLE_USER"></div>
         {% include 'navigation/admin.html.twig' %}
         <main>
-            <section class="lg:pl-64 2xl:pl-80">
+            <section class="lg:pl-64 2xl:pl-80 mt-17.5 md:mt-0">
                 {% block body %}{% endblock %}
             </section>
             {% include "components/_dialog.html.twig" %}

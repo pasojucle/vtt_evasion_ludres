@@ -49,7 +49,7 @@ class PassportPhotoMapper
 
     private function fileLocation(?string $filename): array
     {
-        $directoy = $this->identityFileLocation->getDirectory();
+        $directoy = $this->identityFileLocation->getDirectoryPath();
         $path = $this->fileService->join($directoy, $filename);
 
         if ($this->filesystem->exists($path)) {

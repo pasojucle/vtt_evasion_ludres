@@ -48,7 +48,7 @@ class RegistrationStepDtoTransformer
             $filename = $registrationStep->getFilename();
             $registrationStepDto->pdfFilename = $filename;
             $registrationStepDto->pdfRelativePath = ($filename) ? $this->projectDir->dir('', 'files', $filename) : null;
-            $registrationStepDto->pdfPath = ($filename) ? $this->location->getPath($registrationStep) : null;
+            $registrationStepDto->pdfPath = ($filename) ? $this->location->getFilePath($registrationStep) : null;
             $registrationStepDto->yearlyDisplayMode = $registrationStep->getYearlyDisplayMode();
         }
 

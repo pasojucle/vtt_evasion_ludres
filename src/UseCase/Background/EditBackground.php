@@ -62,7 +62,7 @@ class EditBackground
                 $size['positions'],
                 $size['outputWidth'],
                 $size['outputHeight'],
-                $this->resolver->getDirectory($background),
+                $this->resolver->getDirectoryPath($background),
                 $size['outputDir']
             );
         }
@@ -92,7 +92,7 @@ class EditBackground
         $outputPath = $this->fileService->join($outputPathDir, $filename);
         imagecopyresampled($imageBlack, $imageSrc, 0, 0, (int) round($positions['positionX']), (int) round($positions['positionY']), (int) round($originWidth * $ratio), (int) round($originHeight * $ratio), $originWidth, $originHeight);
 
-        if (!$imageBlack = $this->uploadService->imageRotate($inputPath, $imageBlack)) {
+        if (!$imageBlack = $this->uploadService->imageRotate($inputPath, $imageBlack, $type)) {
             return false;
         }
 

@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace App\State\SecondHand\Provider;
 
+use App\Core\Contract\Provider\ComponentProviderInterface;
+use App\Core\Dto\HandlerContext;
 use App\Dto\View\SecondHand\SecondHandDetailView;
 use App\Entity\SecondHand;
 use App\Entity\SecondHandImage;
 use App\Mapper\SecondHand\SecondHandDetailMapper;
 use App\Service\FileLocation\SecondHandFileLocation;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-class SecondHandDetailProvider
+/**
+ * @implements ComponentProviderInterface<SecondHand>
+ */
+class SecondHandDetailProvider implements ComponentProviderInterface
 {
     public function __construct(
         private SecondHandDetailMapper $mapper,
@@ -21,19 +25,18 @@ class SecondHandDetailProvider
     ) {
     }
 
-    public function getDetailView(SecondHand $secondHand, string $currentRoute, ?string $listRoute): SecondHandDetailView
+    public function getView(object $data, ?HandlerContext $context = null): SecondHandDetailView
     {
         $directory = $this->location->getBaseDirectoryName();
 
         return $this->mapper->mapToView(
-            $secondHand,
-            $this->resolveImages($secondHand, $directory),
+            $data,
+            $this->resolveImages($data, $directory),
             $this->urlGenerator->generate('get_data_file', [
                 'directory' => 'default',
                 'filename' => 'camera.jpg'
             ]),
-            $currentRoute,
-            $listRoute,
+            $context,
         );
     }
 

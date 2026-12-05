@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\SlideshowDirectoryRepository;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -22,7 +23,7 @@ class SlideshowDirectory
     private Collection $slideshowImages;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $ceratedAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     public function __construct()
     {
@@ -76,14 +77,14 @@ class SlideshowDirectory
         return $this;
     }
 
-    public function getCeratedAt(): ?\DateTimeImmutable
+    public function getCreatedAt(): ?DateTimeImmutable
     {
-        return $this->ceratedAt;
+        return $this->createdAt;
     }
 
-    public function setCeratedAt(\DateTimeImmutable $ceratedAt): static
+    public function setCreatedAt(DateTimeImmutable $createdAt): static
     {
-        $this->ceratedAt = $ceratedAt;
+        $this->createdAt = $createdAt;
 
         return $this;
     }

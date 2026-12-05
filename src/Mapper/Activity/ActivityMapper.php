@@ -48,10 +48,10 @@ class ActivityMapper
             isDeleted: $entity->isDeleted(),
             url: new ListItemUrlView(
                 $this->urlContextService->generateUrl(
-                        "admin_cluster_list_activity",
-                        ['bikeRide' => $entity->getId()],
-                        $targetUrl
-                    )
+                    "admin_cluster_list_activity",
+                    ['bikeRide' => $entity->getId()],
+                    $targetUrl
+                )
             ),
             gridTemplateContent: 'grid-cols-1 lg:grid-cols-[2fr_1fr]',
             gridTemplateLabels: 'grid-cols-[80px_auto]',

@@ -1,67 +1,63 @@
-{% extends 'base.html.twig' %}
+{% extends 'base_admin.html.twig' %}
 
 {% block title %}Gestion du diaporma{% endblock %}
 
 {% block body %}
- <div class="wrapper">
-    <div class="wrapper-title">
-        <h1 class="font-bold text-3xl">Diaporama</h1>
-        {% include 'components/dropdown_settings.html.twig' %}
-    </div>
-    <div class="wrapper-body">
-        <div class="d-flex align-items-center gap-2">
-            <a class="btn btn-primary mb-20" href="{{ path('admin_slideshow_directory_add') }}" title="Ajouter un répertoire" data-turbo-frame="modal_content">Ajouter un répertoire</a>
-            <div id="slideshow-space" class="ms-auto  mb-20 gap-2">
-                <turbo-frame id="directory_size" src="{{ path('admin_slideshow_directory_size') }}">
-                    <p>Calcul de l'espace disque...</p>
-                </turbo-frame>
-            </div>
+<div class="p-4 lg:p-6" data-controller="upload-file">
+    {{ form_start(form) }}
+    <div class="flex gap-2 mb-8">
+        <div>
+            <h1 class="font-bold text-3xl">{{ view.title }}</h1>
+            <div class="text-muted mt-1">{{ view.description }}</div>
         </div>
-
-        <div class="slideshow-toolbar">
-            <div>
-                <a href="{{ path('admin_slideshow_list') }}"><i class="fa-solid fa-house"></i> home/</a>
-                {% if directory is not null %}<a href="{{ path('admin_slideshow_list', {'directory': directory.id}) }}">{{ directory.name }}</a>{% endif %}
-            </div>
-            {% if directory is not null %}
-                <div>{{'slideshow.files'|trans({'%count%': images|length}) }}</div>
-            {% endif %}
-            <div class="tools">
-                <progress id="progress-bar" class="d-none" max=100 value=0></progress>
-                <div id="slideshow-error" class="d-none"></div>
-                {% if directory %}
-                    <button class="btn btn-secondary" type="button"><i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i> Télécharger</button>
+        <div class="ml-auto">
+            <div class="flex flex-col lg:flex-row items-center rounded-sm divide-y lg:divide-y-0 lg:divide-x divide-white">
+                {% if view.dropdown is not null %}
+                    {% include view.dropdown.template with {(view.dropdown.name): view.dropdown} %}
                 {% endif %}
             </div>
         </div>
-        <div is="my-uploadfile">
-            {{ form_start(form)}}
-            <div class="slideshow-list drop-area {% if directory %}drop-area-enabled{% else %}drop-area-disabled{% endif %}">
-                {% for directory in directories %}
-                    <div class="slideshow-element" >
-                        <a href="{{ path('admin_slideshow_list', {'directory': directory.id}) }}">
-                            <i class="fa-solid fa-folder"></i>
-                        </a>
-                        <a class="name" href="{{ path('admin_slideshow_directory_edit', {'directory': directory.id}) }}" title="Mofifier un répertoire" data-turbo-frame="modal_content">
-                            {{ directory.name }}
-                        </a>
-                        <a class="btn-delete" href="{{ path('admin_slideshow_directory_delete', {'directory': directory.id}) }}" title="Supprimer un répertoire" data-turbo-frame="modal_content"><i class="fa-solid fa-circle-xmark"></i></a>
-                    </div>
-                {% endfor %}
-                {% for image in images %}
-                    <div class="slideshow-element">
-                        <div class="slideshow-thumbnail">
-                            <img src="{{ image.url }}" alt="">
-                            <a class="btn-delete" href="{{ path('admin_slideshow_image_delete', {'image': image.id}) }}" title="Supprimer une image" data-turbo-frame="modal_content"><i class="fa-solid fa-circle-xmark"></i></a>
-                        </div>
-                        <div class="name">{{ image.name }}</div>
-                    </div>  
-                {% endfor %}
-            </div>
-            {{ form_row(form.uploadFile)}}
-            {{ form_end(form)}}
+    </div>
+    <div id="slideshow-widgets-{{ view.id }}" class="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-4 mb-4">
+        {% for widget in view.widgets %}   
+            {% include widget.template with {(widget.name): widget} %}
+        {% endfor %}
+    </div>
+
+    <div class="rounded-sm bg-white border border-border">
+        <div class="px-4 bg-slate-300 flex items-center h-8">
+            <nav aria-label="Fil d'Ariane" class="flex-1 flex flex-row items-center gap-1.5 text-foreground/60 ">
+                <a
+                    href="/admin/diaporama"
+                    class="inline-flex items-center gap-1.5 font-medium transition hover:text-foreground"
+                >
+                    <div>{{ ux_icon("lucide:home", {class:"h-4 w-4 text-slate-400"}) }}</div>
+                
+                    <span>home</span>
+                </a>
+                {% if view.directory %}
+                    <div>{{ ux_icon("lucide:chevron-right", {class:"h-4 w-4 text-slate-400"}) }}</div>
+                    <a
+                        href="{{ view.directory.url }}"
+                        class="font-semibold  transition hover:text-foreground"
+                    >
+                        {{ view.directory.label }}
+                    </a>
+                {% endif %}
+                
+
+            </nav>
+        </div>
+        <div 
+            id="slideshow-drop-zone-{{ view.id }}"
+            class="grid grid-cols-2 gap-4 p-4 transition sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 2xl:p-6"
+        >
+            {% include "slideshow/admin/_drop_zone.html.twig" %}
         </div>
     </div>
-</div>
 
+
+    {{ form_row(form.uploadFile) }}
+    {{ form_end(form) }}
+</div>
 {% endblock %}

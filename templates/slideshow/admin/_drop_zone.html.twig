@@ -1,0 +1,9 @@
+{% if view.dropZone %}
+    {% include "slideshow/admin/_add_card.html.twig" %}
+{% endif %}
+{% for directory in view.directories %}
+    {% include directory.template with {(directory.name): directory} %}
+{% endfor %}
+{% for image in view.images %}
+    {% include image.template with {(image.name): image} %}
+{% endfor %}

@@ -78,7 +78,7 @@ class MigrateLocationFilesCommand extends Command
             $io->error('Impossible de trouver le répertoire cible via le FileLocationResolver.');
             return false;
         }
-        $newDir = $location->getDirectory();
+        $newDir = $location->getDirectoryPath();
 
         if (!$this->filesystem->exists($oldDir)) {
             $io->warning(sprintf('Le dossier source "%s" n’existe pas ou a déjà été migré.', $oldDir));

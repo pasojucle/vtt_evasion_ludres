@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionFormHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Entity\Licence;
 use App\Form\Admin\LicenceAuthorizationsType;
 use App\State\LicenceAuthorization\Processor\LicenceAuthorizationsUpdateProcessor;
@@ -26,7 +26,7 @@ class LicenceAuthorizationController extends AbstractController
         Request $request,
         LicenceAuthorizationsReadProvider $provider,
         Licence $licence,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle(
             $request,

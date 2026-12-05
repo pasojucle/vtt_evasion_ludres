@@ -2,12 +2,6 @@
 
 {% set spaces_classes = link.label ? '' : 'p-2' %}
 
-{% set size_classes = {
-    (enum('App\\Dto\\Enum\\Size').SM.value): 'px-2 py-1',
-    (enum('App\\Dto\\Enum\\Size').MD.value): 'px-3 py-2',
-    (enum('App\\Dto\\Enum\\Size').LG.value): 'px-3 py-2 font-semibold',
-    (enum('App\\Dto\\Enum\\Size').ICON.value): 'p-2',
-} %}
 {% set align_class = link.variant.value == 'dropdown' ? 'justify-start' : 'justify-center' %}
 
 {% import "components/_macros.html.twig" as utils %}
@@ -20,7 +14,7 @@
 >
     <div class="flex {{ align_class }}">
         <div 
-            class="flex items-center gap-2 {{ size_classes[link.size.value] ?? size_classes.sm }}"
+            class="flex items-center gap-2 {{ utils.size_classes(link.size.value) }}"
             title="{{ link.title }}"
         >
             {% if link.icon %}{{ ux_icon(link.icon) }}{% endif %}

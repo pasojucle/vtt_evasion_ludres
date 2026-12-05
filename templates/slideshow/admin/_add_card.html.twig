@@ -1,0 +1,19 @@
+<label
+    for="upload_file_uploadFile"
+    class="group flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-slate-300 bg-slate-50/70 p-4 text-center transition hover:border-blue-500 hover:bg-blue-50/60"
+>
+    <div class="mb-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-500 shadow-2xs ring-1 ring-slate-200 transition group-hover:scale-105 group-hover:text-blue-600 group-hover:ring-blue-200">
+        {{ ux_icon('lucide:image-plus', {class:"h-5 w-5"}) }}
+    </div>
+    <span class="text-sm font-medium text-slate-700 group-hover:text-blue-700">Ajouter des photos</span>
+    <span class="mt-1 text-xs text-slate-400">Glisser-déposer · Max 64 Mo</span>            
+    <div class="flex items-center gap-3">
+        <progress
+            data-upload-file-target="progressBar"
+            max="100"
+            value="0"
+            class="hidden h-2 w-32 overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:bg-blue-600"
+        ></progress>
+        <div data-upload-file-target="errorMessage" class="hidden text-xs font-medium text-red-600"></div>
+    </div>
+</label>

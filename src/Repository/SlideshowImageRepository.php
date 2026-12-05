@@ -91,6 +91,18 @@ class SlideshowImageRepository extends ServiceEntityRepository implements Slides
        ;
     }
 
+
+    public function getTotal(): int
+    {
+        return $this->createQueryBuilder('i')
+            ->select((new Expr())->count('i.id'))
+            ->join('i.directory', 'd')
+            ->orderBy('d.id', 'DESC')
+            ->getQuery()
+            ->getSingleScalarResult()
+       ;
+    }
+
     /**
      * @return SlideshowImage[] Returns an array of SlideshowImage objects
      */

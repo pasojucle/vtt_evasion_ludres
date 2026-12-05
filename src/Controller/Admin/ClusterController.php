@@ -7,7 +7,7 @@ namespace App\Controller\Admin;
 use App\Core\Handler\ActionDirectHandler;
 use App\Core\Handler\ActionExportHandler;
 use App\Core\Handler\ActionFormHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Dto\DtoTransformer\BikeRideDtoTransformer;
 use App\Entity\BikeRide;
 use App\Entity\Cluster;
@@ -42,7 +42,7 @@ class ClusterController extends AbstractController
         Request $request,
         ClustersActivityReadProvider $provider,
         BikeRide $bikeRide,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle($request, $provider, $bikeRide);
     }
@@ -152,7 +152,7 @@ class ClusterController extends AbstractController
         Request $request,
         ClusterReadProvider $provider,
         Cluster $cluster,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle($request, $provider, $cluster);
     }
@@ -163,7 +163,7 @@ class ClusterController extends AbstractController
         Request $request,
         ClusterFrameReadProvider $provider,
         Cluster $cluster,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle($request, $provider, $cluster);
     }

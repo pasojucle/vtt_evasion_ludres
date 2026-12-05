@@ -1,0 +1,15 @@
+{% set color_classes = {
+    (enum('App\\Dto\\Enum\\ColorVariant').SUCCESS.value): '[&::-webkit-progress-value]:bg-success [&::-moz-progress-bar]:bg-success',
+    (enum('App\\Dto\\Enum\\ColorVariant').WARNING.value): '[&::-webkit-progress-value]:bg-warning [&::-moz-progress-bar]:bg-warning',
+    (enum('App\\Dto\\Enum\\ColorVariant').DESTRUCTIVE.value): '[&::-webkit-progress-value]:bg-destrictive [&::-moz-progress-bar]:bg-destrictive',
+} %}
+
+
+<div class="h-2 w-28 overflow-hidden rounded-full bg-slate-100">
+    <progress
+        id="slideshow-usage"
+        max="100"
+        value="{{ disk_usage.value }}"
+        class="block h-full w-full appearance-none [&::-webkit-progress-bar]:bg-slate-100 [&::-webkit-progress-value]:rounded-full {{ color_classes[disk_usage.variant.value]}}"
+    ></progress>
+</div>

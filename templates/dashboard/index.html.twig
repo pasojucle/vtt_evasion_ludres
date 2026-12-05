@@ -19,7 +19,7 @@
                 </div>
             </turbo-frame>
             {% for bikeRide in widgets.bikeRides %}
-                <div class="flex flex-1 min-w-80 bg-slate-100">
+                <div class="flex flex-1 min-w-80 bg-white">
                     <a 
                         href="{{ path('admin_cluster_list_activity', {'bikeRide': bikeRide.id})}}" 
                         class="w-full rounded-md border border-border"
@@ -62,7 +62,7 @@
                 </div>
             {% endfor %}
             {% for participation in widgets.participations %}
-                <div class="flex-1 min-w-80 rounded-md border border-border bg-slate-100">
+                <div class="flex-1 min-w-80 rounded-md border border-border bg-white">
                     <div class="bg-slate-300 flex items-center justify-center h-8 text-xs font-semibold uppercase">
                         <h2>{{ participation.title }}</h2>
                     </div>
@@ -81,7 +81,7 @@
                 </div>
             {% endfor %}
             {% for list in widgets.lists %}
-            <div class="flex-1 min-w-80 rounded-md border border-border bg-slate-100">
+            <div class="flex-1 min-w-80 rounded-md border border-border bg-white">
                 <a href="{{ list.url }}">
                     <div class="bg-slate-300 flex items-center justify-center h-8 text-xs font-semibold uppercase">
                         <h2>{{ list.title }}</h2>

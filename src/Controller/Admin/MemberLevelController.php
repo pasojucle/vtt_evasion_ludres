@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionFormHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Entity\Member;
 use App\Form\Admin\MemberLevelType;
 use App\State\MemberLevel\Processor\MemberLevelUpdateProcessor;
@@ -26,7 +26,7 @@ class MemberLevelController extends AbstractController
         Request $request,
         MemberLevelReadProvider $provider,
         Member $member,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle(
             $request,

@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace App\Mapper\SecondHand;
 
+use App\Core\Dto\HandlerContext;
 use App\Dto\Enum\ColorVariant;
+use App\Dto\Enum\DropdownVariant;
+use App\Dto\Enum\RoundedVariant;
 use App\Dto\Enum\Size;
 use App\Dto\View\BadgeView;
+use App\Dto\View\DropdownView;
 use App\Dto\View\HtmlAttributeView;
 use App\Dto\View\LinkView;
 use App\Dto\View\SecondHand\SecondHandDetailView;
@@ -26,8 +30,9 @@ class SecondHandDetailMapper
     ) {
     }
 
-    public function mapToView(SecondHand $secondHand, array $images, string $defaultImage, string $currentRoute, ?string $listRoute): SecondHandDetailView
+    public function mapToView(SecondHand $secondHand, array $images, string $defaultImage, HandlerContext $context): SecondHandDetailView
     {
+        $currentRoute = $context->route;
         $targetUrl = $this->urlContextService->generateTargetUrl($currentRoute, ['secondHand' => $secondHand->getId()]);
 
         $identity = $secondHand->getMember()->getIdentity();
@@ -56,26 +61,45 @@ class SecondHandDetailMapper
             sellerName: $identity->getFullName(),
             sellerEmail: $identity->getEmail(),
             sellerPhone: $identity->getMobile(),
-            buttonEdit: new LinkView(
-                url: $this->urlContextService->generateUrl('admin_second_hand_edit', [
-                    'secondHand' => $secondHand->getId(),
-                ], $targetUrl),
-                label: 'Modifier',
-                icon: 'lucide:pencil'
-            ),
-            buttonDelete: new LinkView(
-                url: $this->urlContextService->generateUrl('admin_second_hand_delete', [
-                    'secondHand' => $secondHand->getId(),
-                ], $listRoute),
-                variant: ColorVariant::DESTRUCTIVE,
-                label: 'Supprimer',
-                icon: 'lucide:delete',
-                htmlAttributes: [
-                    new HtmlAttributeView('data-turbo-frame', LinkView::MODAL_CONTENT),
-                    new HtmlAttributeView('data-action', 'click->dropdown#close'),
-                ],
+            dropdown: $this->dropdown($secondHand, $targetUrl, $context->encodedFallback),
+            fallback:  new LinkView(
+                url: $this->urlContextService->decodeUrl($context->encodedFallback),
+                variant: ColorVariant::GOST,
+                icon: 'lucide:chevron-left',
+                size: Size::SM,
+                label: 'Retour',
             ),
             buttonValidate: $this->buttonValidate($secondHand),
+        );
+    }
+
+    private function dropdown(SecondHand $secondHand, string $targetUrl, string $fallback): DropdownView
+    {
+        return new DropdownView(
+            variant: DropdownVariant::BUTTON,
+            rounded: RoundedVariant::ROUNDED,
+            menuItems: [
+                new LinkView(
+                    url: $this->urlContextService->generateUrl('admin_second_hand_edit', [
+                        'secondHand' => $secondHand->getId(),
+                    ], $targetUrl),
+                    variant: ColorVariant::DROPDOWN,
+                    label: 'Modifier',
+                    icon: 'lucide:pencil'
+                ),
+                new LinkView(
+                    url: $this->urlContextService->generateUrl('admin_second_hand_delete', [
+                        'secondHand' => $secondHand->getId(),
+                    ], $fallback),
+                    variant: ColorVariant::DROPDOWN,
+                    label: 'Supprimer',
+                    icon: 'lucide:delete',
+                    htmlAttributes: [
+                        new HtmlAttributeView('data-turbo-frame', LinkView::MODAL_CONTENT),
+                        new HtmlAttributeView('data-action', 'click->dropdown#close'),
+                    ],
+                ),
+            ]
         );
     }
 

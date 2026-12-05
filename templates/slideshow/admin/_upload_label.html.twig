@@ -1,0 +1,18 @@
+{% set base_classes = 'block transition flex gap-2' %}
+
+{% import "components/_macros.html.twig" as utils %}
+
+{% set input_name = '' %}
+{% for child in form.children %}
+    {% if 'file' in child.vars.block_prefixes %}
+        {% set input_name = child.vars.id %}
+    {% endif %}
+{% endfor %}
+
+<label
+    for="{{ input_name }}"
+    class="{{ base_classes }}  {{ utils.rounded_class(upload.rounded.value) }} {{ utils.color_class(upload.variant.value) }} {{ utils.size_classes(upload.size.value) }} hover:cursor-pointer"
+>
+    <div>{{ux_icon(upload.icon, {class: "h-4 w-4"}) }}</div>
+    <span>{{ upload.label }}</span>
+</label>

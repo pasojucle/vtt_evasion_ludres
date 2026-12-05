@@ -36,3 +36,13 @@
         (enum('App\\Dto\\Enum\\DialogType').DEFAULT.value): 'bg-slate-200 text-primary',
     } %}
 {% endmacro %}
+
+{% macro size_classes(variant) %}
+    {% set classes = {
+        (enum('App\\Dto\\Enum\\Size').SM.value): 'px-2 py-1',
+        (enum('App\\Dto\\Enum\\Size').MD.value): 'px-3 py-2',
+        (enum('App\\Dto\\Enum\\Size').LG.value): 'px-3 py-2 font-semibold',
+        (enum('App\\Dto\\Enum\\Size').ICON.value): 'p-2',
+    } %}
+    {{ classes[variant] ?? classes.sm }}
+{% endmacro %}

@@ -7,7 +7,7 @@ namespace App\Service;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-class SlideshowService
+class SlideshowDiskSpace
 {
     public function __construct(
         private readonly ProjectDirService $projectDir,
@@ -16,7 +16,7 @@ class SlideshowService
     ) {
     }
 
-    public function getSize(): int
+    public function getUsage(): int
     {
         $finder = new Finder();
         
@@ -37,20 +37,6 @@ class SlideshowService
 
     public function isFull(): bool
     {
-        return $this->fileService->humanToBytes($this->getMaxSize()) <= $this->getSize();
-    }
-
-    public function getSpace(): array
-    {
-        $size = $this->getSize();
-        $maxHuman = $this->getMaxSize();
-        $max = $this->fileService->humanToBytes($maxHuman);
-        $value = round($size / $max * 100, 1);
-
-        return [
-            'text' => sprintf('%s libres sur %s', $this->fileService->bytesToHuman($max - $size), $maxHuman),
-            'value' => $value,
-            'color' => ($value < 85) ? 'progress-success' : 'progress-danger',
-        ];
+        return $this->fileService->humanToBytes($this->getMaxSize()) <= $this->getUsage();
     }
 }

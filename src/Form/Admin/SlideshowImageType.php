@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Form;
+namespace App\Form\Admin;
 
-use App\Entity\SlideshowDirectory;
+use App\Dto\Payload\SlideshowImagePayload;
 use App\Service\UploadService;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
 
-class UploadFileType extends AbstractType
+class SlideshowImageType extends AbstractType
 {
     public function __construct(
         private UploadService $uploadService
@@ -28,7 +29,8 @@ class UploadFileType extends AbstractType
                     'accept' => '.bmp,.jpeg,.jpg,.png',
                     'data-max-size' => $maxSize['toBytes'],
                     'data-max-size-value' => $maxSize['value'],
-                    'class' => 'drop-zone',
+                    'data-upload-file-target' => 'input',
+                    'class' => 'hidden',
                 ],
                 'constraints' => [
                     new File([
@@ -41,10 +43,13 @@ class UploadFileType extends AbstractType
                         'mimeTypesMessage' => 'Format image bmp, jpeg ou png autorisé',
                     ]),
                 ],
-            ])
-            ->add('directory', HiddenEntityType::class, [
-                'class' => SlideshowDirectory::class,
-            ])
-            ;
+            ]);
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => SlideshowImagePayload::class,
+        ]);
     }
 }

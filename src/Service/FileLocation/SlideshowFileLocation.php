@@ -19,7 +19,7 @@ class SlideshowFileLocation extends AbstractFileLocation
         return 'slideshow';
     }
 
-    public function getPath(UploadableInterface $media): ?string
+    public function getFilePath(UploadableInterface $media): ?string
     {
         /** @var SlideshowImage $media */
         if (null === $media->getFilename()) {
@@ -40,14 +40,24 @@ class SlideshowFileLocation extends AbstractFileLocation
         );
     }
 
-    public function getDirectory(?UploadableInterface $media = null): string
+    public function getDirectoryPath(?UploadableInterface $media = null): string
     {
+        
         /** @var ?SlideshowImage $media */
         return $this->fileService->join(
             $this->projectDir,
             'data',
             $this->getBaseDirectoryName(),
             (string) ($media?->getDirectory()->getId() ?? 'tmp')
+        );
+    }
+
+    public function getBaseDirectoryPath(): string
+    {
+        return $this->fileService->join(
+            $this->projectDir,
+            'data',
+            $this->getBaseDirectoryName(),
         );
     }
 }

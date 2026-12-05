@@ -9,7 +9,6 @@ use App\Repository\Interface\SlideshowDirectoryRepositoryInterface;
 use App\Repository\Interface\SlideshowImageRepositoryInterface;
 use App\Service\FileLocation\SlideshowFileLocation;
 use App\Service\FileService;
-use App\Service\OrderByService;
 use Symfony\Component\Filesystem\Filesystem;
 
 class DeleteSlideshowDirectory
@@ -17,7 +16,6 @@ class DeleteSlideshowDirectory
     public function __construct(
         private SlideshowDirectoryRepositoryInterface $slideShowDirectoryRepository,
         private SlideshowImageRepositoryInterface $slideShowImageRepository,
-        private OrderByService $orderByService,
         private SlideshowFileLocation $location,
         private FileService $fileService,
     ) {
@@ -33,11 +31,8 @@ class DeleteSlideshowDirectory
         $this->slideShowDirectoryRepository->remove($slideShowDirectory);
 
         $filesystem = new Filesystem();
-        $filesystem->remove($this->fileService->join($this->location->getDirectory(), (string) $id));
+        $filesystem->remove($this->fileService->join($this->location->getDirectoryPath(), (string) $id));
 
-        $slideShowDirectorys = $this->slideShowDirectoryRepository->findAllAsc();
-        $this->orderByService->resetOrders($slideShowDirectorys);
-        
         $this->slideShowDirectoryRepository->remove($slideShowDirectory);
     }
 }

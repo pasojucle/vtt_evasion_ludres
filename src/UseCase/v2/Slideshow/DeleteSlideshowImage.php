@@ -27,6 +27,6 @@ class DeleteSlideshowImage
         $this->slideShowImageRepository->remove($sideShowImage);
 
         $filesystem = new Filesystem();
-        $filesystem->remove($this->fileService->join($this->location->getDirectory(), (string) $id, $filename));
+        $filesystem->remove($this->fileService->join($this->location->getDirectoryPath(), (string) $id, $filename));
     }
 }

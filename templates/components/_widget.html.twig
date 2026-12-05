@@ -1,17 +1,17 @@
 {% set color_classes = {
-    (enum('App\\Dto\\Enum\\ColorVariant').SUCCESS.value): 'text-success bg-success/20',
-    (enum('App\\Dto\\Enum\\ColorVariant').WARNING.value): 'text-warning bg-warning/20',
-    (enum('App\\Dto\\Enum\\ColorVariant').DESTRUCTIVE.value): 'text-destructive bg-destructive/20',
-    (enum('App\\Dto\\Enum\\ColorVariant').ACCENT.value): 'text-accent bg-accent/20',
+    (enum('App\\Dto\\Enum\\ColorVariant').SUCCESS.value): 'text-success',
+    (enum('App\\Dto\\Enum\\ColorVariant').WARNING.value): 'text-warning',
+    (enum('App\\Dto\\Enum\\ColorVariant').DESTRUCTIVE.value): 'text-destructive',
+    (enum('App\\Dto\\Enum\\ColorVariant').ACCENT.value): 'text-accent',
     (enum('App\\Dto\\Enum\\ColorVariant').DEFAULT.value): 'text-foreground',
-    (enum('App\\Dto\\Enum\\ColorVariant').SKI.value): 'text-sky-700 bg-sky-200',
-    (enum('App\\Dto\\Enum\\ColorVariant').PINK.value): 'text-pink-700 bg-pink-200',
-    (enum('App\\Dto\\Enum\\ColorVariant').AMBER.value): 'text-amber-700 bg-amber-200',
-    (enum('App\\Dto\\Enum\\ColorVariant').INDIGO.value): 'text-indigo-700 bg-indigo-300',
-    (enum('App\\Dto\\Enum\\ColorVariant').YELLOW.value): 'text-yellow-400 bg-yellow-100',
+    (enum('App\\Dto\\Enum\\ColorVariant').SKI.value): 'text-sky-700',
+    (enum('App\\Dto\\Enum\\ColorVariant').PINK.value): 'text-pink-700',
+    (enum('App\\Dto\\Enum\\ColorVariant').AMBER.value): 'text-amber-700',
+    (enum('App\\Dto\\Enum\\ColorVariant').INDIGO.value): 'text-indigo-700',
+    (enum('App\\Dto\\Enum\\ColorVariant').YELLOW.value): 'text-yellow-400',
 } %}
 
-<div class="border border-border rounded-lg p-2.5 bg-slate-50">
+<div class="border border-border rounded-lg p-2.5 bg-white">
     <div class="flex items-center justify-between mb-1">
         <span class="text-xs font-semibold uppercase tracking-wider text-muted">{{ widget.title }}</span>
         <span class="text-muted">{{ ux_icon(widget.icon, {class: 'size-4'}) }}</span>
@@ -25,8 +25,8 @@
             <span class="text-xs text-muted truncate">{{ widget.content }}</span>
         </div>
         <div class="shrink-0 flex gap-2">
-            {% for action in widget.actions %}
-                {% include action.template with {(action.name): action} %}
+            {% for addon in widget.addons %}
+                {% include addon.template with {(addon.name): addon} %}
             {% endfor %}
         </div>
     </div>

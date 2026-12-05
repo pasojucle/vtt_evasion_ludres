@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionFormHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Entity\Health;
 use App\Form\Admin\HealthType;
 use App\State\Health\Processor\HealthUpdateProcessor;
@@ -26,7 +26,7 @@ class HealthController extends AbstractController
         Request $request,
         HealthReadProvider $provider,
         Health $health,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle(
             $request,

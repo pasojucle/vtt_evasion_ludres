@@ -6,7 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionDirectHandler;
 use App\Core\Handler\AutocompleteHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Core\Handler\JsonHandler;
 use App\Core\Handler\ListExportHandler;
 use App\Core\Handler\ListPaginatedHandler;
@@ -80,7 +80,7 @@ class UserController extends AbstractController
         User $user,
         Request $request,
         UserReadProvider $provider,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle($request, $provider, $user);
     }

@@ -6,7 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionDialogHandler;
 use App\Core\Handler\ActionFormHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Entity\BikeRide;
 use App\Entity\Summary;
 use App\Form\Admin\SummaryType;
@@ -31,7 +31,7 @@ class SummaryController extends AbstractController
         Request $request,
         SummaryReadProvider $provider,
         BikeRide $bikeRide,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle(
             $request,

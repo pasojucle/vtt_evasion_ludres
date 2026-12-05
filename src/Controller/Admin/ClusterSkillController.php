@@ -6,7 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionDirectHandler;
 use App\Core\Handler\ActionFormHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Dto\Payload\ClusterSkillAddPayload;
 use App\Dto\Payload\MemberSkillAddEvaluationPayload;
 use App\Dto\Payload\MemberSkillEvaluationPayload;
@@ -50,7 +50,7 @@ class ClusterSkillController extends AbstractController
         Request $request,
         ClusterSkillReadProvider $provider,
         Cluster $cluster,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle($request, $provider, $cluster);
     }

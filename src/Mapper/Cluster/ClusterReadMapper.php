@@ -122,7 +122,7 @@ class ClusterReadMapper
             value: (string) $presentParticipants,
             content: sprintf('Sur %d inscrits', $totalParticipants),
             icon: ($isSchoolActivity) ? LevelType::SCHOOL->getIcon() : LevelType::ADULT->getIcon(),
-            actions: $this->addParticipantActions($cluster, $isComplete, false, $fallback),
+            addons: $this->addParticipantActions($cluster, $isComplete, false, $fallback),
         )];
         
         if ($isSchoolActivity) {
@@ -131,7 +131,7 @@ class ClusterReadMapper
                 value: (string) $presentFramers,
                 content: sprintf('Sur %d inscrits', $totalFramers),
                 icon: LevelType::FRAME->getIcon(),
-                actions: $this->addParticipantActions($cluster, $isComplete, true, $fallback),
+                addons: $this->addParticipantActions($cluster, $isComplete, true, $fallback),
             );
 
             $clusterSkills = $cluster->getSkills();
@@ -166,7 +166,7 @@ class ClusterReadMapper
                 value: (string) $clusterSkills->count(),
                 icon: 'lucide:badge-check',
                 content: 'À évaluer',
-                actions: $actions,
+                addons: $actions,
             );
         }
 

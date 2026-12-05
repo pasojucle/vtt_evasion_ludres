@@ -25,7 +25,7 @@ class DeleteSecondHand
 
         $filesystem = new Filesystem();
         foreach ($images as $image) {
-            $filesystem->remove($this->location->getPath($image));
+            $filesystem->remove($this->location->getFilePath($image));
         }
 
         $this->secondHandRepository->remove($secondHand);

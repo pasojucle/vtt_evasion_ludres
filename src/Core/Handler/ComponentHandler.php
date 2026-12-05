@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Twig\Environment;
 
-readonly class DetailHandler
+readonly class ComponentHandler
 {
     public function __construct(
         private Environment $twig,

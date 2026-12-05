@@ -32,19 +32,22 @@ class FileController extends AbstractController
         return new Response(null, 204);
     }
 
-    #[Route('/data/file/{directory}/{filename}', name: 'get_data_file', methods: ['GET', 'POST'])]
+    #[Route('/data/file/{directory}/{filename}/{subDirectory}', name: 'get_data_file', defaults: ['subDirectory' => null], methods: ['GET', 'POST'])]
     public function getDataFile(
         FileLocationResolver $resolver,
         FileService $fileService,
         string $directory,
-        string $filename
+        string $filename,
+        ?string $subDirectory,
     ): Response {
-        $pathDir = $resolver->resolveDirectory($directory)->getDirectory();
-        if (!$pathDir) {
+        $baseDiretoryPath = $resolver->resolveDirectory($directory)->getBaseDirectoryPath();
+        if (!$baseDiretoryPath) {
             throw $this->createNotFoundException('Le répertoire demandé n’est pas valide.');
         }
-        
-        $path = $fileService->join($pathDir, $filename);
+
+        $path = ($subDirectory)
+            ? $fileService->join($baseDiretoryPath, $subDirectory, $filename)
+            : $fileService->join($baseDiretoryPath, $filename);
 
         if (!file_exists($path)) {
             throw $this->createNotFoundException('Le fichier demandé n’est pas valide.');

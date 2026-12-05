@@ -30,7 +30,7 @@ class UploadService
     public function uploadFile(
         ?UploadedFile $pictureFile,
         UploadableInterface $media,
-        ?string $extension = null
+        ?string $extension = null,
     ): ?string {
         $mimeType = $pictureFile->getMimeType();
         $detectedExtension = strtolower($extension ?? $this->getExtention($pictureFile));
@@ -57,7 +57,7 @@ class UploadService
             $safeFilename = $this->slugger->slug($originalFilename);
             $newFilename = sprintf('%s-%s.%s', $safeFilename, uniqid(), $extension ?? $this->getExtention($pictureFile));
 
-            $directory = $this->resolver->getDirectory($media);
+            $directory = $this->resolver->getDirectoryPath($media);
             $this->fileService->mkdirIfNotExists($directory);
 
             try {
@@ -106,7 +106,7 @@ class UploadService
 
         imagecopyresampled($imageBlack, $imageSrc, 0, 0, 0, 0, $outputWidth, $outputHeight, $originWidth, $originHeight);
 
-        if (!$imageBlack = $this->imageRotate($copy, $imageBlack)) {
+        if (!$imageBlack = $this->imageRotate($copy, $imageBlack, $type)) {
             return false;
         }
 
@@ -119,9 +119,9 @@ class UploadService
         return true;
     }
 
-    public function imageRotate(string $inputPath, GdImage $imageBlack): GdImage|false
+    public function imageRotate(string $inputPath, GdImage $imageBlack, int $type): GdImage|false
     {
-        if (function_exists('exif_read_data')) {
+        if (IMAGETYPE_JPEG === $type && function_exists('exif_read_data')) {
             $exif = exif_read_data($inputPath);
             if ($exif && array_key_exists('Orientation', $exif) && 1 !== $orientation = (int) $exif['Orientation']) {
                 $deg = match ($orientation) {

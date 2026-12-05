@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionFormHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Core\Handler\ListPaginatedHandler;
 use App\Dto\DtoTransformer\SecondHandDtoTransformer;
 use App\Entity\SecondHand;
@@ -49,15 +50,14 @@ class SecondHandController extends AbstractController
     public function show(
         Request $request,
         SecondHandDetailProvider $provider,
-        SecondHand $secondHand
+        SecondHand $secondHand,
+        ComponentHandler $handler,
     ): Response {
-        return $this->render('second_hand/admin/show.html.twig', [
-            'second_hand' => $provider->getDetailView(
-                $secondHand,
-                $request->attributes->get('_route'),
-                $request->query->get('_redirect_to')
-            ),
-        ]);
+        return $handler->handle(
+            $request,
+            $provider,
+            $secondHand
+        );
     }
 
     #[Route('/edit/{secondHand}', name: 'edit', defaults: ['secondHand' => null], methods: ['GET', 'POST'])]

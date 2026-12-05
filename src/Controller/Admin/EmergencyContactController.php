@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionFormHandler;
-use App\Core\Handler\DetailHandler;
+use App\Core\Handler\ComponentHandler;
 use App\Entity\EmergencyContact;
 use App\Form\EmergencyContactType;
 use App\State\EmergencyContact\Processor\EmergencyContactUpdateProcessor;
@@ -26,7 +26,7 @@ class EmergencyContactController extends AbstractController
         Request $request,
         EmergencyContactReadProvider $provider,
         EmergencyContact $emergencyContact,
-        DetailHandler $handler,
+        ComponentHandler $handler,
     ): Response {
         return $handler->handle(
             $request,
