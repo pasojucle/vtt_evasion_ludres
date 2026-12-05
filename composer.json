@@ -13,7 +13,7 @@
         "doctrine/doctrine-bundle": "^2.12",
         "doctrine/doctrine-migrations-bundle": "^3.1",
         "doctrine/orm": "^3.4",
-        "dompdf/dompdf": "^2.0",
+        "dompdf/dompdf": "^3.0",
         "excelwebzone/recaptcha-bundle": "^1.5",
         "friendsofsymfony/jsrouting-bundle": "^3.0",
         "league/commonmark": "^2.4",
