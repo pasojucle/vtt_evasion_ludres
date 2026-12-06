@@ -7,10 +7,10 @@ namespace App\Controller\Admin;
 use App\Core\Handler\ActionFormHandler;
 use App\Entity\Member;
 use App\Form\Admin\CertificateType;
+use App\State\Certificate\Processor\AccompanyingAdultCertificateCreateProcessor;
 use App\State\Certificate\Processor\MemberCertificateCreateProcessor;
+use App\State\Certificate\Provider\AccompanyingAdultCertificateCreateProvider;
 use App\State\Certificate\Provider\MemberCertificateCreateProvider;
-use App\UseCase\Certificate\GetAccompanyingAdultCertificate;
-use App\UseCase\Certificate\GetRegistrationCertificate;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -48,27 +48,17 @@ class CertificateController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function adminAccompanyingCertificate(
         Request $request,
-        GetAccompanyingAdultCertificate $getAccompanyingAdultCertificate,
-        Member $member
+        AccompanyingAdultCertificateCreateProvider $provider,
+        AccompanyingAdultCertificateCreateProcessor $processor,
+        Member $member,
+        ActionFormHandler $handler,
     ): Response {
-        list($content) = $getAccompanyingAdultCertificate->execute($request, $member);
-        $form = $this->createForm(CertificateType::class, [
-            'content' => $content,
-        ]);
-        $form->handleRequest($request);
-        $filename = null;
-
-        if ($request->isMethod('POST') && $form->isSubmitted() && $form->isValid()) {
-            $data = $form->getData();
-            list($content, $filename) = $getAccompanyingAdultCertificate->execute($request, $member, mb_convert_encoding($data['content'], 'UTF-8'));
-            $filename = base64_encode($this->parameterBag->get('data_directory_path') . $filename);
-        }
-
-        return $this->render('certificate/certificate.html.twig', [
-            'form' => $form->createView(),
-            'title' => 'Attestation adulte accompagnateur',
-            'content' => $content,
-            'filename' => $filename,
-        ]);
+        return $handler->handle(
+            $request,
+            $member,
+            $provider,
+            $processor,
+            CertificateType::class,
+        );
     }
 }
