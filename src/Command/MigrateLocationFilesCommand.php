@@ -48,11 +48,11 @@ class MigrateLocationFilesCommand extends Command
         $migrations = [
             ['name' => 'annonces d\’occasion', 'oldDir' => ['uploads', 'second_hands'], 'newDir' => 'second_hand', 'entityClass' => SecondHandImage::class],
             ['name' => 'boutique', 'oldDir' => ['uploads', 'products'], 'newDir' => 'product', 'entityClass' => Product::class],
-            ['name' => 'image de fond', 'oldDir' => ['uploads', 'images', 'background'], 'newDir' => 'background', 'entityClass' => Background::class],
-            ['name' => 'bikeRide', 'oldDir' => ['uploads', 'images'], 'newDir' => 'bike-ride', 'entityClass' => BikeRide::class],
-            ['name' => 'contenu', 'oldDir' => ['uploads', 'images'], 'newDir' => 'content', 'entityClass' => Content::class],
-            ['name' => 'identité', 'oldDir' => ['uploads', 'images'], 'newDir' => 'identity', 'entityClass' => Identity::class],
-            ['name' => 'étape d\'inscription', 'oldDir' => ['uploads', 'images'], 'newDir' => 'registration_step', 'entityClass' => RegistrationStep::class],
+            ['name' => 'image de fond', 'oldDir' => ['images', 'background'], 'newDir' => 'background', 'entityClass' => Background::class],
+            ['name' => 'bikeRide', 'oldDir' => ['uploads'], 'newDir' => 'bike-ride', 'entityClass' => BikeRide::class],
+            ['name' => 'contenu', 'oldDir' => ['uploads'], 'newDir' => 'content', 'entityClass' => Content::class],
+            ['name' => 'identité', 'oldDir' => ['uploads'], 'newDir' => 'identity', 'entityClass' => Identity::class],
+            ['name' => 'étape d\'inscription', 'oldDir' => ['files'], 'newDir' => 'registration_step', 'entityClass' => RegistrationStep::class],
         ];
         foreach ($migrations as $migration) {
             if (!$this->migrate($migration, $io)) {
@@ -106,7 +106,7 @@ class MigrateLocationFilesCommand extends Command
 
             if ($this->filesystem->exists($sourcePath)) {
                 try {
-                    $this->filesystem->rename($sourcePath, $targetPath);
+                    $this->filesystem->rename($sourcePath, $targetPath, true);
                     $count++;
                 } catch (IOExceptionInterface $exception) {
                     $io->error(sprintf('Échec du déplacement pour le fichier : %s. Erreur : %s', $filename, $exception->getMessage()));
