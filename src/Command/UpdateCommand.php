@@ -1,105 +1,121 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Command;
 
+use App\Entity\Parameter;
 use App\Repository\ParameterRepository;
 use App\Service\CommandLineService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Process\Exception\ProcessFailedException;
+use Symfony\Component\Process\Process;
 
 #[AsCommand(
     name: 'website:update',
-    description: 'update website',
+    description: 'Met à jour le site (git, composer, migrations, assets)',
 )]
-class UpdateCommand extends Command
+class UpdateCommand
 {
-    private bool $isMaintenance;
-    private SymfonyStyle $ssio;
+    private const COMMANDS = [
+        ['cmd' => ['doctrine:migrations:migrate', '--no-interaction'], 'onlyOne' => false],
+        ['cmd' => ['geo:load:data'], 'onlyOne' => true],
+        ['cmd' => ['geo:convert:town'], 'onlyOne' => true],
+        ['cmd' => ['media:migrate-location'], 'onlyOne' => true],
+        ['cmd' => ['ux:icons:lock'], 'onlyOne' => false],
+        ['cmd' => ['tailwind:build'], 'onlyOne' => false],
+        ['cmd' => ['asset-map:compile'], 'onlyOne' => false],
+    ];
 
     public function __construct(
         private ParameterRepository $parameterRepository,
         private EntityManagerInterface $entityManager,
-        private ParameterBagInterface $parameterBag,
-        private CommandLineService $commandLineService
+        private CommandLineService $commandLineService,
+        private Filesystem $filesystem,
+        #[Autowire('%cmd_directory_path%')]
+        private string $cmdDirectoryPath,
+        #[Autowire('%kernel.project_dir%')]
+        private string $projectDir,
     ) {
-        parent::__construct();
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output): int
+    public function __invoke(SymfonyStyle $io): int
     {
-        $this->ssio = new SymfonyStyle($input, $output);
+        $io->title('Mise à jour du site web');
+        $this->setMaintenance(true, $io);
 
-        $maintenance = $this->parameterRepository->findOneById('MAINTENANCE_MODE');
-        $this->isMaintenance = (bool) $maintenance->getValue();
+        try {
+            $this->runProcess(['git', 'reset', '--hard'], $io);
+            $this->runProcess(['git', 'pull'], $io);
 
-        $this->setMaintenance('1');
+            $io->info('Version PHP : ' . $this->commandLineService->getPhpVersion());
 
-        if ('patrick' !== getenv('USER')) {
-            $this->ssio->writeln('git reset --hard');
-            $output = shell_exec('git reset --hard');
-            $this->ssio->writeln($output);
+            $binary = $this->commandLineService->getBinay();
+            $composerCmd = ('patrick' === get_current_user())
+                ? ['composer', 'install']
+                : [$binary, '../composer.phar', 'install', '--no-dev', '--optimize-autoloader', '--no-interaction'];
 
-            $this->ssio->writeln('git pull');
-            $output = shell_exec('git pull');
-            $this->ssio->writeln($output);
-        }
+            $this->runProcess($composerCmd, $io);
 
-        if ('Déjà à jour.' !== $output) {
-            $this->ssio->writeln('version php :' . $this->commandLineService->getPhpVersion());
+            $this->filesystem->mkdir($this->cmdDirectoryPath);
 
-            $cmdComposer = ('patrick' === getenv('USER'))
-                ? 'composer install'
-                : $this->commandLineService->getBinay() . ' ../composer.phar install';
 
-            $this->ssio->writeln($cmdComposer);
-            $output = shell_exec($cmdComposer);
-            $this->ssio->writeln($output);
 
-            $commands = [
-                ['cmd' => 'doctrine:migration:migrate -n', 'onlyOne' => false],
-                ['cmd' => 'geo:load:data', 'onlyOne' => true],
-                ['cmd' => 'geo:convert:birthplace', 'onlyOne' => true],
-                ['cmd' => 'geo:convert:town', 'onlyOne' => true],
-                ['cmd' => 'app:media:migrate-second-hand', 'onlyOne' => true],
-                ['cmd' => 'tailwind:build', 'onlyOne' => false],
-                ['cmd' => 'asset-mapper:compile', 'onlyOne' => false],
-                ['cmd' => 'ux:icons:lock', 'onlyOne' => false],
-            ];
+            foreach (self::COMMANDS as $item) {
+                $cmdName = $item['cmd'][0];
+                $lockFile = rtrim($this->cmdDirectoryPath, '/') . '/' . str_replace(':', '_', $cmdName) . '.lock';
 
-            foreach ($commands as $command) {
-                $filename = $this->parameterBag->get('cmd_directory_path') . str_replace([':', ' '], '', $command['cmd']);
-                if (!($command['onlyOne'] && file_exists($filename))) {
-                    $cmd = $this->commandLineService->getBinConsole() . ' ' . $command['cmd'];
-                    $this->ssio->writeln($cmd);
-                    $output = shell_exec($cmd);
-                    $this->ssio->writeln($output);
+                if ($item['onlyOne'] && $this->filesystem->exists($lockFile)) {
+                    $io->text(sprintf('<comment>Ignoré (déjà exécuté) :</comment> %s', $cmdName));
+                    continue;
                 }
-                if ($command['onlyOne']) {
-                    file_put_contents($filename, '');
+
+                $this->runProcess([$binary, 'bin/console', ...$item['cmd']], $io);
+
+                if ($item['onlyOne']) {
+                    $this->filesystem->touch($lockFile);
                 }
             }
+
+            $this->setMaintenance(false, $io);
+            $io->success('Mise à jour effectuée avec succès.');
+
+            return Command::SUCCESS;
+        } catch (ProcessFailedException $e) {
+            $io->error('La mise à jour a échoué. Le site reste en mode maintenance.');
+            $io->writeln($e->getMessage());
+
+            return Command::FAILURE;
         }
-
-        $this->setMaintenance('0');
-
-        $this->ssio->success('Mise à jour effectuée.');
-
-        return Command::SUCCESS;
     }
 
-    private function setMaintenance(string $value): void
+    private function runProcess(array $command, SymfonyStyle $io): void
     {
-        if (false === $this->isMaintenance) {
-            $messsage = ('0' === $value) ? 'Suppression du mode maintenance' : 'Mise du site en maintenance';
-            $this->entityManager->flush();
-            $this->ssio->writeln($messsage);
+        $io->section('Exécution : ' . implode(' ', $command));
+
+        $process = new Process($command, $this->projectDir);
+        $process->setTimeout(300);
+
+        $process->mustRun(function (string $type, string $buffer) use ($io): void {
+            $io->write($buffer);
+        });
+    }
+
+    private function setMaintenance(bool $enabled, SymfonyStyle $io): void
+    {
+        $maintenance = $this->parameterRepository->find('MAINTENANCE_MODE');
+
+        if (!$maintenance instanceof Parameter) {
+            $io->warning('Paramètre MAINTENANCE_MODE introuvable en base de données.');
+            return;
         }
+
+        $maintenance->setValue($enabled ? '1' : '0');
+        $this->entityManager->flush();
+
+        $io->note($enabled ? 'Site passé en mode maintenance.' : 'Mode maintenance désactivé.');
     }
 }

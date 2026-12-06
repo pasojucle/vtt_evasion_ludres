@@ -28,11 +28,7 @@
 /public/files/
 /public/registration_certificate/
 /public/registration_certificate/Attestation_d_inscription.pdf
-/data/tmp/
-data/cmd/doctrinemigrationmigrate-n
-data/cmd/geoconvertbirthplace
-data/cmd/geoloaddata
-data/cmd/geoconverttown
+/data/cmd/
 data/Attestation_d_adulte_accompaganteur.pdf
 data/Attestation_d_inscription.pdf
 data/documentation

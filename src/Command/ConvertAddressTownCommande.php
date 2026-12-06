@@ -4,7 +4,6 @@ namespace App\Command;
 
 use App\Entity\Address;
 use App\Entity\Commune;
-use App\Entity\Identity;
 use App\Service\GeoService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
