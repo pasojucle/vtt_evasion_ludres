@@ -8,6 +8,7 @@ use App\Core\Handler\ActionDirectHandler;
 use App\Core\Handler\ActionFormHandler;
 use App\Core\Handler\ActionJsonHandler;
 use App\Core\Handler\ListPaginatedHandler;
+use App\Dto\Payload\SortableEntityPayload;
 use App\Dto\Payload\SortablePayload;
 use App\Entity\Level;
 use App\Form\Admin\LevelType;
@@ -110,17 +111,16 @@ class LevelController extends AbstractController
         );
     }
 
-    #[Route('/ordonner/{level}', name: 'order', requirements:['level' => '\d+'], methods: ['POST'])]
+    #[Route('/reorder', name: 'reorder', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function adminLevelOrder(
+    public function reorder(
         Request $request,
         LevelOrderProcessor $processor,
-        Level $level,
         ActionJsonHandler $handler,
     ): Response {
         return $handler->handle(
             $request,
-            SortablePayload::fromRequest($level, $request),
+            SortablePayload::fromRequest($request),
             $processor
         );
     }

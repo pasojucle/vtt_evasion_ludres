@@ -33,7 +33,8 @@ class OrderAdminMapper
         $status = $entity->getStatus();
 
         return new ListItemView(
-            id: sprintf('order-item-%s', $entity->getId()),
+            id: (string) $entity->getId(),
+            prefix: 'order-item',
             labels: [
                     new LabelView($entity->getCreatedAt()->format('d/m/y')),
                     new LabelView($entity->getMember()->getIdentity()->getFullName()),

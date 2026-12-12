@@ -33,7 +33,8 @@ class ProductMapper
     {
         $tokenId = $this->csrfTokenService->getTokenId($product);
         return  new ListItemView(
-            id: sprintf('product-item-%s', $product->getId()),
+            id: (string) $product->getId(),
+            prefix: 'product-item',
             labels: [
                 new LabelView($product->getName()),
             ],

@@ -42,7 +42,8 @@ class AgreementMapper
         $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
 
         return new ListItemView(
-            id: sprintf('agreement-item-%s', $agreement->getId()),
+            id: (string) $agreement->getId(),
+            prefix: 'agreement-item-%s',
             labels: [
                 new LabelView($agreement->getTitle()),
             ],
@@ -50,7 +51,6 @@ class AgreementMapper
             status: $this->getStatus($agreement, $tokenId),
             dropdown: $this->dropDown($agreement, $targetUrl),
             action: $this->action($agreement, $tokenValue),
-            csrfToken: $tokenValue,
             gridTemplateRow: 'grid-cols-[20px_1fr_50px]',
             gridTemplateLabels: 'grid-cols-2 lg:grid-cols-1',
             gridTemplateBadges: 'grid-cols-[1fr_70px]',

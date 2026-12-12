@@ -20,6 +20,7 @@ readonly class ListItemView
      */
     public function __construct(
         public string $id,
+        public string $prefix,
         public array $labels = [],
         public ?string $sortableId = null,
         public ?array $indicators = null,
@@ -30,11 +31,20 @@ readonly class ListItemView
         public ?ListItemUrlView $url = null,
         public ?bool $isDeleted = false,
         public ?ListActionViewInterface $action = null,
-        public ?string $csrfToken = null,
         public string $gridTemplateRow = 'grid-cols-1',
         public string $gridTemplateContent = 'grid-cols-1 lg:grid-cols-2',
         public string $gridTemplateLabels = 'grid-cols-1',
         public string $gridTemplateBadges = 'grid-cols-1',
     ) {
+    }
+
+    public function getName(): string
+    {
+        return "item";
+    }
+
+    public function getTemplate(): string
+    {
+        return "components/list/_list_item.html.twig";
     }
 }

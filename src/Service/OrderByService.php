@@ -8,7 +8,28 @@ use App\Entity\Interface\SortableInterface;
 
 class OrderByService
 {
-    public function setNewOrders(SortableInterface $current, ?array $entities, int $newOrder)
+    /**
+     * @param list<int|string> $ids
+     * @param iterable<SortableInterface> $entities
+     */
+    public function reorder(array $ids, iterable $entities): void
+    {
+        $entitiesById = [];
+        foreach ($entities as $entity) {
+            if (method_exists($entity, 'getId') && null !== $entity->getId()) {
+                $entitiesById[(string) $entity->getId()] = $entity;
+            }
+        }
+
+        foreach (array_values($ids) as $order => $id) {
+            $key = (string) $id;
+            if (isset($entitiesById[$key])) {
+                $entitiesById[$key]->setOrderBy($order);
+            }
+        }
+    }
+
+    public function setNewOrders(SortableInterface $current, ?array $entities, int $newOrder): void
     {
         if (null === $entities) {
             return;
@@ -47,7 +68,7 @@ class OrderByService
         $current->setOrderBy($newOrder);
     }
 
-    public function resetOrders(?array $entities)
+    public function resetOrders(?array $entities): void
     {
         if (null === $entities) {
             return;

@@ -27,7 +27,8 @@ class ParticipationMapper
         array $params,
     ): ListItemView {
         return new ListItemView(
-            id: sprintf('activity-%s', $activity->getId()),
+            id: (string) $activity->getId(),
+            prefix: 'activity',
             labels: [
                     new LabelView($activity->getStartAt()->format('d/m/y'), LabelView::TYPE_DATE),
                     new LabelView($activity->getTitle()),

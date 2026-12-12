@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Dto\View;
 
+use App\Core\Contract\View\ListViewInterface;
 use App\Dto\View\FilterChipView;
 
-readonly class ListView
+readonly class ListView implements ListViewInterface
 {
     /**
      * @param string $name,
@@ -31,6 +32,7 @@ readonly class ListView
         public array $filterChipViews = [],
         public ?LinkView $fallback = null,
         public ?string $sortableUrl = null,
+        public ?string $csrfToken = null,
     ) {
     }
 }

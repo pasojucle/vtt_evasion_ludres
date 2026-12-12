@@ -13,16 +13,12 @@ use App\Dto\View\LabelView;
 use App\Dto\View\LinkView;
 use App\Dto\View\ListItemView;
 use App\Entity\BoardRole;
-use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class BoardRoleMapper
 {
     public function __construct(
         private UrlContextService $urlContextService,
-        private CsrfTokenService $csrfTokenService,
-        private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
     }
 
@@ -30,12 +26,9 @@ class BoardRoleMapper
         BoardRole $boardRole,
         string $targetUrl,
     ): ListItemView {
-        $tokenId = $this->csrfTokenService->getTokenId($boardRole);
-        $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
-
-
         return new ListItemView(
-            id: sprintf('board-role-item-%s', $boardRole->getId()),
+            id: (string) $boardRole->getId(),
+            prefix: 'board-role-item-%s',
             labels: [
                 new LabelView($boardRole->getName()),
             ],
@@ -43,7 +36,6 @@ class BoardRoleMapper
             status: $this->getStatus($boardRole),
             isDeleted: $boardRole->isDeleted(),
             dropdown: $this->dropDown($boardRole, $targetUrl),
-            csrfToken: $tokenValue,
             gridTemplateRow: 'grid-cols-[20px_1fr]',
             gridTemplateContent: 'grid-cols-[1fr_80px]'
         );

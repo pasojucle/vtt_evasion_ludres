@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\UseCase\v2\BoardRole;
 
-use App\Entity\BoardRole;
 use App\Repository\Interface\BoardRoleRepositoryInterface;
 use App\Service\OrderByService;
 
@@ -16,12 +15,12 @@ class OrderBoardRole
     ) {
     }
 
-    public function __invoke(BoardRole $boardRole, int $newOrder): void
+    public function __invoke(array $ids): void
     {
-        $boardRoles = $this->boardRoleRepository->findAllOrdered();
+        $boardRoles = $this->boardRoleRepository->findByIds($ids);
 
-        $this->orderByService->setNewOrders($boardRole, $boardRoles, $newOrder);
+        $this->orderByService->reorder($ids, $boardRoles);
 
-        $this->boardRoleRepository->save($boardRole);
+        $this->boardRoleRepository->flush();
     }
 }

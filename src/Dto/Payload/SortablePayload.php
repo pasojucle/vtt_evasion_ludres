@@ -9,16 +9,14 @@ use Symfony\Component\HttpFoundation\Request;
 class SortablePayload
 {
     public function __construct(
-        public object $entity,
-        public int $newOrder
+        public array $ids,
     ) {
     }
 
-    public static function fromRequest(object $entity, Request $request): self
+    public static function fromRequest(Request $request): self
     {
         return new self(
-            $entity,
-            newOrder: $request->request->getInt('newOrder'),
+            $request->request->all('orderedIds'),
         );
     }
 }

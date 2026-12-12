@@ -16,9 +16,11 @@ use App\Dto\View\ListView;
 use App\Entity\BoardRole;
 use App\Mapper\FilterChipsMapper;
 use App\Mapper\PaginatorMapper;
+use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class BoardRoleListMapper
 {
@@ -28,6 +30,8 @@ class BoardRoleListMapper
         private PaginatorMapper $paginatorMapper,
         private BoardRoleMapper $boardRoleMapper,
         private UrlContextService $urlContextService,
+        private CsrfTokenService $csrfTokenService,
+        private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
     }
 
@@ -40,6 +44,8 @@ class BoardRoleListMapper
         $route = $context->route;
         $currentPage = $context->page;
         $targetUrl = $this->urlContextService->generateTargetUrl($route, $filter->toQueryParams($currentPage));
+        $tokenId = $this->csrfTokenService->getTokenId(new BoardRole());
+        $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
 
         return new ListView(
             name: 'board_role',
@@ -73,7 +79,8 @@ class BoardRoleListMapper
                 icon: 'lucide:chevron-left',
                 size: Size::SM,
             ),
-            sortableUrl: $this->urlContextService->generateUrl('admin_board_role_order', ['boardRole' => 0], $targetUrl),
+            sortableUrl: $this->urlContextService->generateUrl('admin_board_role_reorder', [], $targetUrl),
+            csrfToken: $tokenValue,
         );
     }
 }

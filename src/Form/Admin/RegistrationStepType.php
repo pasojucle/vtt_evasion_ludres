@@ -15,7 +15,6 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -28,46 +27,34 @@ class RegistrationStepType extends AbstractType
         $builder
             ->add('title', TextType::class, [
                 'label' => 'Titre',
-                'row_attr' => [
-                    'class' => 'form-group',
-                ],
             ])
             ->add('registrationStepGroup', EntityType::class, [
                 'label' => 'Groupe',
                 'class' => RegistrationStepGroup::class,
                 'choice_label' => 'title',
-                'row_attr' => [
-                    'class' => 'form-group',
-                ],
             ])
             ->add('category', EnumType::class, [
                 'label' => 'Catégorie',
                 'class' => LicenceCategoryEnum::class,
                 'placeholder' => 'licence.category.place_holder',
                 'required' => false,
-                'row_attr' => [
-                    'class' => 'form-group',
-                ],
             ])
             ->add('yearlyDisplayMode', EnumType::class, [
                 'label' => 'Licence final',
                 'class' => DisplayModeEnum::class,
-                'row_attr' => [
-                    'class' => 'form-group',
-                ],
             ])
             ->add('trialDisplayMode', EnumType::class, [
                 'label' => '3 séances d\'essai',
                 'class' => DisplayModeEnum::class,
-                'row_attr' => [
-                    'class' => 'form-group',
-                ],
             ])
             ->add('pdfFile', FileType::class, [
                 'label' => 'Fichier pdf',
                 'mapped' => false,
                 'required' => false,
                 'block_prefix' => 'custom_file',
+                'row_attr' => [
+                    'data-controller' => 'input-file',
+                ],
                 'attr' => [
                     'accept' => '.pdf',
                 ],
@@ -85,9 +72,6 @@ class RegistrationStepType extends AbstractType
                 'label' => 'Nom du formulaire',
                 'placeholder' => 'Aucun',
                 'class' => RegistrationFormEnum::class,
-                'row_attr' => [
-                    'class' => 'form-group',
-                ],
             ])
             ->add('content', TiptapType::class, [
                 'label' => 'Contenu',
@@ -101,12 +85,6 @@ class RegistrationStepType extends AbstractType
                     'data-switch-on' => 'À conserver par l\'adhérent',
                 ],
                 'required' => false,
-            ])
-            ->add('save', SubmitType::class, [
-                'label' => 'Enregistrer',
-                'attr' => [
-                    'class' => 'btn btn-primary',
-                ],
             ])
         ;
     }

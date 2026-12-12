@@ -1,0 +1,26 @@
+<turbo-frame id="group-{{ group.id }}_list" data-with-skeleton="true">
+    {% include "components/list/_list_skeleton.html.twig" with {title: group.title} %}
+    <div class="block [turbo-frame[busy]>&]:hidden transition-opacity duration-200">
+        <div class="border border-border rounded-md">
+            <div class="bg-slate-300 pl-4 py-0.5 flex items-center min-h-8 uppercase text-white text-sm">
+                {{ group.title }}
+            </div>
+            <ul 
+                id="{{ group.id }}-sortable" 
+                class="divide-y divide-border"
+                {% if group.sortableUrl %}
+                    data-controller="sortable"
+                    data-sortable-url-value="{{ group.sortableUrl }}"
+                    data-sortable-csrf-token-value="{{ group.csrfToken }}"
+                {% endif %}
+            >
+                {% for item in group.items %}
+                    {% include 'components/list/_list_item.html.twig' with {item: item, sortable_url: group.sortableUrl} %}
+                {% endfor %}
+            </ul>
+            {% if group.items is empty %}
+                {% include "components/_empty.html.twig" with {icon: 'lucide:circle-x', message: 'Aucun résultat'} %}
+            {% endif %}
+        </div>
+    </div>
+</turbo-frame>

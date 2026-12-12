@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\UseCase\v2\Level;
 
-use App\Entity\Level;
 use App\Repository\Interface\LevelRepositoryInterface;
 use App\Service\OrderByService;
 
-class OrderLevel
+class ReorderLevel
 {
     public function __construct(
         private LevelRepositoryInterface $levelRepository,
@@ -16,13 +15,12 @@ class OrderLevel
     ) {
     }
 
-    public function __invoke(Level $level, int $newOrder): void
+    public function __invoke(array $reodoredIds): void
     {
-        $type = $level->getType();
-        $levels = $this->levelRepository->findByType($type);
+        $entities = $this->levelRepository->findByIds($reodoredIds);
 
-        $this->orderByService->setNewOrders($level, $levels, $newOrder);
+        $this->orderByService->reorder($reodoredIds, $entities);
         
-        $this->levelRepository->save($level);
+        $this->levelRepository->flush();
     }
 }

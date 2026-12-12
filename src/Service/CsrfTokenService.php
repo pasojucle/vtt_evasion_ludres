@@ -12,6 +12,6 @@ class CsrfTokenService
     {
         $reflexion = new ReflectionClass($entity);
 
-        return sprintf('toggle_%s_%s', strtolower($reflexion->getShortName()), $entity->getId());
+        return sprintf('toggle_%s_%s', strtolower($reflexion->getShortName()), $entity->getId() ?? 0);
     }
 }

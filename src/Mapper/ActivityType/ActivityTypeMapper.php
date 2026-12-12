@@ -26,7 +26,8 @@ class ActivityTypeMapper
         string $targetUrl,
     ): ListItemView {
         return new ListItemView(
-            id: sprintf('activity-type-%s', $bikeRideType->getId()),
+            id: (string) $bikeRideType->getId(),
+            prefix: 'board-role-item-%s',
             labels: [
                 new LabelView($bikeRideType->getName()),
             ],

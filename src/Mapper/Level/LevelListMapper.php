@@ -16,10 +16,12 @@ use App\Entity\Level;
 use App\Mapper\FilterChipsMapper;
 use App\Mapper\Level\LevelMapper;
 use App\Mapper\PaginatorMapper;
+use App\Service\CsrfTokenService;
 use App\Service\SeasonService;
 use App\Service\UrlContextService;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class LevelListMapper
 {
@@ -30,6 +32,8 @@ class LevelListMapper
         private SeasonService $seasonService,
         private UrlContextService $urlContextService,
         private LevelMapper $levelMapper,
+        private CsrfTokenService $csrfTokenService,
+        private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
     }
 
@@ -43,19 +47,17 @@ class LevelListMapper
         $currentPage = $context->page;
         $currentSeason = $this->seasonService->getCurrentSeason();
         $targetUrl = $this->urlContextService->generateTargetUrl($route, $filter->toQueryParams($currentPage));
-
-        $items = [];
-
-        /** @var Level $entity */
-        foreach ($entities as $entity) {
-            $items[] = $this->levelMapper->mapToView($entity, $targetUrl, $currentSeason);
-        }
+        $tokenId = $this->csrfTokenService->getTokenId(new Level());
+        $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
 
         return new ListView(
             name: 'level',
             title: 'Niveaux',
             description: 'Administration des niveaux des adhérents du club.',
-            items: $items,
+            items: array_map(
+                fn (Level $entity) => $this->levelMapper->mapToView($entity, $targetUrl, $currentSeason),
+                iterator_to_array($entities)
+            ),
             paginator: $this->paginatorMapper->mapToView($entities, $route, $currentPage, $filter),
             advancedFilter: new LinkView(
                 url: $this->urlGenerator->generate('admin_fiter_advanced', array_merge(['route' => 'admin_level_list'], $filter->toQueryParams())),
@@ -83,7 +85,8 @@ class LevelListMapper
                 size: Size::SM,
                 label: 'Retour',
             ),
-            sortableUrl: $this->urlContextService->generateUrl('admin_level_order', ['level' => 0], $targetUrl),
+            sortableUrl: $this->urlContextService->generateUrl('admin_level_reorder', [], $targetUrl),
+            csrfToken: $tokenValue,
         );
     }
 }

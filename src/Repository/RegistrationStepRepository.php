@@ -14,6 +14,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\Query\Expr;
 use Doctrine\ORM\Query\Parameter;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -36,6 +37,11 @@ class RegistrationStepRepository extends ServiceEntityRepository implements Regi
         if ($flush) {
             $this->getEntityManager()->flush();
         }
+    }
+
+    public function flush(): void
+    {
+        $this->getEntityManager()->flush();
     }
 
     public function remove(RegistrationStep $entity, bool $flush = true): void
@@ -65,8 +71,8 @@ class RegistrationStepRepository extends ServiceEntityRepository implements Regi
         }
         $andX->add($orX);
         $displayModes = (DisplayModeEnum::FILE === $displayMode)
-            ? [DisplayModeEnum::FILE, DisplayModeEnum::SCREN_AND_FILE, DisplayModeEnum::FILE_AND_LINK]
-            : [DisplayModeEnum::SCREEN, DisplayModeEnum::SCREN_AND_FILE];
+            ? [DisplayModeEnum::FILE, DisplayModeEnum::SCREEN_AND_FILE, DisplayModeEnum::FILE_AND_LINK]
+            : [DisplayModeEnum::SCREEN, DisplayModeEnum::SCREEN_AND_FILE];
         if (!$isYearly) {
             $andX->add($qb->expr()->in('r.trialDisplayMode', ':displayMode'));
         } else {
@@ -94,6 +100,18 @@ class RegistrationStepRepository extends ServiceEntityRepository implements Regi
             ->getQuery()
             ->getResult()
             ;
+    }
+
+    public function findByIds(array $ids): array
+    {
+        return $this->createQueryBuilder('rs')
+            ->andWhere(
+                (new Expr())->in('rs.id', ':ids')
+            )
+            ->setParameter('ids', $ids)
+            ->getQuery()
+            ->getResult()
+        ;
     }
 
     public function findCoverageStep(): ?RegistrationStep
@@ -155,5 +173,40 @@ class RegistrationStepRepository extends ServiceEntityRepository implements Regi
         }
 
         return $nexOrder;
+    }
+
+    public function getRegistrationStepQuery(): QueryBuilder
+    {
+        return $this->createQueryBuilder('rs')
+        ->join('rs.registrationStepGroup', 'rg')
+            ->orderBy('rg.orderBy', 'ASC')
+            ->addOrderBy('rs.orderBy', 'ASC');
+    }
+
+    public function filterCategory(QueryBuilder $qb, array $categories): void
+    {
+        $qb
+            ->andWhere(
+                $qb->expr()->in('rs.category', ':categories')
+            )
+            ->setParameter('categories', $categories);
+    }
+
+    public function filterTrialDisplayMode(QueryBuilder $qb, array $displayModes): void
+    {
+        $qb
+            ->andWhere(
+                $qb->expr()->in('rs.trialDisplayMode', ':displayModes')
+            )
+            ->setParameter('displayModes', $displayModes);
+    }
+
+    public function filterYearlyDisplayMode(QueryBuilder $qb, array $displayModes): void
+    {
+        $qb
+            ->andWhere(
+                $qb->expr()->in('rs.yearlyDisplayMode', ':displayModes')
+            )
+            ->setParameter('displayModes', $displayModes);
     }
 }

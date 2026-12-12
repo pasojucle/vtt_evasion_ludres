@@ -30,7 +30,8 @@ class UserMapper
         $identity = $entity->getIdentity();
         $level = $entity->getLevel();
         return new ListItemView(
-            id: sprintf('user-item-%s', $entity->getId()),
+            id: (string) $entity->getId(),
+            prefix:'user-item',
             labels: [
                 new LabelView($identity->getFullName()),
             ],

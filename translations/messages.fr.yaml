@@ -80,6 +80,13 @@ registration_step:
     minor: Bulletin d'inscription Mineur
     school: Bulletin d'inscription Mineur
     testing: Bulletin de pré-inscription pour 3 séances concécutives d'essai gratuites
+    school_trial: École VTT - période de test
+    school_yearly:  École VTT - licence annuelle
+    adult_trial: Adulte - période de test
+    adult_yearly: Adulte - licence annuelle
+  output:
+    screen: Écran
+    file_pdf: Fichier PDF
 display_mode:
   none: Jamais
   screen: A l'écran seul

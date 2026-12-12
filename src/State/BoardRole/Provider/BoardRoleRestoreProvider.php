@@ -34,7 +34,7 @@ class BoardRoleRestoreProvider implements TurboStreamProviderInterface
                 $targetUrl,
             ),
             flashesView: ($flashMessage) ? FlashesView::create($flashMessage->type, $flashMessage->messageKey) : null,
-            sortableUrl: $this->urlContextService->generateUrl('admin_board_role_order', ['boardRole' => 0], $targetUrl),
+            sortableUrl: $this->urlContextService->generateUrl('admin_board_role_reorder', [], $targetUrl),
         );
     }
 }

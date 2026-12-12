@@ -17,7 +17,6 @@ use App\State\Agreement\Processor\AgreementUpdateProcessor;
 use App\State\Agreement\Provider\AgreementListProvider;
 use App\State\Agreement\Provider\AgreementToggleProvider;
 use App\State\Agreement\Provider\AgreementUpdateProvider;
-use App\UseCase\Agreement\AddAgreement;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -46,7 +45,6 @@ class AgreementController extends AbstractController
         Request $request,
         AgreementUpdateProvider $provider,
         AgreementUpdateProcessor $processor,
-        AddAgreement $addAgreement,
         ActionFormHandler $handler,
     ): Response {
         return $handler->handle(
@@ -76,17 +74,16 @@ class AgreementController extends AbstractController
         );
     }
 
-    #[Route('/ordonner/{agreement}', name: 'order', methods: ['POST'])]
+    #[Route('/reorder', name: 'reorder', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
     public function order(
         Request $request,
         AgreementOrderProcessor $processor,
-        Agreement $agreement,
         ActionJsonHandler $handler,
     ): Response {
         return $handler->handle(
             $request,
-            SortablePayload::fromRequest($agreement, $request),
+            SortablePayload::fromRequest($request),
             $processor
         );
     }

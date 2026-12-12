@@ -36,7 +36,8 @@ class SurveyMapper
         $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
 
         return new ListItemView(
-            id: sprintf('survey-item-%s', $entity->getId()),
+            id: (string) $entity->getId(),
+            prefix: 'survey-item',
             labels: [
                 new LabelView($entity->getTitle()),
             ],

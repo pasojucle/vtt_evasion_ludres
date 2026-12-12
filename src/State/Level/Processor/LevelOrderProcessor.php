@@ -10,8 +10,9 @@ use App\Core\Dto\ActionDirectPayload;
 use App\Core\Dto\HandlerContext;
 use App\Core\Dto\JsonProcessorResult;
 use App\Dto\Payload\SortablePayload;
+use App\Entity\Level;
 use App\Service\CsrfTokenService;
-use App\UseCase\v2\Level\OrderLevel;
+use App\UseCase\v2\Level\ReorderLevel;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
@@ -21,7 +22,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 class LevelOrderProcessor implements JsonProcessorInterface
 {
     public function __construct(
-        private OrderLevel $orderLevel,
+        private ReorderLevel $orderLevel,
         private CsrfTokenService $csrfTokenService,
         private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
@@ -33,9 +34,9 @@ class LevelOrderProcessor implements JsonProcessorInterface
          * @param SortablePayload $data
          */
         $data = $payload->data;
-        $level = $data->entity;
+        $reordoedIds = $data->ids;
 
-        $tokenId = $this->csrfTokenService->getTokenId($level);
+        $tokenId = $this->csrfTokenService->getTokenId(new Level());
         $csrfToken = new CsrfToken($tokenId, $payload->token);
 
         if (!$this->csrfTokenManager->isTokenValid($csrfToken)) {
@@ -47,7 +48,7 @@ class LevelOrderProcessor implements JsonProcessorInterface
             );
         }
 
-        ($this->orderLevel)($level, $data->newOrder);
+        ($this->orderLevel)($reordoedIds);
 
         return new JsonProcessorResult(
             success: true,

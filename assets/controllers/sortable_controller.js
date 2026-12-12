@@ -4,13 +4,18 @@ import Sortable from 'sortablejs';
 export default class extends Controller {
     static values = {
         url: String,
+        csrfToken: String,
         target: String,
         handle: { type: String, default: '.drag-handle' }
     }
 
     connect() {
         this.sortable = new Sortable(this.element, {
-            group: 'shared',
+            group: {
+                name: 'local-only',
+                pull: false,
+                put: false,
+            },
             animation: 150,
             ghostClass: 'sortable-over',
             draggable: '> li[data-sortable="true"]',
@@ -26,17 +31,22 @@ export default class extends Controller {
     }
 
     async updateOrder(event) {
-        const item = event.item;
-        const id = item.id.split("-").pop();
-        const csrfToken = item.dataset.csrfToken;
-        const newOrder = event.newIndex;
-        const url = this.urlValue.replace('0', id);
+        if (event.from !== event.to || event.oldIndex === event.newIndex) {
+            return;
+        }
+
+        const orderedIds = Array.from(
+            this.element.querySelectorAll(':scope > li[data-sortable="true"]')
+        ).map((el) => el.dataset.id);
+
+        console.log("data", this.csrfTokenValue, orderedIds)
+
         const data = new FormData();
-        data.append('newOrder', newOrder);
-        data.append('csrfToken', csrfToken);
+        data.append('csrfToken', this.csrfTokenValue);
+        orderedIds.forEach((id) => data.append('orderedIds[]', id));
 
         try {
-            const response = await fetch(url, {
+            const response = await fetch(this.urlValue, {
                 method: 'POST',
                 body: data,
             });

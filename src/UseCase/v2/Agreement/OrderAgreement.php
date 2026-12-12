@@ -16,12 +16,12 @@ class OrderAgreement
     ) {
     }
 
-    public function __invoke(Agreement $agreement, int $newOrder): void
+    public function __invoke(array $reordoredIds): void
     {
-        $agreements = $this->agreementRepository->findAllOrdered();
+        $entities = $this->agreementRepository->findByIds($reordoredIds);
 
-        $this->orderByService->setNewOrders($agreement, $agreements, $newOrder);
+        $this->orderByService->reorder($reordoredIds, $entities);
 
-        $this->agreementRepository->save($agreement);
+        $this->agreementRepository->flush();
     }
 }

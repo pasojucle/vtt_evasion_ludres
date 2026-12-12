@@ -6,11 +6,12 @@
                 {{ list.title }} - <span class="">{{ list.paginator.total }}
             </div>
             <ul 
-                id="{{ list.name }}_container" 
+                id="{{ list.name }}-sortable" 
                 class="divide-y divide-border"
                 {% if list.sortableUrl %}
                     data-controller="sortable"
                     data-sortable-url-value="{{ list.sortableUrl }}"
+                    data-sortable-csrf-token-value="{{ list.csrfToken }}"
                 {% endif %}
             >
                 {% for item in list.items %}

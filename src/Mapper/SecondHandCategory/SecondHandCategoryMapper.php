@@ -27,7 +27,8 @@ class SecondHandCategoryMapper
         string $targetUrl,
     ): ListItemView {
         return new ListItemView(
-            id: sprintf('secondhand-category-item-%s', $category->getId()),
+            id: (string) $category->getId(),
+            prefix: 'secondhand-category-item',
             labels: [
                 new LabelView($category->getName()),
             ],

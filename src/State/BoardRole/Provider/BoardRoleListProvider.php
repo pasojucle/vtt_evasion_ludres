@@ -55,7 +55,9 @@ class BoardRoleListProvider implements ListProviderInterface
         }
 
         if ($filter->sort) {
-            $this->boardRoleRepository->filterSort($qb, $filter->sort);
+            $this->boardRoleRepository->filterSortByName($qb, $filter->sort);
+        } else {
+            $this->boardRoleRepository->filterSortByOrder($qb);
         }
     
         if (!$filter->showDeleted) {

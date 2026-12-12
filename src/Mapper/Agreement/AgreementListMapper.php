@@ -16,9 +16,11 @@ use App\Entity\Agreement;
 use App\Mapper\Agreement\AgreementMapper;
 use App\Mapper\FilterChipsMapper;
 use App\Mapper\PaginatorMapper;
+use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class AgreementListMapper
 {
@@ -28,6 +30,8 @@ class AgreementListMapper
         private FilterChipsMapper $filterChipsMapper,
         private PaginatorMapper $paginatorMapper,
         private UrlContextService $urlContextService,
+        private CsrfTokenService $csrfTokenService,
+        private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
     }
 
@@ -40,6 +44,8 @@ class AgreementListMapper
         $route = $context->route;
         $currentPage = $context->page;
         $targetUrl = $this->urlContextService->generateTargetUrl($route, $filter->toQueryParams($currentPage));
+        $tokenId = $this->csrfTokenService->getTokenId(new Agreement());
+        $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
 
         return new ListView(
             name: 'agreement',
@@ -67,7 +73,15 @@ class AgreementListMapper
                     new HtmlAttributeView('data-action', 'click->dropdown#close'),
                 ],
             ),
-            sortableUrl: $this->urlContextService->generateUrl('admin_agreement_order', ['agreement' => 0], $targetUrl),
+            fallback: new LinkView(
+                url: $this->urlContextService->decodeUrl($context->encodedFallback),
+                variant: ColorVariant::GOST,
+                icon: 'lucide:chevron-left',
+                size: Size::SM,
+                label: 'Retour',
+            ),
+            sortableUrl: $this->urlContextService->generateUrl('admin_agreement_reorder', [], $targetUrl),
+            csrfToken: $tokenValue,
         );
     }
 }

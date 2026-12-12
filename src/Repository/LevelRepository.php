@@ -35,6 +35,11 @@ class LevelRepository extends ServiceEntityRepository implements LevelRepository
         }
     }
 
+    public function flush(): void
+    {
+        $this->getEntityManager()->flush();
+    }
+
     public function remove(Level $level, bool $flush = true): void
     {
         $this->getEntityManager()->remove($level);
@@ -76,6 +81,18 @@ class LevelRepository extends ServiceEntityRepository implements LevelRepository
         $qb = $this->findLevelQuery($type);
 
         return $qb
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
+    public function findByIds(array $ids): array
+    {
+        return $this->createQueryBuilder('le')
+            ->andWhere(
+                (new Expr())->in('le.id', ':ids')
+            )
+            ->setParameter('ids', $ids)
             ->getQuery()
             ->getResult()
         ;

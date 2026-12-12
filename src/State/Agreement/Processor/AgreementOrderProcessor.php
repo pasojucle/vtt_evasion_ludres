@@ -9,7 +9,8 @@ use App\Core\Contract\Processor\JsonProcessorInterface;
 use App\Core\Dto\ActionDirectPayload;
 use App\Core\Dto\HandlerContext;
 use App\Core\Dto\JsonProcessorResult;
-use App\Dto\Payload\SortablePayload;
+use App\Dto\Payload\SortableEntityPayload;
+use App\Entity\Agreement;
 use App\Service\CsrfTokenService;
 use App\UseCase\v2\Agreement\OrderAgreement;
 use Symfony\Component\Security\Csrf\CsrfToken;
@@ -30,12 +31,12 @@ class AgreementOrderProcessor implements JsonProcessorInterface
     public function process(PayloadInterface $payload, ?HandlerContext $context = null): JsonProcessorResult
     {
         /**
-         * @param SortablePayload $data
+         * @param SortableEntityPayload $data
          */
         $data = $payload->data;
-        $agreement = $data->entity;
+        $reordoredIds = $data->ids;
 
-        $tokenId = $this->csrfTokenService->getTokenId($agreement);
+        $tokenId = $this->csrfTokenService->getTokenId(new Agreement());
         $csrfToken = new CsrfToken($tokenId, $payload->token);
 
         if (!$this->csrfTokenManager->isTokenValid($csrfToken)) {
@@ -47,7 +48,7 @@ class AgreementOrderProcessor implements JsonProcessorInterface
             );
         }
 
-        ($this->orderAgreement)($agreement, $data->newOrder);
+        ($this->orderAgreement)($reordoredIds);
 
         return new JsonProcessorResult(
             success: true,

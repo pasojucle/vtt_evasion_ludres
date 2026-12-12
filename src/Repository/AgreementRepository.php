@@ -33,6 +33,11 @@ class AgreementRepository extends ServiceEntityRepository implements AgreementRe
         }
     }
 
+    public function flush(): void
+    {
+        $this->getEntityManager()->flush();
+    }
+
     public function remove(Agreement $agreement, bool $flush = true): void
     {
         $this->getEntityManager()->remove($agreement);
@@ -109,9 +114,13 @@ class AgreementRepository extends ServiceEntityRepository implements AgreementRe
         $andX->add((new Expr())->isNull('a.disabledAt'));
     }
 
-    public function findAllOrdered(): array
+    public function findByIds(array $ids): array
     {
         return $this->getAgreementQuery()
+            ->andWhere(
+                (new Expr())->in('ag.id', ':ids')
+            )
+            ->setParameter('ids', $ids)
             ->getQuery()
             ->getResult()
         ;

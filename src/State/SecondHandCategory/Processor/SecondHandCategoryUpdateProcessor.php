@@ -31,7 +31,7 @@ class SecondHandCategoryUpdateProcessor implements RedirectProcessorInterface
         return new RedirectProcessorResult(
             success: true,
             targetUrl: $this->urlContextService->decodeUrl($context->encodedFallback),
-            messageKey: 'secondHandCategory.flash.success.create',
+            messageKey: 'secondHandCategory.flash.success.edit',
             flashType: 'success',
         );
     }

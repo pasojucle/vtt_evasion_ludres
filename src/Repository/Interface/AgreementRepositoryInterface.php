@@ -10,9 +10,11 @@ interface AgreementRepositoryInterface
 {
     public function save(Agreement $agreement, bool $flush = true): void;
 
+    public function flush(): void;
+
     public function remove(Agreement $agreement, bool $flush = true): void;
 
     public function findNexOrder(): int;
 
-    public function findAllOrdered(): array;
+    public function findByIds(array $ids): array;
 }

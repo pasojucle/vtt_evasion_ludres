@@ -36,7 +36,8 @@ class NotificationMapper
         $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
 
         return new ListItemView(
-            id: sprintf('notification-item-%s', $notification->getId()),
+            id: (string) $notification->getId(),
+            prefix: 'notification-item',
             labels: [
                 new LabelView($notification->getTitle()),
                 new LabelView(sprintf('Du %s au %s', $notification->getStartAt()->format('d/m/y'), $notification->getEndAt()->format('d/m/y'))),

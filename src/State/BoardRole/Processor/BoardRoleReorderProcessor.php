@@ -10,6 +10,7 @@ use App\Core\Dto\ActionDirectPayload;
 use App\Core\Dto\HandlerContext;
 use App\Core\Dto\JsonProcessorResult;
 use App\Dto\Payload\SortablePayload;
+use App\Entity\BoardRole;
 use App\Service\CsrfTokenService;
 use App\UseCase\v2\BoardRole\OrderBoardRole;
 use Symfony\Component\Security\Csrf\CsrfToken;
@@ -18,7 +19,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 /**
  * @implements JsonProcessorInterface<ActionDirectPayload>
  */
-class BoardRoleOrderProcessor implements JsonProcessorInterface
+class BoardRoleReorderProcessor implements JsonProcessorInterface
 {
     public function __construct(
         private OrderBoardRole $orderBoardRole,
@@ -33,9 +34,8 @@ class BoardRoleOrderProcessor implements JsonProcessorInterface
          * @param SortablePayload $data
          */
         $data = $payload->data;
-        $boardRole = $data->entity;
 
-        $tokenId = $this->csrfTokenService->getTokenId($boardRole);
+        $tokenId = $this->csrfTokenService->getTokenId(new BoardRole());
         $csrfToken = new CsrfToken($tokenId, $payload->token);
 
         if (!$this->csrfTokenManager->isTokenValid($csrfToken)) {
@@ -47,7 +47,7 @@ class BoardRoleOrderProcessor implements JsonProcessorInterface
             );
         }
 
-        ($this->orderBoardRole)($boardRole, $data->newOrder);
+        ($this->orderBoardRole)($data->ids);
 
         return new JsonProcessorResult(
             success: true,

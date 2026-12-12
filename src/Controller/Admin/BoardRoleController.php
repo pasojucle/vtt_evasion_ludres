@@ -10,7 +10,7 @@ use App\Dto\Payload\SortablePayload;
 use App\Entity\BoardRole;
 use App\Form\Admin\BoardRoleType;
 use App\State\BoardRole\Processor\BoardRoleDeleteProcessor;
-use App\State\BoardRole\Processor\BoardRoleOrderProcessor;
+use App\State\BoardRole\Processor\BoardRoleReorderProcessor;
 use App\State\BoardRole\Processor\BoardRoleRestoreProcessor;
 use App\State\BoardRole\Processor\BoardRoleUpdateProcessor;
 use App\State\BoardRole\Provider\BoardRoleDeleteProvider;
@@ -91,17 +91,16 @@ class BoardRoleController extends AbstractController
         );
     }
 
-    #[Route('/ordonner/{boardRole}', name: '_order', requirements:['boardRole' => '\d+'], methods: ['POST'])]
+    #[Route('/reorder', name: '_reorder', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function adminBoardRoleOrder(
+    public function reorder(
         Request $request,
-        BoardRole $boardRole,
-        BoardRoleOrderProcessor $processor,
+        BoardRoleReorderProcessor $processor,
         ActionJsonHandler $handler,
     ): Response {
         return $handler->handle(
             $request,
-            SortablePayload::fromRequest($boardRole, $request),
+            SortablePayload::fromRequest($request),
             $processor
         );
     }

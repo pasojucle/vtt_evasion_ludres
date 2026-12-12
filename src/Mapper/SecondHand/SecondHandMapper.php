@@ -31,7 +31,8 @@ class SecondHandMapper
     ): ListItemView {
         $state = $entity->getState();
         return new ListItemView(
-            id: sprintf('secondhand-item-%s', $entity->getId()),
+            id: (string) $entity->getId(),
+            prefix: 'secondhand-item',
             labels: [
                 new LabelView($entity->getName()),
             ],

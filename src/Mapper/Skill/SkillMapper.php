@@ -27,7 +27,8 @@ class SkillMapper
         string $targetUrl,
     ): ListItemView {
         return new ListItemView(
-            id: sprintf('skill-item-%s', $skill->getId()),
+            id: (string) $skill->getId(),
+            prefix: 'skill-item',
             labels: [
                     new LabelView($skill->getContent()),
                 ],

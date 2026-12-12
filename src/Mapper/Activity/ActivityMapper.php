@@ -33,7 +33,8 @@ class ActivityMapper
             $participantsTotal = (string) $participantTotalByEntity[$entity->getId()][$isComplete ? 'present' : 'count'];
         }
         return new ListItemView(
-            id: sprintf('activity-item-%s', $entity->getId()),
+            id: (string) $entity->getId(),
+            prefix: 'board-role-item-%s',
             labels: [
                     new LabelView($entity->getStartAt()->format('d/m/y'), LabelView::TYPE_DATE),
                     new LabelView($entity->getTitle()),

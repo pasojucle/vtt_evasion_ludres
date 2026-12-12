@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\BoardRole;
 use App\Repository\Interface\BoardRoleRepositoryInterface;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query\Expr;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -32,6 +33,11 @@ class BoardRoleRepository extends ServiceEntityRepository implements BoardRoleRe
         }
     }
 
+    public function flush(): void
+    {
+        $this->getEntityManager()->flush();
+    }
+
     public function remove(BoardRole $entity, bool $flush = true): void
     {
         $this->getEntityManager()->remove($entity);
@@ -43,15 +49,24 @@ class BoardRoleRepository extends ServiceEntityRepository implements BoardRoleRe
 
     public function findBoardRoleQuery(): QueryBuilder
     {
-        return $this->createQueryBuilder('br')
-            ->orderBy('br.orderBy', 'ASC')
-            ->addOrderBy('br.name', 'ASC')
-        ;
+        return $this->createQueryBuilder('br');
     }
 
     public function findAllOrdered(): array
     {
         return $this->findBoardRoleQuery()
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
+    public function findByIds(array $ids): array
+    {
+        return $this->findBoardRoleQuery()
+            ->andWhere(
+                (new Expr())->in('br.id', ':ids')
+            )
+            ->setParameter('ids', $ids)
             ->getQuery()
             ->getResult()
         ;
@@ -88,11 +103,17 @@ class BoardRoleRepository extends ServiceEntityRepository implements BoardRoleRe
             ->setParameter('term', '%' . strtolower($term) . '%');
     }
 
-    public function filterSort(QueryBuilder $qb, string $sort): void
+    public function filterSortByName(QueryBuilder $qb, string $sort): void
     {
         $direction = strtoupper($sort) === 'ASC' ? 'ASC' : 'DESC';
         $qb
             ->orderBy('br.name', $direction);
+    }
+
+    public function filterSortByOrder(QueryBuilder $qb): void
+    {
+        $qb
+            ->orderBy('br.orderBy', 'ASC');
     }
 
     public function filterActive(QueryBuilder $qb): void

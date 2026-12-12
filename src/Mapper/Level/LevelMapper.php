@@ -14,17 +14,13 @@ use App\Dto\View\LinkView;
 use App\Dto\View\ListItemView;
 use App\Entity\Level;
 use App\Repository\MemberRepository;
-use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class LevelMapper
 {
     public function __construct(
         private MemberRepository $memberRepository,
         private UrlContextService $urlContextService,
-        private CsrfTokenService $csrfTokenService,
-        private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
     }
 
@@ -33,11 +29,9 @@ class LevelMapper
         string $targetUrl,
         int $currentSeason,
     ): ListItemView {
-        $tokenId = $this->csrfTokenService->getTokenId($level);
-        $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
-
         return new ListItemView(
-            id: sprintf('level-item-%s', $level->getId()),
+            id: (string) $level->getId(),
+            prefix: 'level-item-%s',
             labels: [
                 new LabelView($level->getTitle()),
             ],
@@ -46,7 +40,6 @@ class LevelMapper
             counter: $this->counter($level, $currentSeason),
             isDeleted: $level->isDeleted(),
             dropdown: $this->dropDown($level, $targetUrl),
-            csrfToken: $tokenValue,
             gridTemplateRow: 'grid-cols-[20px_1fr]',
             gridTemplateBadges: 'grid-cols-[1fr_70px]',
         );

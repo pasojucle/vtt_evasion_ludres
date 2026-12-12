@@ -5,17 +5,21 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Core\Handler\ActionFormHandler;
-use App\Dto\DtoTransformer\RegistrationStepDtoTransformer;
+use App\Core\Handler\ActionJsonHandler;
+use App\Core\Handler\ListPaginatedHandler;
+use App\Dto\Payload\SortablePayload;
 use App\Entity\RegistrationStep;
 use App\Entity\RegistrationStepGroup;
 use App\Form\Admin\RegistrationStepType;
 use App\Repository\RegistrationStepGroupRepository;
-use App\Repository\RegistrationStepRepository;
 use App\Service\OrderByService;
 use App\State\RegistrationStep\Processor\RegistrationStepDeleteProcessor;
+use App\State\RegistrationStep\Processor\RegistrationStepOrderProcessor;
+use App\State\RegistrationStep\Processor\RegistrationStepUpdateProcessor;
 use App\State\RegistrationStep\Provider\RegistrationStepDeleteProvider;
+use App\State\RegistrationStep\Provider\RegistrationStepListProvider;
+use App\State\RegistrationStep\Provider\RegistrationStepUpdateProvider;
 use App\UseCase\Registration\GetRegistrationByTypes;
-use App\UseCase\RegistrationStep\EditRegistrationStep;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,25 +30,23 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class RegistrationStepController extends AbstractController
 {
     public function __construct(
-        private RegistrationStepRepository $registrationStepRepository,
         private RegistrationStepGroupRepository $registrationStepGroupRepository,
         private OrderByService $orderByService,
-        private RegistrationStepDtoTransformer $registrationStepDtoTransformer,
     ) {
     }
 
     #[Route('/list', name: '_list', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function adminRegistrationSteps(
+        Request $request,
+        RegistrationStepListProvider $provider,
+        ListPaginatedHandler $handler,
         GetRegistrationByTypes $registrationByTypes
     ): Response {
-        list($labels, $registrationByTypes) = $registrationByTypes->execute();
-
-        return $this->render('registration_step/admin/registrationList.html.twig', [
-            'registrationStepGroups' => $this->registrationStepGroupRepository->findAll(),
-            'registrationByTypes' => $registrationByTypes,
-            'labels' => $labels,
-        ]);
+        return $handler->handle(
+            $request,
+            $provider,
+        );
     }
 
     #[Route('/Group/ordonner/{group}', name: '_group_order', methods: ['GET', 'POST'], options:['expose' => true])]
@@ -61,40 +63,53 @@ class RegistrationStepController extends AbstractController
         return $this->redirectToRoute('admin_registration_step_list');
     }
 
-    #[Route('/ordonner/{registrationStep}', name: '_order', methods: ['GET', 'POST'], options:['expose' => true])]
+    #[Route('/reorder', name: '_reorder', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function adminregistrationStepOrder(
+    public function reodor(
         Request $request,
-        RegistrationStep $registrationStep
+        RegistrationStepOrderProcessor $processor,
+        ActionJsonHandler $handler,
     ): Response {
-        $newOrder = $request->request->get('newOrder');
-        if (null !== $newOrder) {
-            $regitrationSteps = $this->registrationStepRepository->findByGroup($registrationStep->getRegistrationStepGroup()->getId());
-            $this->orderByService->setNewOrders($registrationStep, $regitrationSteps, (int) $newOrder);
-        }
-
-        return $this->redirectToRoute('admin_registration_step_list');
+        return $handler->handle(
+            $request,
+            SortablePayload::fromRequest($request),
+            $processor
+        );
     }
 
-    #[Route('/{registrationStep}', name: '_edit', defaults:['registrationStep' => null], methods: ['GET', 'POST'])]
+    #[Route('/add', name: '_add', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function adminRegistrationStep(
+    public function add(
         Request $request,
-        EditRegistrationStep $editRegistrationStep,
-        ?RegistrationStep $registrationStep
+        RegistrationStepUpdateProvider $provider,
+        RegistrationStepUpdateProcessor $processor,
+        ActionFormHandler $handler,
     ): Response {
-        $form = $this->createForm(RegistrationStepType::class, $registrationStep);
+        return $handler->handle(
+            $request,
+            new RegistrationStep(),
+            $provider,
+            $processor,
+            RegistrationStepType::class
+        );
+    }
 
-        $form->handleRequest($request);
-        if ($request->isMethod('POST') && $form->isSubmitted() && $form->isValid()) {
-            $editRegistrationStep->execute($request, $form);
-            return $this->redirectToRoute('admin_registration_step_list');
-        }
-
-        return $this->render('registration_step/admin/registrationStep.html.twig', [
-            'registrationStep' => $this->registrationStepDtoTransformer->fromEntity($registrationStep),
-            'form' => $form->createView(),
-        ]);
+    #[Route('/edit/{registrationStep}', name: '_edit', defaults:['registrationStep' => null], methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function edit(
+        Request $request,
+        RegistrationStepUpdateProvider $provider,
+        RegistrationStepUpdateProcessor $processor,
+        ?RegistrationStep $registrationStep,
+        ActionFormHandler $handler,
+    ): Response {
+        return $handler->handle(
+            $request,
+            $registrationStep,
+            $provider,
+            $processor,
+            RegistrationStepType::class
+        );
     }
 
     #[Route('/supprimer/{registrationStep}', name: '_delete', methods: ['GET', 'POST'])]
