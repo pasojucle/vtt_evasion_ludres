@@ -44,8 +44,8 @@ class Link implements SortableInterface
     #[ORM\Column(type: 'integer', options:['default' => 1])]
     private int $position = 1;
 
-    #[ORM\Column(type: 'integer')]
-    private int $orderBy = -1;
+    #[ORM\Column(type: 'integer', nullable: true)]
+    private ?int $orderBy = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $content = null;

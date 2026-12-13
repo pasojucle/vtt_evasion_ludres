@@ -7,8 +7,11 @@ namespace App\Mapper\RegistrationStep;
 use App\Core\Contract\Filter\FilterConfigInterface;
 use App\Core\Dto\HandlerContext;
 use App\Dto\Enum\ColorVariant;
+use App\Dto\Enum\DropdownVariant;
+use App\Dto\Enum\RoundedVariant;
 use App\Dto\Enum\Size;
 use App\Dto\Filter\RegistrationStepFilter;
+use App\Dto\View\DropdownView;
 use App\Dto\View\HtmlAttributeView;
 use App\Dto\View\LinkView;
 use App\Dto\View\ListGroupView;
@@ -61,6 +64,7 @@ class RegistrationStepListMapper
                 sortableUrl: $this->urlGenerator->generate('admin_registration_step_reorder', []),
                 csrfToken: $tokenValue,
             ), $registrationStepsByGroup),
+            dropdown: $this->dropdown($targetUrl),
             advancedFilter: new LinkView(
                 url: $this->urlGenerator->generate('admin_fiter_advanced', array_merge(['route' => $route], $filter->toQueryParams())),
                 icon: 'lucide:settings-2',
@@ -88,6 +92,22 @@ class RegistrationStepListMapper
                 size: Size::SM,
                 label: 'Retour',
             ),
+        );
+    }
+
+    private function dropdown(string $targetUrl): DropdownView
+    {
+        return  new DropdownView(
+            variant: DropdownVariant::BUTTON,
+            rounded: RoundedVariant::ROUNDED,
+            menuItems: [
+                new LinkView(
+                    label: 'Groupe des étapes d\'inscription',
+                    url: $this->urlContextService->generateUrl('admin_registration_step_group_list', [], $targetUrl),
+                    variant: ColorVariant::DROPDOWN,
+                    icon: 'lucide:settings',
+                ),
+            ],
         );
     }
 }

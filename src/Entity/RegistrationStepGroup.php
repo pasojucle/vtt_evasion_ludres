@@ -20,13 +20,13 @@ class RegistrationStepGroup implements SortableInterface
 {
     #[Column(type: 'integer')]
     #[Id, GeneratedValue(strategy: 'AUTO')]
-    private int $id;
+    private ?int $id = null;
 
     #[Column(type: 'string', length: 50)]
     private string $title;
 
-    #[Column(type: 'integer')]
-    private int $orderBy;
+    #[Column(type: 'integer', nullable: true)]
+    private ?int $orderBy = null;
 
     #[OneToMany(targetEntity: RegistrationStep::class, mappedBy: 'registrationStepGroup')]
     #[OrderBy(['orderBy' => 'ASC'])]

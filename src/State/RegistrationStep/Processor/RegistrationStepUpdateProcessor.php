@@ -33,7 +33,7 @@ class RegistrationStepUpdateProcessor implements RedirectProcessorInterface
         return new RedirectProcessorResult(
             success: true,
             targetUrl: $this->urlContextService->decodeUrl($context->encodedFallback),
-            messageKey: 'registrationStep.flash.success.edit',
+            messageKey: 'registration_step.flash.success.edit',
             flashType: 'success',
         );
     }

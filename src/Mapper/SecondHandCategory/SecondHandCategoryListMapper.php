@@ -67,6 +67,13 @@ class SecondHandCategoryListMapper
                     new HtmlAttributeView('data-action', 'click->dropdown#close'),
                 ],
             ),
+            fallback: new LinkView(
+                $this->urlContextService->decodeUrl($context->encodedFallback),
+                variant: ColorVariant::GOST,
+                icon: 'lucide:chevron-left',
+                size: Size::SM,
+                label: 'Retour'
+            ),
         );
     }
 }

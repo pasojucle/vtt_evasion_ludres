@@ -70,7 +70,7 @@ class SecondHandListMapper
         return $this->dropdownSettingsMapper->mapToView('SECOND_HAND', $targetUrl, RoundedVariant::ROUNDED, [
             new LinkView(
                 label: 'Catégories',
-                url: $this->urlGenerator->generate('admin_second_hand_category_list'),
+                url: $this->urlContextService->generateUrl('admin_second_hand_category_list', [], $targetUrl),
                 variant: ColorVariant::DROPDOWN,
                 icon: 'lucide:settings',
             ),

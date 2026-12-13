@@ -50,7 +50,7 @@ class RegistrationMapper
 
         return new ListItemView(
             id: (string) $entity->getId(),
-            prefix: 'registration-item',
+            prefix: 'registration-step-item',
             labels: [
                 new LabelView($identity->getFullName()),
             ],

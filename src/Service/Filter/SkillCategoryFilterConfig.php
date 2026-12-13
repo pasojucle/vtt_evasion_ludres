@@ -45,7 +45,7 @@ class SkillCategoryFilterConfig implements FilterConfigInterface
                     'required' => false,
                     'attr' => [
                         'placeholder' => 'Nom',
-                        'data-action' => 'change->filter#submit'
+                        'data-action' => 'input->filter#submit'
                     ],
                 ],
             )

@@ -31,7 +31,7 @@ class RegistrationStepDeleteProcessor implements RedirectProcessorInterface
 
         return new RedirectProcessorResult(
             success: true,
-            messageKey: 'message.flash.success.delete',
+            messageKey: 'registration_step.flash.success.delete',
             targetUrl: $this->urlContextService->decodeUrl($context->encodedFallback),
             flashType: 'success'
         );
