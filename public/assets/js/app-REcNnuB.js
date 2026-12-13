@@ -1,0 +1,164 @@
+
+import { handleCheckChange, formToggle } from './form.js';
+import { Form } from './formValidator.js';
+import { addDeleteLink, initAddItemLink } from './entityCollection.js'
+
+var formValidator;
+
+document.addEventListener("DOMContentLoaded", (event) => {
+    // $(document).on('change', '.filters select, .filters .btn, .filters input', submitFom);
+    // $(document).on('change', '.form-modifier', formModifier);
+    // $(document).on('click', 'button.form-modifier', formModifier);
+    // $(document).on('click', '.orderline-quantity, .orderline-remove', setOrderLineQuantity);
+    // $(document).on('click', '.order-status, .delete-error', anchorAsynchronous);
+    // $(document).on('click', '*[data-action="toggle-down"]', toggleDown);
+
+    // if (window.matchMedia("(min-width: 800px)").matches) {
+    //     $(document).on('mouseenter', '.block-flash .block-title, .block-flash .block-body', addUp);
+    //     $(document).on('mouseleave', '.block-flash .block-title, .block-flash .block-body', addDown);
+    // }
+    
+    // initAddItemLink();
+    // addDeleteLink();
+
+    // document.querySelectorAll('.check-toggle').forEach(element => {
+    //     element.addEventListener('change', handleCheckChange);
+    //     formToggle(element);
+    // })
+    // const form = document.querySelector('form');
+    // if (form) {
+    //     formValidator = new Form(form);
+    // }
+
+    // document.querySelectorAll('.foreign-born').forEach((element) => {
+    //     element.addEventListener('click', toggleBirthPlace);
+    // })
+});
+
+
+const toggleBirthPlace = () => {
+    document.querySelectorAll('input[name$="[birthPlace]"], input[name$="[birthCountry]"], select[name$="[birthCommune]"]').forEach((element) => {
+        const parent = element.closest('.birth-place')
+        parent.classList.toggle('d-none');
+        let required = true;
+        if (parent.classList.contains('d-none')) {
+            element.value = null;
+            parent.querySelectorAll('.ts-control .clear-button').forEach((element) => {
+                element.click();
+            })
+            required = false;
+        }
+        element.required = required;
+    })
+    formValidator.validate();
+}
+
+
+function formModifier(event) {
+    console.log("formModifier")
+    event.preventDefault();
+    const form = event.target.closest('form');
+    const target = event.target.dataset.modifier;
+    const addToFetch = event.target.dataset.addToFetch;
+    const data = new FormData(form, event.submitter);
+    data.append(`${form.name}[handler]`, event.target.name)
+    if (event.target.type === 'button') {
+        data.append(event.target.name, 1)
+    }
+    if (addToFetch !== undefined) {
+        data.append(`${form.name}[${addToFetch}]`, event.target.dataset[addToFetch]);
+    }
+
+    const url = form.getAttribute('action') ? form.getAttribute('action') : window.location.href;
+    fetch(url, {
+        method: form.getAttribute('method'),
+        body : data,
+    })
+    .then((response) => response.text())
+    .then((text)=> {
+        const htmlElement = document.createRange().createContextualFragment(text);
+        const targetEl = document.getElementById(target);
+        targetEl.replaceWith(htmlElement.getElementById(target));
+        $('.js-datepicker').datepicker({
+            format: 'yyyy-mm-dd hh:ii',
+        });
+        initAddItemLink();
+        switchEventListener();
+        targetEl.querySelectorAll('.form-modifier').forEach((element) => {
+            element.addEventListener('change', formModifier);
+        });
+        if (formValidator) {
+            formValidator.addEventListenerChange(targetEl);
+        }
+    });
+}
+
+function setOrderLineQuantity(e) {
+    e.preventDefault();
+
+    const form = $(this).closest('form');
+    let data = {};
+    data[$(this).attr('name')] = $(this).val();
+
+    data[$(this).parent().data('lineName')] = $(this).parent().data('lineId');
+
+    $.ajax({
+        url : form.attr('action'),
+        type: form.attr('method'),
+        data : data,
+        success: function(html) {
+          $('#order').replaceWith(
+            $(html).find('#order')
+          );
+        }
+      });
+}
+
+function anchorAsynchronous(e) {
+    e.preventDefault();
+    const route = $(this).attr('href');
+    const container = $(this).closest('ul').attr('id');
+    const elementsToUpdate = ['#'+container, '.wrapper-title .badge.badge-info','nav.paginator.margin-top','nav.paginator.margin-bottom','nav.paginator.margin-both'];
+    $.ajax({
+        url : route,
+        success: function(html) {
+            elementsToUpdate.forEach((element) => {
+                if ($(element)) {
+                    $(element).replaceWith($(html).find(element));
+                }
+            });
+        }
+      });
+}
+
+
+
+
+function addDown(e) {
+    $(this).closest('div.block').find('i').removeClass('fa-caret-square-up').addClass('fa-caret-square-down');
+}
+
+function addUp(e) {
+    $(this).closest('div.block').find('i').addClass('fa-caret-square-up').removeClass('fa-caret-square-down');
+}
+
+export function resize(object) {
+    if (object.getAttribute('data')) {
+        const parent = object.parentNode;
+        const computedStyle = getComputedStyle(parent);
+        const width = parent.clientWidth - parseFloat(computedStyle.paddingLeft) - parseFloat(computedStyle.paddingRight);
+        object.width = width;
+        object.height = parent.dataset.ratio * width;
+        return;
+    }
+    object.height = 0;
+}
+// const addBikeRideTypeChangeListener = () => {
+//     if (document.querySelector('select#bike_ride_bikeRideType')){
+//         document.querySelector('select#bike_ride_bikeRideType').addEventListener('change', handleChangeBikeRideType)
+//     }
+// }
+
+// const handleChangeBikeRideType = () => {
+//     document.querySelector('#bike_ride_bikeRideTypeChanged').value = 1;
+// }

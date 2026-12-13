@@ -48,7 +48,8 @@ phpstan.neon
 ###< phpunit/phpunit ###
 
 ###> symfony/asset-mapper ###
-/public/assets/
+#/public/assets/
+public/assets/v4.1.11/
 /assets/vendor/
 ###< symfony/asset-mapper ###
 

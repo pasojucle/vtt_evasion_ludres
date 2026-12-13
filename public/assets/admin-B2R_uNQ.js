@@ -1,0 +1,34 @@
+import './stimulus_bootstrap.js';
+import 'tom-select/dist/css/tom-select.default.css';
+
+/*
+ * Welcome to your app's main JavaScript file!
+ *
+ * We recommend including the built version of this JavaScript file
+ * (and its CSS file) in your base layout (base.html.twig).
+ */
+
+// any CSS you import will output into a single css file (app.css in this case)
+import './styles/app.css';
+// import './styles/common.css';
+// import './styles/modal.css';
+// import './styles/dropdown.css';
+
+// import './styles/radio.css';
+// import './styles/component/checkbox.css';
+// import './styles/component/radio-group.css';
+// import './styles/health.css';
+// import './styles/list-group.css';
+// import './styles/loader.css';
+// import './styles/bootstrap.css';
+// import './styles/tiptap.css';
+// import './styles/dashboard.css';
+
+import './js/app.js';
+
+// import './js/form.js';
+// import './js/modal.js';
+// import './js/media_position.js';
+// import './js/isGranted.js';
+// import './js/uploadFile.js';
+import './js/turbo/skeleton.js';
