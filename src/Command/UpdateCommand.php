@@ -25,9 +25,6 @@ class UpdateCommand
         ['cmd' => ['geo:load:data'], 'onlyOne' => true],
         ['cmd' => ['geo:convert:town'], 'onlyOne' => true],
         ['cmd' => ['media:migrate-location'], 'onlyOne' => true],
-        ['cmd' => ['ux:icons:lock'], 'onlyOne' => false],
-        ['cmd' => ['tailwind:build'], 'onlyOne' => false],
-        ['cmd' => ['asset-map:compile'], 'onlyOne' => false],
     ];
 
     public function __construct(
