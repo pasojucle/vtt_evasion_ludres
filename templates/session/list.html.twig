@@ -29,12 +29,12 @@
                                         {% endif %}
                                         {% if session.practice or session.bikeType %}
                                             <div class="flex gap-2">
-                                                {% if session.practice %}
+                                                {# {% if session.practice %}
                                                     {{ include('components/_badge.html.twig', { badge: session.practice }) }}
                                                 {% endif %}
                                                 {% if session.bikeType %}
                                                     {{ include('components/_badge.html.twig', { badge: session.bikeType }) }}
-                                                {% endif %}
+                                                {% endif %} #}
                                             </div>
                                         {% endif %}
                                         {% if not session.bikeRide.bikeRideType.isSchool and session.bikeRide.isMultiClusters %}

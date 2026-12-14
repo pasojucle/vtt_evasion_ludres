@@ -136,7 +136,6 @@ readonly class ActionFormHandler
 
             return new RedirectResponse($result->targetUrl, Response::HTTP_SEE_OTHER);
         }
-        dump($result, $provider);
 
         if ($result instanceof TurboStreamProcessorResult && $provider instanceof TurboStreamProviderInterface) {
             $flash = $result->messageKey ? new FlashMessage($result->flashType, $result->messageKey) : null;

@@ -33,7 +33,7 @@ class LicenceReadMapper
             licenceId: $licence->getId(),
             number: $entity->getLicenceNumber(),
             season: new BadgeView(
-                sprintf('%s - %s', $season, $season - 1),
+                sprintf('%s - %s', $season - 1, $season),
                 ColorVariant::ACCENT,
             ),
             createdAt: $licence->getCreatedAt()?->format('m/d/Y') ?? 'Inconnue',

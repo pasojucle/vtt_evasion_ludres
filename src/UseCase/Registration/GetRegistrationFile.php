@@ -59,7 +59,6 @@ class GetRegistrationFile
         foreach ($steps as $step) {
             $step = $this->registrationStepDtoTransformer->fromEntity($step, $member, $userDto, 1, DisplayModeEnum::FILE);
             if (null !== $step->pdfFilename) {
-                dump($step);
                 $this->files[$step->outputFilename][] = [
                     'filename' => $step->pdfPath,
                     'form' => $step->form,
