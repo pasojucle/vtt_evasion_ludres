@@ -42,13 +42,13 @@ class ClusterFrameReadProvider implements ComponentProviderInterface
         $bikeRide = $data->getBikeRide();
 
         return $this->clusterFrameReadMapper->mapToView(
-            $data,
-            $this->security->isGranted('BIKE_RIDE_EDIT', $bikeRide),
-            $this->authorizationsByUser($userIds),
-            $this->participationsByUser($userIds),
-            $this->memberRepository->findFramersByBikeRide($bikeRide),
-            $this->seasonService->getCurrentSeason(),
-            $this->urlContextService->encodeUrl('admin_cluster_list_activity', ['bikeRide' => $bikeRide->getId()]),
+            cluster: $data,
+            isEditable: $this->security->isGranted('BIKE_RIDE_EDIT', $bikeRide),
+            authorizationsByUser: $this->authorizationsByUser($userIds),
+            participationsByUser: $this->participationsByUser($userIds),
+            framers: $this->memberRepository->findFramersByBikeRide($bikeRide),
+            currentSeason: $this->seasonService->getCurrentSeason(),
+            fallback: $this->urlContextService->encodeUrl('admin_cluster_list_activity', ['bikeRide' => $bikeRide->getId()]),
         );
     }
 }

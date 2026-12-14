@@ -51,7 +51,11 @@ class SessionSwitchProvider implements FormComponentProviderInterface, TurboStre
 
     public function getFormOptions(object $data, ?HandlerContext $context = null): array
     {
-        return [];
+        return [
+            'attr' => [
+                'data-action' => 'turbo:submit-end->sheet#handleFormSubmit',
+            ]
+        ];
     }
 
     /** @param Cluster $data  */

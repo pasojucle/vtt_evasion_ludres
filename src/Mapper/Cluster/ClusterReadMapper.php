@@ -49,6 +49,7 @@ class ClusterReadMapper
         $isSchoolActivity = $cluster->getBikeRide()->isSchoolActivity();
         $isComplete = $cluster->isComplete() ?? false;
         $allowedAvailabilities = [AvailabilityEnum::REGISTERED, AvailabilityEnum::AVAILABLE];
+        $isFrameCluster = false;
 
         $totalFramers = 0;
         $presentFramers = 0;
@@ -65,6 +66,7 @@ class ClusterReadMapper
                 $participationsByUser[$user->getId()] ?? 0,
                 $isComplete,
                 $isEditable,
+                $isFrameCluster,
                 $currentSeason,
                 $fallback,
             );

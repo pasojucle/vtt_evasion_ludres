@@ -39,8 +39,9 @@ class ClusterFrameReadMapper
         string $fallback,
     ): ClusterView {
         $pratice = $cluster->getPractice();
-        $isComplete = true;
+        $isComplete = false;
         $allowedAvailabilities = [AvailabilityEnum::REGISTERED, AvailabilityEnum::AVAILABLE];
+        $isFrameCluster = true;
 
         $particpants = [];
         foreach ($cluster->getSessions() as $session) {
@@ -51,6 +52,7 @@ class ClusterFrameReadMapper
                 $participationsByUser[$user->getId()] ?? 0,
                 $isComplete,
                 $isEditable,
+                $isFrameCluster,
                 $currentSeason,
                 $fallback,
             );

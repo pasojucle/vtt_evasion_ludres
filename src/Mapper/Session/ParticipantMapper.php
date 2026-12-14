@@ -19,11 +19,11 @@ use App\Entity\Licence;
 use App\Entity\LicenceAgreement;
 use App\Entity\Member;
 use App\Entity\Session;
+use App\Entity\User;
 use App\Mapper\Level\LevelBadgeMapper;
 use App\Mapper\LicenceAuthorization\LicenceAuthorizationBadgeMapper;
 use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
-use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -35,7 +35,6 @@ class ParticipantMapper
         private LicenceAuthorizationBadgeMapper $licenceAuthorizationBadgeMapper,
         private UrlGeneratorInterface $urlGenerator,
         private TranslatorInterface $translator,
-        private Security $security,
         private UrlContextService $urlContextService,
         private CsrfTokenManagerInterface $csrfTokenManager,
         private CsrfTokenService $csrfTokenService,
@@ -48,6 +47,7 @@ class ParticipantMapper
         int $participations,
         bool $isClusterComplete,
         bool $isEditable,
+        bool $isFrameCluster,
         int $currentSeason,
         ?string $fallback
     ): ParticipantView {
@@ -107,14 +107,16 @@ class ParticipantMapper
                 size: Size::ICON,
             ) : null,
             dropdown: $this->dropdown(
+                $user,
                 $session,
                 $authorizations['BACK_HOME_ALONE'] ?? null,
                 $isClusterComplete,
                 $isEditable,
-                $fallback
+                $availability,
+                $isFrameCluster,
             ),
             indicators: $indicators,
-            action: $this->getAction($session, $isPresent, $isClusterComplete, $warningMessageId),
+            action: $this->getAction($session, $isPresent, $isFrameCluster, $isClusterComplete, $warningMessageId),
             status: ($isClusterComplete)
                 ? ($isPresent)
                     ? new BadgeView(
@@ -143,16 +145,16 @@ class ParticipantMapper
     }
 
     private function dropdown(
+        User $user,
         Session $session,
         ?LicenceAgreement $backHomeAuthorization,
         bool $isClusterComplete,
         bool $isEditable,
-        ?string $referer,
+        AvailabilityEnum $availability,
+        bool $isFrameCluster,
     ): DropdownView {
-        $user = $session->getUser();
-        
         $infoItems = [];
-        if (AvailabilityEnum::NONE !== $availability = $session->getAvailability()) {
+        if (AvailabilityEnum::NONE !== $availability) {
             $infoItems[] = new DropdownItemView(
                 $availability->trans($this->translator),
                 $availability->getIcon(),
@@ -175,7 +177,7 @@ class ParticipantMapper
 
         $menuItems = [];
         if ($isEditable && !$isClusterComplete) {
-            if (in_array($session->getAvailability(), [AvailabilityEnum::NONE, AvailabilityEnum::AVAILABLE, AvailabilityEnum::REGISTERED])) {
+            if (!$isFrameCluster && in_array($availability, [AvailabilityEnum::NONE, AvailabilityEnum::AVAILABLE, AvailabilityEnum::REGISTERED])) {
                 $cluster = $session->getCluster();
                 $menuItems[] = new LinkView(
                     label: 'Changer de groupe',
@@ -201,16 +203,6 @@ class ParticipantMapper
                 );
             }
         }
-            
-        if ($this->security->isGranted('ROLE_ALLOWED_TO_SWITCH')) {
-            $menuItems[] = new LinkView(
-                label: 'Se connecter en tant que',
-                variant: ColorVariant::DROPDOWN,
-                url: $this->urlContextService->generateUrl('home', ['_switch_user' => $user->getLicenceNumber()], $referer),
-                icon: 'lucide:arrow-left-right',
-            );
-        }
-
 
         return new DropdownView(
             title: $user->getIdentity()->getFullName(),
@@ -219,10 +211,25 @@ class ParticipantMapper
         );
     }
 
-    private function getAction(Session $session, bool $isPresent, bool $isClusterComplete, ?string $warningMessageId): ?LinkView
+    private function getAction(Session $session, bool $isPresent, bool $isframeCluster, bool $isClusterComplete, ?string $warningMessageId): ?LinkView
     {
         if ($isClusterComplete) {
             return null;
+        }
+
+        if ($isframeCluster) {
+            $cluster = $session->getCluster();
+            return new LinkView(
+                url: $this->urlGenerator->generate('admin_bike_ride_switch_cluster', ['cluster' => $cluster->getId(), 'session' => $session->getId()]),
+                variant: ColorVariant::OUTLINE,
+                size: Size::ICON,
+                icon: 'lucide:refresh-cw',
+                htmlAttributes: [
+                    new HtmlAttributeView('data-turbo-frame', LinkView::SHEET_CONTENT),
+                    new HtmlAttributeView('data-action', 'click->dropdown#close'),
+                ],
+                title: 'Changer de groupe',
+            );
         }
 
         $tokenId = $this->csrfTokenService->getTokenId($session);
