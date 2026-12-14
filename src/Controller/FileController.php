@@ -40,7 +40,7 @@ class FileController extends AbstractController
         string $filename,
         ?string $subDirectory,
     ): Response {
-        $baseDiretoryPath = $resolver->resolveDirectory($directory)->getBaseDirectoryPath();
+        $baseDiretoryPath = $resolver->resolveDirectory($directory)?->getBaseDirectoryPath();
         if (!$baseDiretoryPath) {
             throw $this->createNotFoundException('Le répertoire demandé n’est pas valide.');
         }
