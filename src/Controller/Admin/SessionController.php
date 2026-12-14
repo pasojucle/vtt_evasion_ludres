@@ -112,7 +112,7 @@ class SessionController extends AbstractController
     ): Response {
         return $handler->handle(
             $request,
-            new AssociateResourcePayload($session, $session->getCluster()),
+            $session,
             $provider,
             $processor
         );

@@ -8,7 +8,6 @@ use App\Core\Contract\Provider\FormComponentProviderInterface;
 use App\Core\Contract\Provider\TurboStreamProviderInterface;
 use App\Core\Dto\FlashMessage;
 use App\Core\Dto\HandlerContext;
-use App\Dto\Payload\AssociateResourcePayload;
 use App\Dto\View\Cluster\ClusterView;
 use App\Dto\View\DialogModalView;
 use App\Entity\Session;
@@ -23,7 +22,7 @@ use App\State\Cluster\Trait\ClusterDataProviderTrait;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /**
- * @implements FormComponentProviderInterface<AssociateResourcePayload>
+ * @implements FormComponentProviderInterface<Session>
  */
 class SessionDeleteProvider implements FormComponentProviderInterface, TurboStreamProviderInterface
 {
@@ -46,7 +45,7 @@ class SessionDeleteProvider implements FormComponentProviderInterface, TurboStre
         return $this->destructiveModalMapper->mapToView(
             sprintf(
                 '<p>Etes vous certain de supprimer<br> %s',
-                $data->parent->getUser()->getIdentity()->getFullName(),
+                $data->getUser()->getIdentity()->getFullName(),
             )
         );
     }

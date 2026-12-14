@@ -24,15 +24,15 @@ class SessionDeleteProcessor implements TurboStreamProcessorInterface
 
     public function process(PayloadInterface $payload, ?HandlerContext $context = null): TurboStreamProcessorResult
     {
-        $data = $payload->data;
+        $session = $payload->data;
 
-        ($this->removeSession)($data->session);
+        ($this->removeSession)($session);
 
         return new TurboStreamProcessorResult(
             success: true,
             messageKey: 'session.flash.success.delete',
             flashType: 'success',
-            data: $data->cluster,
+            data: $session->getCluster(),
         );
     }
 }

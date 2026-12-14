@@ -15,9 +15,8 @@ class RemoveSession
     ) {
     }
 
-    public function __invoke(
-        Session $session,
-    ): OperationResult {
+    public function __invoke(Session $session): OperationResult
+    {
         $this->sessionRepository->remove($session);
 
         return OperationResult::success();
