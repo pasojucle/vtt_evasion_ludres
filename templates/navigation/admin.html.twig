@@ -22,28 +22,25 @@
 
 </div>
 
-<nav
+<nav 
+    class="bg-slate-900 flex flex-col shadow-xl text-slate-200 select-none z-50 overflow-hidden
+        fixed top-17.5 -translate-x-full bottom-0 inset-x-0 transition-all duration-1000 ease-in-out
+        sm:translate-x-0 sm:left-0 sm:top-0 sm:w-64 2xl:w-80 sm:h-screen " 
     data-nav-sm-target="container"
-    class="fixed inset-y-0 left-0 z-40 w-full sm:w-64 2xl:w-80
-        -translate-x-full sm:translate-x-0
-        transition-transform duration-300 ease-out
-        bg-slate-900 text-slate-200 shadow-xl select-none
-        pt-[76px] sm:pt-0
-        flex flex-col"
 >
     <!-- Header avec Logo -->
-    <div class="hidden lg:flex shrink-0 items-center gap-4 px-6 py-5 2xl:px-8 bg-slate-950/50 border-b border-white/5">
-        <div class="w-10 h-10 p-1 bg-white rounded-xl shrink-0">
-            <img src="/logos/logo.png" alt="VTT Évasion Ludres" class="w-full h-full object-contain">
+    <div class="hidden lg:flex p-6 2xl:px-8 items-center gap-4 bg-slate-950/50 border-b border-white/5">
+        <div class="w-10 h-10 p-1 bg-white rounded-xl shadow-inner">
+            <img src="/logos/logo.png" alt="vtt évasion Ludres" class="w-full h-full object-contain">
         </div>
-        <div class="flex flex-col min-w-0">
-            <span class="text-sm font-semibold text-primary tracking-wider uppercase truncate">VTT Évasion</span>
+        <div class="flex flex-col">
+            <span class="text-sm font-semibold text-primary tracking-wider uppercase">VTT Évasion</span>
             <span class="text-xs text-slate-500 font-medium">Administration</span>
         </div>
     </div>
 
     <!-- Menu Scrollable -->
-    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y py-4 custom-scrollbar">
+    <div class="flex-1 overflow-y-auto py-4 custom-scrollbar bg-slate-900">
         {% for key, group in groups %}
             {% if group.subMenus is not empty %}
                 {% set isOpen = (key == menu_actived) %}
@@ -80,7 +77,7 @@
     </div>
 
     <!-- Footer Menu -->
-    <div class="shrink-0 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/5 bg-slate-950/40">
+    <div class="flex-none p-4 border-t border-white/5 bg-slate-950/40">
         <ul class="space-y-1">
             <li>
                 <a href="{{ path('home') }}" class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm hover:bg-white/5 transition-colors">
