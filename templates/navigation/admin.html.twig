@@ -28,11 +28,11 @@
         -translate-x-full sm:translate-x-0
         transition-transform duration-300 ease-out
         bg-slate-900 text-slate-200 shadow-xl select-none
-        pt-[70px] sm:pt-0
-        grid grid-rows-[auto_minmax(0,1fr)_auto]"
+        pt-[76px] sm:pt-0
+        flex flex-col"
 >
     <!-- Header avec Logo -->
-<div class="hidden lg:flex items-center gap-4 px-6 py-5 2xl:px-8 bg-slate-950/50 border-b border-white/5">
+    <div class="hidden lg:flex shrink-0 items-center gap-4 px-6 py-5 2xl:px-8 bg-slate-950/50 border-b border-white/5">
         <div class="w-10 h-10 p-1 bg-white rounded-xl shrink-0">
             <img src="/logos/logo.png" alt="VTT Évasion Ludres" class="w-full h-full object-contain">
         </div>
@@ -43,7 +43,7 @@
     </div>
 
     <!-- Menu Scrollable -->
-    <div class="overflow-y-auto overscroll-contain py-4 custom-scrollbar">
+    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y py-4 custom-scrollbar">
         {% for key, group in groups %}
             {% if group.subMenus is not empty %}
                 {% set isOpen = (key == menu_actived) %}
@@ -80,7 +80,7 @@
     </div>
 
     <!-- Footer Menu -->
-    <div class="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/5 bg-slate-950/40">
+    <div class="shrink-0 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/5 bg-slate-950/40">
         <ul class="space-y-1">
             <li>
                 <a href="{{ path('home') }}" class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm hover:bg-white/5 transition-colors">
