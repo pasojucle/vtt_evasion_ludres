@@ -617,9 +617,6 @@
   .h-120 {
     height: calc(var(--spacing) * 120);
   }
-  .h-\[calc\(100dvh-70px\)\] {
-    height: calc(100dvh - 70px);
-  }
   .h-\[calc\(100vw\*0\.5\)\] {
     height: calc(100vw * 0.5);
   }
@@ -634,9 +631,6 @@
   }
   .max-h-80 {
     max-height: calc(var(--spacing) * 80);
-  }
-  .max-h-\[calc\(100dvh-70px\)\] {
-    max-height: calc(100dvh - 70px);
   }
   .max-h-\[calc\(100vh-200px\)\] {
     max-height: calc(100vh - 200px);
@@ -1527,9 +1521,6 @@
   .pr-8 {
     padding-right: calc(var(--spacing) * 8);
   }
-  .pb-\[calc\(1rem\+env\(safe-area-inset-bottom\)\)\] {
-    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
-  }
   .pl-3 {
     padding-left: calc(var(--spacing) * 3);
   }
@@ -1875,10 +1866,6 @@
   .duration-500 {
     --tw-duration: 500ms;
     transition-duration: 500ms;
-  }
-  .ease-in-out {
-    --tw-ease: var(--ease-in-out);
-    transition-timing-function: var(--ease-in-out);
   }
   .ease-out {
     --tw-ease: var(--ease-out);
@@ -2782,19 +2769,19 @@
       top: calc(var(--spacing) * 0);
     }
   }
+  .sm\:right-auto {
+    @media (width >= 40rem) {
+      right: auto;
+    }
+  }
+  .sm\:bottom-0 {
+    @media (width >= 40rem) {
+      bottom: calc(var(--spacing) * 0);
+    }
+  }
   .sm\:left-0 {
     @media (width >= 40rem) {
       left: calc(var(--spacing) * 0);
-    }
-  }
-  .sm\:h-dvh {
-    @media (width >= 40rem) {
-      height: 100dvh;
-    }
-  }
-  .sm\:max-h-dvh {
-    @media (width >= 40rem) {
-      max-height: 100dvh;
     }
   }
   .sm\:w-64 {
