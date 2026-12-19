@@ -23,25 +23,27 @@
 </div>
 
 <nav
-    class="bg-slate-900 flex flex-col justify-start shadow-xl text-slate-200 select-none z-50
-        fixed top-[70px] bottom-0 left-0 right-0 -translate-x-full
-        transition-transform duration-300 ease-out
-        sm:translate-x-0 sm:right-auto sm:top-0 sm:bottom-0 sm:w-64 2xl:w-80"
     data-nav-sm-target="container"
+    class="fixed inset-y-0 left-0 z-40 w-full sm:w-64 2xl:w-80
+        -translate-x-full sm:translate-x-0
+        transition-transform duration-300 ease-out
+        bg-slate-900 text-slate-200 shadow-xl select-none
+        pt-[70px] sm:pt-0
+        grid grid-rows-[auto_minmax(0,1fr)_auto]"
 >
     <!-- Header avec Logo -->
-    <div class="hidden lg:flex shrink-0 p-6 2xl:px-8 items-center gap-4 bg-slate-950/50 border-b border-white/5">
-        <div class="w-10 h-10 p-1 bg-white rounded-xl shadow-inner">
-            <img src="/logos/logo.png" alt="vtt évasion Ludres" class="w-full h-full object-contain">
+<div class="hidden lg:flex items-center gap-4 px-6 py-5 2xl:px-8 bg-slate-950/50 border-b border-white/5">
+        <div class="w-10 h-10 p-1 bg-white rounded-xl shrink-0">
+            <img src="/logos/logo.png" alt="VTT Évasion Ludres" class="w-full h-full object-contain">
         </div>
-        <div class="flex flex-col">
-            <span class="text-sm font-semibold text-primary tracking-wider uppercase">VTT Évasion</span>
+        <div class="flex flex-col min-w-0">
+            <span class="text-sm font-semibold text-primary tracking-wider uppercase truncate">VTT Évasion</span>
             <span class="text-xs text-slate-500 font-medium">Administration</span>
         </div>
     </div>
 
     <!-- Menu Scrollable -->
-    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain py-4 custom-scrollbar">
+    <div class="overflow-y-auto overscroll-contain py-4 custom-scrollbar">
         {% for key, group in groups %}
             {% if group.subMenus is not empty %}
                 {% set isOpen = (key == menu_actived) %}
@@ -78,7 +80,7 @@
     </div>
 
     <!-- Footer Menu -->
-    <div class="mt-auto shrink-0 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/5 bg-slate-950/40">
+    <div class="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/5 bg-slate-950/40">
         <ul class="space-y-1">
             <li>
                 <a href="{{ path('home') }}" class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm hover:bg-white/5 transition-colors">
