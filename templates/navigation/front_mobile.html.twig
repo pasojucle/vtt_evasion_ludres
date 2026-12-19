@@ -1,147 +1,257 @@
-<ul class="md:hidden">
-    <li>
-        <a 
-            href="{{ path('home') }}" 
-            title="Accueil"
-            class="flex items-center p-2 {% if app.request.get('_route') matches '/home/' %}bg-primary text-white{% else %}bg-background{% endif %}" 
-        >
-            <div class="position-relative">Accueil</div>
-        </a>
-    </li>
-    {% for menu in menus %}
-        <li class="nav-bar-xs" data-controller="collapse" data-context-item>
-            <a {% if menu.route is not null %}href="{{ path(menu.route) }}" {% endif %}
-                class="flex items-center p-2 {% if app.request.get('_route') matches menu.pattern %}bg-primary text-white{% else %}bg-background{% endif %}" 
-                {% if menu.subMenus is not empty %}
-                    data-collapse-target="trigger" 
-                    data-action="click->collapse#toggle"
-                {% endif %}
+<div 
+    {# data-controller="nav-sm context-collapse" 
+    data-action="collapse:opened->context-collapse#closeOthers dropdown:opened->context-collapse#closeOthers keydown.esc@window->nav-sm#hideNav turbo:before-cache@window->nav-sm#hideNav"
+    data-context-collapse-collapse-outlet="[data-controller='collapse']"
+    data-context-collapse-dropdown-outlet="[data-controller='dropdown']" #}
+    class="md:hidden"
+>
+    {# Barre supérieure mobile fixe (style back adapté en clair) #}
+    <div class="md:hidden fixed top-0 inset-x-0 z-40 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 text-slate-800 shadow-sm backdrop-blur select-none">
+        <div class="flex items-center gap-3">
+
+            <a
+                href="{{ path('home') }}"
+                title="Accueil"
+                class="flex items-center gap-2.5 text-sm font-semibold text-slate-900"
             >
-                <div class="position-relative">
-                    {{ menu.label }}
-                    {% if menu.badge is defined and menu.badge is not null %}
-                        <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
-                    {% endif %}
-                </div>
-                {% if menu.subMenus is not empty %}
-                    <div class="ml-auto mr-2 hover:cursor-pointer rotate-0"
-                        data-collapse-target="chevron"
-                        >
-                            {{ ux_icon('lucide:chevron-down', {class: 'size-6'}) }}
-                    </div>
-                {% endif %}
+                <span class="flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-white p-1 shadow-2xs">
+                    <img src="/logos/logo.png" alt="VTT Évasion" class="size-full object-contain">
+                </span>
             </a>
-            {% if menu.subMenus is not empty %}
-                <div class="dropdown-toggle up" data-collapse-target="content">
-                    <ul class="[&>*:not(:first-child)]:border-t-2 [&>*:not(:first-child)]:border-white">
-                        {% for sub_menu in menu.subMenus %}
-                            <li class="nav-sub">
-                                <a {% if sub_menu.class is defined %}
-                                        class="{{ sub_menu.class }}"
-                                    {% else %}
-                                        href="{{ path(sub_menu.route, sub_menu.params) }}"
-                                        class="block"
+            <div class="flex flex-col">
+                <span class="text-sm font-bold tracking-wider text-primary uppercase">VTT Évasion</span>
+                <span class="text-xs font-medium text-slate-500">Club et école VTT - FF vélo</span>
+            </div>
+        </div>
+
+        {% if menu_service.displayCart %}
+            <a
+                href="{{ path('order_edit') }}"
+                title="Mon panier"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100"
+            >
+                {{ ux_icon('lucide:shopping-cart', {class: 'text-primary'}) }}
+                <span>Panier</span>
+            </a>
+        {% endif %}
+
+        <button
+            type="button"
+            data-action="click->nav-sm#toggle"
+            data-nav-sm-target="trigger"
+            aria-label="Ouvrir le menu"
+            class="inline-flex items-center justify-center rounded-lg p-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+        >
+            {{ ux_icon('lucide:square-menu', {class: 'size-6'}) }}
+        </button>
+
+
+    </div>
+
+    {# Tiroir latéral mobile (fond clair) #}
+    <aside
+        data-nav-sm-target="container"
+        class="md:hidden fixed inset-y-0 left-0 top-15 z-50 flex w-full -translate-x-full flex-col border-r border-slate-200 bg-white text-slate-700 shadow-xl transition-transform duration-300 ease-out select-none"
+    >
+        {# Liste scrollable mobile #}
+        <div class="flex-1 overflow-y-auto py-3">
+            <ul class="space-y-1 px-2">
+                <li>
+                    <a
+                        href="{{ path('home') }}"
+                        title="Accueil"
+                        data-action="click->nav-sm#hideNav"
+                        class="flex items-center gap-2.5 rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition-colors {{ app.request.get('_route') matches '/home/' ? 'border-primary bg-primary/10 text-primary' : 'border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                    >
+                        <span>Accueil</span>
+                    </a>
+                </li>
+
+                {% for menu in menus %}
+                    {% set has_submenus = menu.subMenus is not empty %}
+                    {% set is_active = menu.pattern is defined and menu.pattern is not null and app.request.attributes.get('_route') matches menu.pattern %}
+
+                    <li
+                        {% if has_submenus %}
+                            data-controller="collapse"
+                            data-group="{{ menu.label }}"
+                            {# data-action="collapse:opened@window->collapse#closeOthers" #}
+                        {% endif %}
+                    >
+                        <div
+                            {% if has_submenus %}data-collapse-target="trigger"{% endif %}
+                            class="flex items-center justify-between rounded-lg border-l-2 px-3 py-2 text-sm transition-colors {{ is_active ? 'border-primary bg-primary/10 font-medium text-primary' : 'border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                        >
+                            {% if menu.route is not null %}
+                                <a
+                                    href="{{ path(menu.route) }}"
+                                    data-action="click->nav-sm#hideNav"
+                                    class="flex flex-1 items-center justify-between gap-2"
+                                >
+                                    <span>{{ menu.label }}</span>
+                                    {% if menu.badge is defined and menu.badge is not null %}
+                                        <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
                                     {% endif %}
-                                    {% if app.request.get('_route') matches sub_menu.pattern %} class="active"{% endif %}>
-                                    <div class="position-relative">
-                                        {{ sub_menu.label }}
+                                </a>
+                            {% elseif has_submenus %}
+                                <button
+                                    type="button"
+                                    data-action="click->collapse#toggle"
+                                    class="flex flex-1 items-center justify-between text-left font-medium"
+                                >
+                                    <span>{{ menu.label }}</span>
+                                    {% if menu.badge is defined and menu.badge is not null %}
+                                        <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
+                                    {% endif %}
+                                </button>
+                            {% endif %}
+
+                            {% if has_submenus %}
+                                <button
+                                    type="button"
+                                    data-action="click->collapse#toggle"
+                                    aria-label="Afficher les sous-menus de {{ menu.label }}"
+                                    class="ml-2 rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-900"
+                                >
+                                    <span data-collapse-target="chevron" class="inline-block rotate-0 transition-transform duration-200">
+                                        {{ ux_icon('lucide:chevron-down', {class: 'size-4'}) }}
+                                    </span>
+                                </button>
+                            {% endif %}
+                        </div>
+
+                        {% if has_submenus %}
+                            <div data-collapse-target="content" class="hidden mt-1 space-y-0.5 rounded-lg bg-slate-50 py-1 pl-3 pr-1">
+                                {% for sub_menu in menu.subMenus %}
+                                    {% set is_sub_active = sub_menu.pattern is defined and sub_menu.pattern is not null and app.request.attributes.get('_route') matches sub_menu.pattern %}
+                                    <a
+                                        {% if sub_menu.route is defined and sub_menu.route is not null %}
+                                            href="{{ path(sub_menu.route, sub_menu.params ?? {}) }}"
+                                        {% endif %}
+                                        data-action="click->nav-sm#hideNav"
+                                        class="flex items-center justify-between rounded-md border-l-2 px-3 py-1.5 text-sm transition-colors {{ sub_menu.class ?? '' }} {{ is_sub_active ? 'active border-primary bg-primary/10 font-medium text-primary' : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                                    >
+                                        <span>{{ sub_menu.label }}</span>
                                         {% if sub_menu.badge is defined and sub_menu.badge is not null %}
                                             <turbo-frame id="notification-{{ sub_menu.badge }}" src="{{ path(sub_menu.badge) }}"></turbo-frame>
                                         {% endif %}
-                                    </div>
-                                </a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            {% endif %}
-        </li>
-    {% endfor %}
-    {% if user.fullName is not null %}
-        <li class="nav-bar-xs" data-controller="collapse" data-context-item>
-            <a 
-                class="bloc bg-black text-primary flex items-center p-2" 
-                data-collapse-target="trigger" 
-                data-action="click->collapse#toggle"
-            >
-                <div><i class="fas fa-user"></i> {{ user.fullName }}</div>
-                <div 
-                    class="ml-auto mr-2 hover:cursor-pointer rotate-0"
-                    data-collapse-target="chevron"
-                    >
-                        {{ ux_icon('lucide:chevron-down', {class: 'size-6'}) }}
-                </div>
-            </a>
-            {% if user.menus is not empty %}
-            <div class="dropdown-toggle up" data-collapse-target="content">
-                <ul class="[&>*:not(:first-child)]:border-t-2 [&>*:not(:first-child)]:border-white">
-                {% for menu in user.menus %}
-                    <li class="nav-sub{% if app.request.get('_route') == menu.route %} bg-primary text-white{% endif %}">
-                        <a 
-                            href="{{ path(menu.route) }}" 
-                            
-                        >
-                            <div class="position-relative w-full">{{ menu.label }}
-                                {% if menu.badge is defined and menu.badge is not null %}
-                                    <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
-                                {% endif %}
+                                    </a>
+                                {% endfor %}
                             </div>
-                        </a>
+                        {% endif %}
                     </li>
                 {% endfor %}
-                </ul>
-            </div>
-            {% endif %}
-        </li>
-    {% endif %}
-    {% if menu_service.displayCart %}
-        <li class="nav-bar-xs">
-            <div class="nav-bar-title">
-                <a class="btn-logger" href="{{ path('order_edit') }}" title="Mon panier">
-                    <div class="position-relative"><i class="fas fa-shopping-cart"></i> <span class="xs-display">Mon panier</span></div>
-                </a>
-            </div>
-        </li>
-    {% endif %}
-    {% if menu_service.accessAdmin %}
-        <li class="nav-bar-xs">
-            <div class="nav-bar-title">
-                <a class="btn-logger" href="{{ path('admin_home') }}" title="Admin">
-                    <div class="position-relative">admin</div>
-                </a>
-            </div>
-        </li>
-    {% endif %}
-    {% if app.user is not null %}
-        {% if is_granted('IS_IMPERSONATOR') %}
-            <li class="nav-bar-xs">
-                <div class="nav-bar-title">
-                <a  class="btn-logger" href="{{ impersonation_exit_path(path('admin_user_list') ) }}">
-                    <div class="position-relative"><i class="fas fa-exchange-alt"></i></div>
-                </a>
-                </div>
-            </li>
-        {% else %}
-            <li class="nav-bar-xs">
-                <div class="nav-bar-title">
-                <a 
-                    class="btn-logger modal-trigger" 
-                    href="{{ path('check_logout') }}" 
-                    title="Se déconnecter" 
-                    data-turbo-frame="modal_content"
+
+                {% if user.fullName is not null %}
+                    <li
+                        class="pt-2"
+                        data-controller="collapse"
+                        data-group="user-menu"
+                        {# data-action="collapse:opened@window->collapse#closeOthers" #}
+                    >
+                        <div
+                            data-collapse-target="trigger"
+                            class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800"
+                        >
+                            <span class="flex items-center gap-2">
+                                {{ ux_icon('lucide:user', {class: 'text-primary'}) }}
+                                <span>{{ user.fullName }}</span>
+                            </span>
+                            {% if user.menus is not empty %}
+                                <button
+                                    type="button"
+                                    data-action="click->collapse#toggle"
+                                    aria-label="Menu utilisateur"
+                                    class="rounded-md p-1 text-slate-500 hover:bg-slate-200/70 hover:text-slate-900"
+                                >
+                                    <span data-collapse-target="chevron" class="inline-block rotate-0 transition-transform duration-200">
+                                        {{ ux_icon('lucide:chevron-down', {class: 'size-4'}) }}
+                                    </span>
+                                </button>
+                            {% endif %}
+                        </div>
+
+                        {% if user.menus is not empty %}
+                            <div data-collapse-target="content" class="hidden mt-1 space-y-0.5 rounded-lg bg-slate-50 py-1 pl-3 pr-1">
+                                {% for menu in user.menus %}
+                                    {% set is_user_active = app.request.get('_route') == menu.route %}
+                                    <a
+                                        href="{{ path(menu.route) }}"
+                                        data-action="click->nav-sm#hideNav"
+                                        class="flex items-center justify-between rounded-md px-3 py-1.5 text-sm transition-colors {{ is_user_active ? 'bg-primary font-medium text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                                    >
+                                        <span>{{ menu.label }}</span>
+                                        {% if menu.badge is defined and menu.badge is not null %}
+                                            <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
+                                        {% endif %}
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+
+        {# Pied de tiroir mobile (actions secondaires) #}
+        <div class="flex-none space-y-1 border-t border-slate-200 bg-slate-50/80 p-3">
+            {% if menu_service.displayCart %}
+                <a
+                    href="{{ path('order_edit') }}"
+                    title="Mon panier"
+                    data-action="click->nav-sm#hideNav"
+                    class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
                 >
-                    <div class="position-relative"><i class="fas fa-power-off"></i> <span class="xs-display">Se connecter</span></div>
+                    {{ ux_icon('lucide:shopping-cart', {class: 'text-slate-500y'}) }}
+                    <span>Mon panier</span>
                 </a>
-                </div>
-            </li>
-        {% endif %}
-    {% else %}
-        <li class="nav-bar-xs">
-            <div class="nav-bar-title">
-            <a class="btn-logger" href="{{ path('app_login') }}" title="Se connecter">
-                <div class="position-relative"><i class="fas fa-sign-in-alt"></i> <span class="xs-display">Se connecter</span></div>
-            </a>
-            </div>
-        </li>
-    {% endif %}
-</ul>
+            {% endif %}
+
+            {% if menu_service.accessAdmin %}
+                <a
+                    href="{{ path('admin_home') }}"
+                    title="Admin"
+                    data-action="click->nav-sm#hideNav"
+                    class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                >
+                    {{ ux_icon('lucide:shield', {class: 'size-4 text-slate-500'}) }}
+                    <span>Admin</span>
+                </a>
+            {% endif %}
+
+            {% if app.user is not null %}
+                {% if is_granted('IS_IMPERSONATOR') %}
+                    <a
+                        href="{{ impersonation_exit_path(path('admin_user_list')) }}"
+                        data-action="click->nav-sm#hideNav"
+                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-amber-700 transition-colors hover:bg-amber-50"
+                    >
+                        {{ ux_icon('lucide:arrow-right-left') }}
+                        <span>Quitter l'impersonation</span>
+                    </a>
+                {% else %}
+                    <a
+                        href="{{ path('check_logout') }}"
+                        title="Se déconnecter"
+                        data-turbo-frame="modal_content"
+                        data-action="click->nav-sm#hideNav"
+                        class="modal-trigger flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+                    >
+                        {{ ux_icon('lucide:log-out', {class: 'size-4'}) }}
+                        <span>Se déconnecter</span>
+                    </a>
+                {% endif %}
+            {% else %}
+                <a
+                    href="{{ path('app_login') }}"
+                    title="Se connecter"
+                    data-action="click->nav-sm#hideNav"
+                    class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                >
+                    {{ ux_icon('lucide:log-in', {class: 'size-4 text-slate-500'}) }}
+                    <span>Se connecter</span>
+                </a>
+            {% endif %}
+        </div>
+    </aside>
+</div>

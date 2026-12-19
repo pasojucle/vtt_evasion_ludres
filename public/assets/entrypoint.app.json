@@ -33,6 +33,7 @@
     "tom-select\/dist\/css\/tom-select.default.css",
     "\/assets\/@symfony\/ux-turbo\/turbo_controller.js",
     "\/assets\/controllers\/notifications_controller.js",
+    "\/assets\/controllers\/nav_dropdown_controller.js",
     "\/assets\/controllers\/form_validator_controller.js",
     "\/assets\/controllers\/upload_file_controller.js",
     "\/assets\/controllers\/tabs_controller.js",

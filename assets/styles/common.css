@@ -54,7 +54,7 @@ h6{
     -webkit-margin-start: 0px;
     -webkit-margin-end: 0px;
 }
-aside, details, figcaption, figure, footer, header, hgroup, nav, section {
+aside, details, figcaption, figure, footer, header, hgroup, section {
     display: block;
 }
 /* img, table, td, blockquote, code, pre, textarea, input, video {
@@ -506,10 +506,10 @@ body > script {display: none !important;}
     color: var(--background-color);
     box-sizing: border-box;
 }
-nav > ul > li > div.nav-bar-title > a.btn-logger {
+/* nav > ul > li > div.nav-bar-title > a.btn-logger {
     background-color: var(--background-color);
     color: var(--primary-color);
-}
+} */
 .btn-full-width {
     width: 100%;
     text-align: center;
@@ -1086,7 +1086,7 @@ ul > li.list {
 }
 .block .block-title,
 .list-dropdown,
-.nav-group ul > li,
+/* .nav-group ul > li, */
 .wrapper .wappper-subtitle {
     position: relative;
 }
@@ -1155,7 +1155,7 @@ li.list-dropdown.border-bottom::after {
     color: var(--primary-color-darker);
 }
 .wrapper .wrapper-title .tools,
-.nav-bar-title .tools,
+/* .nav-bar-title .tools, */
 .block-title .tools {
     position: absolute;
     top: 0;
@@ -1202,7 +1202,7 @@ li.list-dropdown.border-bottom::after {
 .block-body > ul {
     /* margin: 15px; */
 }
-.nav-group ul > li:not(:first-child)::after, 
+/* .nav-group ul > li:not(:first-child)::after,  */
 .row-list::after,
 .col-list:not(:first-child) .btn::after,
 .col-list:not(:first-child) .list-item::after,
@@ -1219,8 +1219,8 @@ ul > li.list::after {
     display: block;
     background-color: var(--white-color);
 
-}
-.nav-group ul > li:not(:first-child)::after,
+/* }
+.nav-group ul > li:not(:first-child)::after, */
 .col-list:not(:first-child) .list-item::after,
 .row-list.light-separator:not(:first-child)::after,
 .list-dropdown:not(:first-child).light-separator::after {
@@ -1245,7 +1245,7 @@ ul > li.list::after {
     font-size: 20px;
     text-align: center;
 }
-nav.nav-tab a {
+/* nav.nav-tab a {
     padding: 10px;
     color: var(--gray-color);
     border-top: 1px solid var(--gray-color);
@@ -1281,7 +1281,7 @@ nav.nav-tab::before {
     background-color: var(--gray-color);
     bottom: 0px;
     z-index: 1;
-}
+} */
 .background-color {
     margin: unset;
     width: 100%;
@@ -1424,12 +1424,12 @@ h3 + ul.block.background-ligth {
     width: 40px;
 }
 
-.nav-group .block-title .tools,
-.wrapper .wrapper-title .tools {
+/* .nav-group .block-title .tools,
+.wrapper .wrapper-title .tools { */
     /* top: 8px; */
-}
+/* } */
 
-.nav-group .block-title .btn,
+/* .nav-group .block-title .btn, */
 .wrapper .wrapper-title .btn {
     color: var(--white-color);
 }
@@ -1629,7 +1629,7 @@ iframe.youtube {
     .md-display {
         display: none;
     }
-    .nav-bar {
+    /* .nav-bar {
         display: flex;
         background-color: var(--background-color);
         position: fixed;
@@ -1665,13 +1665,13 @@ iframe.youtube {
         text-align: center;
         top: 0px;
         left: 0px;
-    }
-    .nav-bar .btn.nav-hide::before {
+    } */
+    /* .nav-bar .btn.nav-hide::before {
         content: '\f00d';
     }
     .nav-bar img {
         height: 45px;
-    }
+    } */
     ul.dropdown-menu {
         display: block;
         position: unset;
@@ -1680,16 +1680,16 @@ iframe.youtube {
     ul.dropdown-menu > li > a {
         color: var(--background-color);
     }
-    li.nav-bar-xs::after {
+    /* li.nav-bar-xs::after {
         content: '';
         height: 2px;
         width: 100%;
         background-color: var(--white-color);
         display: block;
-    }
-    .nav-bar-xs .block-body li > a > span {
+    } */
+    /* .nav-bar-xs .block-body li > a > span {
         margin-left: 20px;
-    }
+    } */
     .header {
         display: none;
     }
@@ -1700,14 +1700,14 @@ iframe.youtube {
     main > .wrapper .wrapper-body {
         padding: unset;
     }
-    nav:not(.paginator, nav.nav-tab) {
+    /* nav:not(.paginator, nav.nav-tab) {
         position: absolute;
         top: 70px;
         left: -100vw;
         transition: all 1s ease;
         width: 100vw;
         height: calc(100vh - var(--nav-height));
-        /* background-color: var(--light-color); */
+        background-color: var(--light-color);
         z-index: 999;
     }
     nav:not(.paginator, nav.nav-tab).nav-active {
@@ -1716,7 +1716,7 @@ iframe.youtube {
     }
     nav.nav-tab, nav.nav-tab a {
         display: block;
-    }
+    } */
 
     .form-group-inline {
         width: 100%;

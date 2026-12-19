@@ -1,4 +1,4 @@
-nav {
+/* nav {
     background-color: var(--light-color);
     width: 100%;
     z-index: 10;
@@ -26,7 +26,7 @@ nav.fixed {
     display: inline-block;
     padding: 12px 18px;
     white-space: nowrap;
-}
+} */
 
 .badge.novelty {
     position: absolute;
@@ -46,7 +46,7 @@ nav.fixed {
     text-align: center;
 }
 
-nav > ul > li > div.nav-bar-title > a {
+/* nav > ul > li > div.nav-bar-title > a {
     display: block;
     position: relative;
     color: var(--background-color);
@@ -64,7 +64,7 @@ nav > ul> li > div.nav-bar-title > a:hover, nav > ul> li > div.nav-bar-title > a
 }
 nav > ul > li:hover  ul {
     display: block;
-}
+} */
 .header-front {
     display: flex;
     flex-direction: row;
@@ -97,14 +97,14 @@ nav > ul > li:hover  ul {
 .header-front > a.logo img.logo-ecole{
     height: 70px;
 }
-nav:not(.admin) > a.logo {
+/* nav:not(.admin) > a.logo {
     position: absolute;
     left: 25px;
     top: 3px;
 }
 nav:not(.admin) > a.logo img {
     height: 40px;
-}
+} */
 ul.dropdown-menu {
     display: none;
     top: var(--nav-height);
@@ -476,7 +476,7 @@ button[type="submit"] {
     .wrapper-img {
         height: 450px;
     }
-    nav > ul > li > div.nav-bar-title > a {
+    /* nav > ul > li > div.nav-bar-title > a {
         color: var(--background-color);
         background-color: var(--light-color);
     }
@@ -493,18 +493,18 @@ button[type="submit"] {
     }
     nav {
         text-align: left;
-    }
+    } */
     ul.dropdown-menu  {
         position: unset;
     }
     .progress-container {
         display: none;
     }
-    nav.fixed {
+    /* nav.fixed {
         position: absolute;
         top: 50px;
         left: -100vh;
-    }
+    } */
     .full-background h1 {
         font-size: 30px;
         margin-bottom: 30px;

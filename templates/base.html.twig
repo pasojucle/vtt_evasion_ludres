@@ -20,9 +20,10 @@
     </head>
     <body 
         data-controller="nav-sm context-collapse"
-        data-action="collapse:opened->context-collapse#closeOthers dropdown:opened->context-collapse#closeOthers"
+        data-action="collapse:opened->context-collapse#closeOthers dropdown:opened->context-collapse#closeOthers nav-dropdown:opened->context-collapse#closeOthers"
         data-context-collapse-collapse-outlet="[data-controller='collapse']"
         data-context-collapse-dropdown-outlet="[data-controller='dropdown']"
+        data-context-collapse-nav-dropdown-outlet="[data-controller='nav-dropdown']"
         {% if parameter_service.getParameterById('TEST_MODE') %}class="testing"{% endif %}
     >
         <turbo-frame 

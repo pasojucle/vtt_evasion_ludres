@@ -1,5 +1,23 @@
-<turbo-frame id="notification-{{ route }}">
+{# <turbo-frame 
+    id="notification-{{ route }}"
+    class="inline-flex items-center"
+>
     {% if hasNewItem %}
-        <div class="badge novelty">N</div>
+        <span
+            class="inline-flex size-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold leading-none text-white ring-2 ring-white"
+            title="Nouveauté"
+        >
+            N
+        </span>
+    {% endif %}
+</turbo-frame> #}
+
+<turbo-frame 
+    id="notification-{{ route }}"
+    class="inline-flex items-center"
+>
+    {% if hasNewItem %}
+        {{ ux_icon('lucide:sparkles', {class: 'size-3.5 text-primary'}) }}
+        <span class="sr-only">Nouveauté</span>
     {% endif %}
 </turbo-frame>

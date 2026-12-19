@@ -1,0 +1,45 @@
+import { Controller } from '@hotwired/stimulus';
+
+export default class extends Controller {
+    static targets = ['menu', 'button', 'icon'];
+
+    connect() {
+        this.close();
+    }
+
+    toggle(event) {
+        event.stopPropagation();
+        const isHidden = this.menuTarget.classList.contains('hidden');
+
+        if (isHidden) {
+            this.open();
+        } else {
+            this.close();
+        }
+    }
+
+    open() {
+        this.menuTarget.classList.remove('hidden');
+        this.buttonTarget.setAttribute('aria-expanded', 'true');
+        if (this.hasIconTarget) {
+            this.iconTarget.classList.add('rotate-180');
+        }
+    }
+
+    close() {
+        if (!this.hasMenuTarget) return;
+        this.menuTarget.classList.add('hidden');
+        if (this.hasButtonTarget) {
+            this.buttonTarget.setAttribute('aria-expanded', 'false');
+        }
+        if (this.hasIconTarget) {
+            this.iconTarget.classList.remove('rotate-180');
+        }
+    }
+
+    closeOnClickOutside(event) {
+        if (!this.element.contains(event.target)) {
+            this.close();
+        }
+    }
+}

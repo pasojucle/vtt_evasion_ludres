@@ -8,7 +8,7 @@
         "type": "js"
     },
     "\/assets\/@symfony\/stimulus-bundle\/controllers.js": {
-        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-pZAo4Aj.js",
+        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-nH5Attn.js",
         "type": "js"
     },
     "\/assets\/@symfony\/ux-autocomplete\/controller.js": {
@@ -21,6 +21,10 @@
     },
     "\/assets\/controllers\/notifications_controller.js": {
         "path": "\/assets\/controllers\/notifications_controller-yXX_3-T.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/nav_dropdown_controller.js": {
+        "path": "\/assets\/controllers\/nav_dropdown_controller-q_XeSoO.js",
         "type": "js"
     },
     "\/assets\/controllers\/form_validator_controller.js": {
@@ -148,7 +152,7 @@
         "type": "js"
     },
     "\/assets\/controllers\/context_collapse_controller.js": {
-        "path": "\/assets\/controllers\/context_collapse_controller-O-4mzAc.js",
+        "path": "\/assets\/controllers\/context_collapse_controller-rQ8EdDE.js",
         "type": "js"
     },
     "\/assets\/controllers\/participation_controller.js": {
@@ -160,7 +164,7 @@
         "type": "js"
     },
     "\/assets\/controllers\/collapse_controller.js": {
-        "path": "\/assets\/controllers\/collapse_controller-Fsxvg3h.js",
+        "path": "\/assets\/controllers\/collapse_controller-CJexfvU.js",
         "type": "js"
     },
     "\/assets\/controllers\/carrousel_controller.js": {
@@ -176,7 +180,7 @@
         "type": "js"
     },
     "\/assets\/controllers\/nav_sm_controller.js": {
-        "path": "\/assets\/controllers\/nav_sm_controller-PAEwfRa.js",
+        "path": "\/assets\/controllers\/nav_sm_controller-LroeBqb.js",
         "type": "js"
     },
     "\/assets\/controllers\/csrf_protection_controller.js": {
@@ -184,11 +188,11 @@
         "type": "js"
     },
     "\/assets\/styles\/app.css": {
-        "path": "\/assets\/styles\/app-iva84N5.css",
+        "path": "\/assets\/styles\/app-nIYMpVu.css",
         "type": "css"
     },
     "\/assets\/styles\/front.css": {
-        "path": "\/assets\/styles\/front-K-967a6.css",
+        "path": "\/assets\/styles\/front-l1UPdnp.css",
         "type": "css"
     },
     "\/assets\/styles\/paginator.css": {
@@ -196,7 +200,7 @@
         "type": "css"
     },
     "\/assets\/styles\/common.css": {
-        "path": "\/assets\/styles\/common-UU-riQ3.css",
+        "path": "\/assets\/styles\/common-YQTmTQq.css",
         "type": "css"
     },
     "\/assets\/styles\/modal.css": {
@@ -240,7 +244,7 @@
         "type": "css"
     },
     "\/assets\/styles\/carrousel.css": {
-        "path": "\/assets\/styles\/carrousel-TKDlYqs.css",
+        "path": "\/assets\/styles\/carrousel-mLSe_j6.css",
         "type": "css"
     },
     "\/assets\/styles\/verticalStepProgress.css": {
@@ -308,7 +312,7 @@
         "type": "css"
     },
     "app.css": {
-        "path": "\/assets\/app.built-iva84N5.css",
+        "path": "\/assets\/app.built-nIYMpVu.css",
         "type": "js"
     },
     "@hotwired\/stimulus": {

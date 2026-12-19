@@ -1,117 +1,185 @@
-<ul class="hidden md:block!">
-    {% for menu in menus %}
-        <li class="nav-bar-xs">
-            <div class="nav-bar-title">
-                <a {% if menu.route is not null %}href="{{ path(menu.route) }}" {% endif %}
-                    {% if app.request.get('_route') matches menu.pattern %} class="active"{% endif %}>
-                    <div class="position-relative">
-                        {{ menu.label }}
-                        {% if menu.badge is defined and menu.badge is not null %}
-                            <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
-                        {% endif %}
-                    </div>
-                </a>
-                {% if menu.subMenus is not empty %}
-                    <span class="tools">
-                        <a href="" class="btn btn-ico"><i class="fas fa-angle-down"></i></a>
-                    </span>
+<nav aria-label="Navigation principale" class="hidden md:flex items-center gap-1 bg-slate-50">
+    <ul class="flex items-center gap-1">
+        {% for menu in menus %}
+            {% set has_submenus = menu.subMenus is not empty %}
+            {% set is_active = menu.pattern is defined and menu.pattern is not null and app.request.attributes.get('_route') matches menu.pattern %}
+
+            <li
+                class="relative"
+                {% if has_submenus %}
+                    data-controller="nav-dropdown"
+                    data-action="click@window->nav-dropdown#closeOnClickOutside keydown.esc@window->nav-dropdown#close"
                 {% endif %}
-            </div>
-            {% if menu.subMenus is not empty %}
-                <div>
-                    <ul class="dropdown-menu">
+            >
+                {% if menu.badge is defined and menu.badge is not null %}
+                    <div class="absolute top-1 left-0 z-10">
+                        <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
+                    </div>
+                {% endif %}
+                <div class="relative flex items-center rounded-md transition-colors {{ is_active ? 'bg-primary/20 text-primary font-medium' : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900' }}">
+                    {# Cas 1 : Lien principal direct (avec ou sans flèche séparée) #}
+                    {% if menu.route is not null %}
+                        <a
+                            href="{{ path(menu.route) }}"
+                            class="relative flex items-center gap-1 px-4 py-2 text-sm"
+                        >
+                            <span>{{ menu.label }}</span>
+                        </a>
+                        {% if has_submenus %}
+                            <button
+                                type="button"
+                                data-nav-dropdown-target="button"
+                                data-action="click->nav-dropdown#toggle"
+                                aria-expanded="false"
+                                aria-label="Ouvrir le sous-menu {{ menu.label }}"
+                                class="pr-3 py-2 text-slate-500 hover:text-slate-900 focus:outline-none"
+                            >
+                                <svg data-nav-dropdown-target="icon" class="size-4 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        {% endif %}
+
+                    {# Cas 2 : Entrée parente sans route propre (tout le bouton ouvre le sous-menu) #}
+                    {% elseif has_submenus %}
+                        <button
+                            type="button"
+                            data-nav-dropdown-target="button"
+                            data-action="click->nav-dropdown#toggle"
+                            aria-expanded="false"
+                            class="relative flex items-center gap-1 px-3 py-2 text-sm focus:outline-none"
+                        >
+                            <span>
+                                {{ menu.label }}
+                            </span>
+                            {% if menu.badge is defined and menu.badge is not null %}
+                                <div class="absolute top-1 left-0 z-10">
+                                    <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
+                                </div>                            
+                            {% endif %}                    
+                            <svg data-nav-dropdown-target="icon" class="size-4 text-slate-500 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    {% endif %}
+                </div>
+
+                {# Panneau déroulant du sous-menu #}
+                {% if has_submenus %}
+                    <ul
+                        data-nav-dropdown-target="menu"
+                        class="hidden absolute left-0 top-full mt-1.5 w-56 rounded-md border border-slate-200 bg-white py-1.5 shadow-lg z-50"
+                    >
                         {% for sub_menu in menu.subMenus %}
-                            <li class="nav-sub">
-                                <a {% if sub_menu.class is defined %}class="{{ sub_menu.class }}"{% else %}href="{{ path(sub_menu.route, sub_menu.params) }}"{% endif %}
-                                    {% if app.request.get('_route') matches sub_menu.pattern %} class="active"{% endif %}>
-                                    <div class="position-relative">
-                                        {{ sub_menu.label }}
-                                        {% if sub_menu.badge is defined and sub_menu.badge is not null %}
-                                            <turbo-frame id="notification-{{ sub_menu.badge }}" src="{{ path(sub_menu.badge) }}"></turbo-frame>
-                                        {% endif %}
-                                    </div>
+                            {% set is_sub_active = sub_menu.pattern is defined and sub_menu.pattern is not null and app.request.attributes.get('_route') matches sub_menu.pattern %}
+                            <li>
+                                <a
+                                    {% if sub_menu.route is defined and sub_menu.route is not null %}
+                                        href="{{ path(sub_menu.route, sub_menu.params ?? {}) }}"
+                                    {% endif %}
+                                    data-action="click->nav-dropdown#close"
+                                    class="flex items-center justify-between px-3.5 py-2 text-sm transition-colors {{ sub_menu.class ?? '' }} {{ is_sub_active ? 'bg-primary/10 text-primary font-medium' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                >
+                                    <span>{{ sub_menu.label }}</span>
+                                    {% if sub_menu.badge is defined and sub_menu.badge is not null %}
+                                        <turbo-frame id="notification-{{ sub_menu.badge }}" src="{{ path(sub_menu.badge) }}"></turbo-frame>
+                                    {% endif %}
                                 </a>
                             </li>
                         {% endfor %}
                     </ul>
-                </div>
-            {% endif %}
-        </li>
-    {% endfor %}
-    {% if user.fullName is not null %}
-        <li class="nav-bar-xs">
-            <div class="nav-bar-title">
-                <a class="btn-logger">
-                    <div class="position-relative"><i class="fas fa-user"></i> {{ user.fullName }}</div>
-                </a>
-            </div>
-            {% if user.menus is not empty %}
-            <div class="block-body">
-                <ul class="dropdown-menu">
-                {% for menu in user.menus %}
-                    <li class="nav-sub{% if app.request.get('_route') == menu.route %} bg-primary text-white{% endif %}">
-                        <a href="{{ path(menu.route) }}">
-                            <div class="position-relative">{{ menu.label }}
-                                {% if menu.badge is defined and menu.badge is not null %}
-                                    <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
-                                {% endif %}
-                            </div>
-                        </a>
-                    </li>
-                {% endfor %}
-                </ul>
-            </div>
-            {% endif %}
-        </li>
-    {% endif %}
-    {% if menu_service.displayCart %}
-        <li class="nav-bar-xs">
-            <div class="nav-bar-title">
-                <a class="btn-logger" href="{{ path('order_edit') }}" title="Mon panier">
-                    <div class="position-relative"><i class="fas fa-shopping-cart"></i> <span class="xs-display">Mon panier</span></div>
-                </a>
-            </div>
-        </li>
-    {% endif %}
-    {% if menu_service.accessAdmin %}
-        <li class="nav-bar-xs">
-            <div class="nav-bar-title">
-                <a class="btn-logger" href="{{ path('admin_home') }}" title="Admin">
-                    <div class="position-relative">admin</div>
-                </a>
-            </div>
-        </li>
-    {% endif %}
-    {% if app.user is not null %}
-        {% if is_granted('IS_IMPERSONATOR') %}
-            <li class="nav-bar-xs">
-                <div class="nav-bar-title">
-                <a  class="btn-logger" href="{{ impersonation_exit_path(path('admin_user_list') ) }}">
-                    <div class="position-relative"><i class="fas fa-exchange-alt"></i></div>
-                </a>
-                </div>
+                {% endif %}
             </li>
-        {% else %}
-            <li class="nav-bar-xs">
-                <div class="nav-bar-title">
-                <a 
-                    class="btn-logger modal-trigger" 
-                    href="{{ path('check_logout') }}" 
-                    title="Se déconnecter" 
-                    data-turbo-frame="modal_content"
+        {% endfor %}
+    </ul>
+
+    {# Zone droite : Compte utilisateur, Panier, Admin, Déconnexion #}
+    <div class="ml-auto flex items-center gap-1">
+        {% if user.fullName is not null %}
+            <div
+                class="relative"
+                data-controller="nav-dropdown"
+                data-action="click@window->nav-dropdown#closeOnClickOutside keydown.esc@window->nav-dropdown#close"
+            >
+                <button
+                    type="button"
+                    data-nav-dropdown-target="button"
+                    data-action="click->nav-dropdown#toggle"
+                    aria-expanded="false"
+                    class="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-200"
                 >
-                    <div class="position-relative"><i class="fas fa-power-off"></i> <span class="xs-display">Se connecter</span></div>
-                </a>
-                </div>
-            </li>
-        {% endif %}
-    {% else %}
-        <li class="nav-bar-xs">
-            <div class="nav-bar-title">
-            <a class="btn-logger" href="{{ path('app_login') }}" title="Se connecter">
-                <div class="position-relative"><i class="fas fa-sign-in-alt"></i> <span class="xs-display">Se connecter</span></div>
-            </a>
+                    {{ ux_icon('lucide:user', {class: 'text-slate-500'}) }}
+                    <span>{{ user.fullName }}</span>
+                    {% if user.menus is not empty %}
+                        <svg data-nav-dropdown-target="icon" class="size-4 text-slate-500 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
+                    {% endif %}
+                </button>
+
+                {% if user.menus is not empty %}
+                    <ul
+                        data-nav-dropdown-target="menu"
+                        class="hidden absolute right-0 top-full mt-1.5 w-56 rounded-md border border-slate-200 bg-white py-1.5 shadow-lg z-50"
+                    >
+                        {% for menu in user.menus %}
+                            {% set is_user_active = app.request.attributes.get('_route') == menu.route %}
+                            <li>
+                                <a
+                                    href="{{ path(menu.route) }}"
+                                    data-action="click->nav-dropdown#close"
+                                    class="flex items-center justify-between px-3.5 py-2 text-sm transition-colors {{ is_user_active ? 'bg-primary text-white font-medium' : 'text-slate-700 hover:bg-slate-200' }}"
+                                >
+                                    <span>{{ menu.label }}</span>
+                                    {% if menu.badge is defined and menu.badge is not null %}
+                                        <turbo-frame id="notification-{{ menu.badge }}" src="{{ path(menu.badge) }}"></turbo-frame>
+                                    {% endif %}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
             </div>
-        </li>
-    {% endif %}
-</ul>
+        {% endif %}
+
+        {% if menu_service.displayCart %}
+            <a href="{{ path('order_edit') }}" title="Mon panier" class="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-200">
+                {{ ux_icon('lucide:shopping-cart') }}
+                <span>Mon panier</span>
+            </a>
+        {% endif %}
+
+        {% if menu_service.accessAdmin %}
+            <a href="{{ path('admin_home') }}" title="Admin" class="rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">
+                Admin
+            </a>
+        {% endif %}
+
+        {% if app.user is not null %}
+            {% if is_granted('IS_IMPERSONATOR') %}
+                <a href="{{ impersonation_exit_path(path('admin_user_list')) }}" title="Quitter l'impersonation" class="rounded-md p-2 text-slate-700 hover:bg-slate-200">
+                    {{ ux_icon('lucide:arrow-right-left') }}
+                </a>
+            {% else %}
+                <a
+                    href="{{ path('check_logout') }}"
+                    title="Se déconnecter"
+                    data-turbo-frame="modal_content"
+                    class="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-red-50 hover:text-red-600"
+                >
+                    {{ ux_icon('lucide:power')}}
+                    <span class="sr-only 2xl:not-sr-only">Se déconnecter</span>
+                </a>
+            {% endif %}
+        {% else %}
+            <a href="{{ path('app_login') }}" title="Se connecter" class="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-200">
+                {{ ux_icon('lucide:log-in') }}
+                <span>Se connecter</span>
+            </a>
+        {% endif %}
+
+        {# <a href="{{ path('notification_list') }}" title="notifications" class="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-200">
+            {{ ux_icon('lucide:bell-ring') }}
+        </a> #}
+    </div>
+</nav>

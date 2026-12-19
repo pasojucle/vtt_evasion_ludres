@@ -12,6 +12,9 @@
   --color-border: oklch(86.9% 0.022 252.894);
   --color-accent: oklch(50% 0.134 242.749);
 }
+.testing {
+    --color-primary: oklch(62.7% 0.265 303.9);
+}
 
 @layer components {
   .form-group {

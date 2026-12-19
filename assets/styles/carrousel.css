@@ -6,6 +6,7 @@
 
 .full-background {
     position: fixed;
+    z-index: -1;
 }
 
 .slider picture, .full-background picture {
