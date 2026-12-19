@@ -1,8 +1,4 @@
-<div 
-    {# data-controller="nav-sm context-collapse" 
-    data-action="collapse:opened->context-collapse#closeOthers dropdown:opened->context-collapse#closeOthers keydown.esc@window->nav-sm#hideNav turbo:before-cache@window->nav-sm#hideNav"
-    data-context-collapse-collapse-outlet="[data-controller='collapse']"
-    data-context-collapse-dropdown-outlet="[data-controller='dropdown']" #}
+<nav 
     class="md:hidden"
 >
     {# Barre supérieure mobile fixe (style back adapté en clair) #}
@@ -51,7 +47,10 @@
     {# Tiroir latéral mobile (fond clair) #}
     <aside
         data-nav-sm-target="container"
-        class="md:hidden fixed inset-y-0 left-0 top-15 z-50 flex w-full -translate-x-full flex-col border-r border-slate-200 bg-white text-slate-700 shadow-xl transition-transform duration-300 ease-out select-none"
+        class="md:hidden fixed inset-y-0 left-0 top-15 bottom-0 z-50
+         flex w-full -translate-x-full flex-col border-r border-slate-200 
+         bg-white text-slate-700 shadow-xl 
+         transition-transform duration-300 ease-out select-none"
     >
         {# Liste scrollable mobile #}
         <div class="flex-1 overflow-y-auto py-3">

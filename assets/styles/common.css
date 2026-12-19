@@ -54,9 +54,9 @@ h6{
     -webkit-margin-start: 0px;
     -webkit-margin-end: 0px;
 }
-aside, details, figcaption, figure, footer, header, hgroup, section {
+/* aside, details, figcaption, figure, footer, header, hgroup, section {
     display: block;
-}
+} */
 /* img, table, td, blockquote, code, pre, textarea, input, video {
     max-width: 100%;
     box-sizing: border-box;
