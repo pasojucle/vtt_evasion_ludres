@@ -1,5 +1,5 @@
 {
-    "@symfony\/stimulus-bundle\/controllers.js": "\/assets\/@symfony\/stimulus-bundle\/controllers-nH5Attn.js",
+    "@symfony\/stimulus-bundle\/controllers.js": "\/assets\/@symfony\/stimulus-bundle\/controllers-HePkb7h.js",
     "@symfony\/stimulus-bundle\/loader.js": "\/assets\/@symfony\/stimulus-bundle\/loader-IOzBDLu.js",
     "@symfony\/ux-autocomplete\/controller.js": "\/assets\/@symfony\/ux-autocomplete\/controller-FEEd2HP.js",
     "@symfony\/ux-turbo\/turbo_controller.js": "\/assets\/@symfony\/ux-turbo\/turbo_controller-bFCo5ub.js",
@@ -16,7 +16,7 @@
     "controllers\/cluster_controller.js": "\/assets\/controllers\/cluster_controller-EMhmDjr.js",
     "controllers\/collapse_controller.js": "\/assets\/controllers\/collapse_controller-CJexfvU.js",
     "controllers\/collection_controller.js": "\/assets\/controllers\/collection_controller-YtDQRgt.js",
-    "controllers\/context_collapse_controller.js": "\/assets\/controllers\/context_collapse_controller-rQ8EdDE.js",
+    "controllers\/context_collapse_controller.js": "\/assets\/controllers\/context_collapse_controller-eglffLB.js",
     "controllers\/coverage_options_controller.js": "\/assets\/controllers\/coverage_options_controller-p3Yrewy.js",
     "controllers\/csrf_protection_controller.js": "\/assets\/controllers\/csrf_protection_controller-6ynUAeX.js",
     "controllers\/dropdown_controller.js": "\/assets\/controllers\/dropdown_controller-SQo4K6z.js",
