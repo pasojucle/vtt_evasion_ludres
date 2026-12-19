@@ -436,6 +436,9 @@
   .mt-17\.5 {
     margin-top: calc(var(--spacing) * 17.5);
   }
+  .mt-auto {
+    margin-top: auto;
+  }
   .-mr-2 {
     margin-right: calc(var(--spacing) * -2);
   }
@@ -808,9 +811,6 @@
   }
   .grow {
     flex-grow: 1;
-  }
-  .basis-0 {
-    flex-basis: calc(var(--spacing) * 0);
   }
   .table-fixed {
     table-layout: fixed;
