@@ -6,7 +6,9 @@
     <div class="wrapper background-blue background-color col-content">
         {{ include('components/carrousel.html.twig') }}
         <div class="wrapper-content">
-            <div class="reveal" data-controller="reveal">{{ content.content | raw}}</div>
+            {% for article in content.articles %}
+                <div class="reveal" data-controller="reveal">{{ article.text | raw}}</div>
+            {% endfor %}
         </div>
     </div>
 {% endblock %}

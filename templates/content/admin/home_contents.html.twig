@@ -10,7 +10,7 @@
         </div>
         <nav  class="nav-tab">
             {% for home_kind in enum('App\\Entity\\Enum\\ContentKindEnum').homeKinds() %}
-                <a href="{{ path('admin_home_contents', {'kind': home_kind.value} )}}"{% if kind == home_kind %} class="active"{% endif %}>{{ home_kind|trans}}</a>
+                <a href="{{ path('admin_home_content_list', {'kind': home_kind.value} )}}"{% if kind == home_kind %} class="active"{% endif %}>{{ home_kind|trans}}</a>
             {% endfor %}
         </nav>
         <div class="wrapper-body">

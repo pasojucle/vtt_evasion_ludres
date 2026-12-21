@@ -4,78 +4,28 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Enum\ContentKindEnum;
-use App\Entity\Interface\DisableableInterface;
-use App\Entity\Interface\SortableInterface;
-use App\Entity\Interface\UploadableInterface;
-use App\Entity\Trait\DisableableTrait;
+use App\Entity\Enum\ContentMediaType;
 use App\Repository\ContentRepository;
-use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Doctrine\ORM\Mapping\Column;
 
 #[ORM\Entity(repositoryClass: ContentRepository::class)]
-class Content implements UploadableInterface, DisableableInterface, SortableInterface
+class Content
 {
-    use DisableableTrait;
+    #[ORM\Id]
+    #[ORM\Column]
+    private ?string $id = null;
 
-    public const ROUTES = [
-        'home' => 'content.route.home',
-        'registration_detail' => 'content.route.registration_detail',
-        'club' => 'content.route.club',
-        'school_practices' => 'content.route.school_practices',
-        'school_overview' => 'content.route.school_overview',
-        'school_operating' => 'content.route.school_operating',
-        'school_equipment' => 'content.route.school_equipment',
-        'school_documentation' => 'content.route.school_documentation',
-        'contact' => 'content.route.contact',
-        'rules' => 'content.route.rules',
-        'legal_notices' => 'content.route.legal_notices',
-        'login_help' => 'content.route.login_help',
-        'registration_membership_fee' => 'content.route.registration_membership_fee',
-        'registration_tuto' => 'content.route.registration_tuto',
-        'schedule' => 'content.route.schedule',
-        'user_account' => 'content.route.user_account',
-        'default' => 'content.route.default',
-        'links' => 'content.route.links',
-        'user_change_infos' => 'content.route.user_change_infos',
-        'second_hand' => 'content.route.second_hand',
-        'second_hand_contact' => 'content.route.second_hand_contact',
-    ];
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $parameters = null;
 
-    #[ORM\Column(type: 'integer')]
-    #[ORM\Id, ORM\GeneratedValue(strategy: 'AUTO')]
-    private int $id;
-
-    #[Column(type: 'string', length: 100)]
-    private string $route;
-
-    #[ORM\Column(type: 'text', nullable: true)]
-    private ?string $content = null;
-
-    #[ORM\Column(type: 'datetime', nullable: true)]
-    private ?DateTimeInterface $startAt;
-
-    #[ORM\Column(type: 'datetime', nullable: true)]
-    private ?DateTimeInterface $endAt;
-
-    #[ORM\Column(type: 'integer', nullable: true)]
-    private ?int $orderBy = null;
-
-    #[ORM\Column(type: 'string', length: 100, nullable: true)]
-    private ? string $title = null;
-
-    #[ORM\Column(type: 'string', length: 255, nullable: true)]
-    private ?string $filename = null;
-
-    #[ORM\Column(type: 'string', length: 255, nullable: true)]
-    private ?string $url = null;
-
-    #[ORM\Column(type: 'string', length: 30, nullable: true)]
-    private ?string $buttonLabel = null;
+    /**
+     * @var Collection<int, ContentArticle>
+     */
+    #[ORM\OneToMany(targetEntity: ContentArticle::class, mappedBy: 'content')]
+    private Collection $articles;
 
     /**
      * @var ArrayCollection <Background>
@@ -83,141 +33,80 @@ class Content implements UploadableInterface, DisableableInterface, SortableInte
     #[ORM\ManyToMany(targetEntity: Background::class, inversedBy: 'contents')]
     private Collection $backgrounds;
 
-    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'contents')]
-    private $parent = null;
-
-    #[ORM\OneToMany(mappedBy: 'parent', targetEntity: self::class)]
-    #[ORM\OrderBy(['orderBy' => 'ASC'])]
-    private $contents;
-
-    #[ORM\Column(type: Types::JSON, nullable: true)]
-    private ?array $parameters = null;
-
-    #[ORM\Column(type: 'ContentKind')]
-    private ?object $kind = ContentKindEnum::BACKROUND_AND_TEXT;
-
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $youtubeEmbed = null;
 
+    #[ORM\Column(type: 'string', enumType: ContentMediaType::class, options: ['default' => ContentMediaType::NONE->value])]
+    private ContentMediaType $mediaType = ContentMediaType::NONE;
+
+    /**
+     * @var Collection<int, ContentWidget>
+     */
+    #[ORM\OneToMany(targetEntity: ContentWidget::class, mappedBy: 'content')]
+    private Collection $widgets;
+
+    #[ORM\Column(length: 255)]
+    private ?string $title = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $youtubeEmbedUrl = null;
+
     public function __construct()
     {
+        $this->articles = new ArrayCollection();
         $this->backgrounds = new ArrayCollection();
-        $this->contents = new ArrayCollection();
+        $this->widgets = new ArrayCollection();
     }
-
-    public function getId(): ?int
+    public function getId(): ?string
     {
         return $this->id;
     }
 
-    public function getRoute(): ?string
+    public function getParameters(): ?array
     {
-        return $this->route;
+        return $this->parameters;
     }
 
-    public function setRoute(string $route): self
+    public function setParameters(?array $parameters): static
     {
-        $this->route = $route;
+        $this->parameters = $parameters;
 
         return $this;
     }
 
-    public function getContent(): ?string
+    /**
+     * @return Collection<int, ContentArticle>
+     */
+    public function getArticles(): Collection
     {
-        return $this->content;
+        return $this->articles;
     }
 
-    public function setContent(?string $content): self
+    public function addArticle(ContentArticle $article): static
     {
-        $this->content = $content;
+        if (!$this->articles->contains($article)) {
+            $this->articles->add($article);
+            $article->setContent($this);
+        }
 
         return $this;
     }
 
-    public function getStartAt(): ?DateTimeInterface
+    public function removeArticle(ContentArticle $article): static
     {
-        return $this->startAt;
-    }
-
-    public function setStartAt(?DateTimeInterface $startAt): self
-    {
-        $this->startAt = $startAt;
+        if ($this->articles->removeElement($article)) {
+            // set the owning side to null (unless already changed)
+            if ($article->getContent() === $this) {
+                $article->setContent(null);
+            }
+        }
 
         return $this;
     }
 
-    public function getEndAt(): ?DateTimeInterface
-    {
-        return $this->endAt;
-    }
-
-    public function setEndAt(?DateTimeInterface $endAt): self
-    {
-        $this->endAt = $endAt;
-
-        return $this;
-    }
-
-    public function getOrderBy(): ?int
-    {
-        return $this->orderBy;
-    }
-
-    public function setOrderBy(?int $orderBy): self
-    {
-        $this->orderBy = $orderBy;
-
-        return $this;
-    }
-
-    public function getTitle(): ?string
-    {
-        return $this->title;
-    }
-
-    public function setTitle(?string $title): self
-    {
-        $this->title = $title;
-
-        return $this;
-    }
-
-    public function getFilename(): ?string
-    {
-        return $this->filename;
-    }
-
-    public function setFilename(?string $filename): self
-    {
-        $this->filename = $filename;
-
-        return $this;
-    }
-
-    public function getUrl(): ?string
-    {
-        return $this->url;
-    }
-
-    public function setUrl(?string $url): self
-    {
-        $this->url = $url;
-
-        return $this;
-    }
-
-    public function getButtonLabel(): ?string
-    {
-        return $this->buttonLabel;
-    }
-
-    public function setButtonLabel(?string $buttonLabel): self
-    {
-        $this->buttonLabel = $buttonLabel;
-
-        return $this;
-    }
-
+    /**
+     * @return Collection<int, Background>
+     */
     public function getBackgrounds(): Collection
     {
         return $this->backgrounds;
@@ -239,68 +128,14 @@ class Content implements UploadableInterface, DisableableInterface, SortableInte
         return $this;
     }
 
-    public function getParent(): ?self
+    public function getMediaType(): ContentMediaType
     {
-        return $this->parent;
+        return $this->mediaType;
     }
 
-    public function setParent(?self $parent): self
+    public function setMediaType(ContentMediaType $mediaType): static
     {
-        $this->parent = $parent;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, self>
-     */
-    public function getContents(): Collection
-    {
-        return $this->contents;
-    }
-
-    public function addContent(self $content): self
-    {
-        if (!$this->contents->contains($content)) {
-            $this->contents[] = $content;
-            $content->setParent($this);
-        }
-
-        return $this;
-    }
-
-    public function removeContent(self $content): self
-    {
-        if ($this->contents->removeElement($content)) {
-            // set the owning side to null (unless already changed)
-            if ($content->getParent() === $this) {
-                $content->setParent(null);
-            }
-        }
-
-        return $this;
-    }
-
-    public function getParameters(): ?array
-    {
-        return $this->parameters;
-    }
-
-    public function setParameters(?array $parameters): static
-    {
-        $this->parameters = $parameters;
-
-        return $this;
-    }
-
-    public function getKind(): ?object
-    {
-        return $this->kind;
-    }
-
-    public function setKind(object $kind): static
-    {
-        $this->kind = $kind;
+        $this->mediaType = $mediaType;
 
         return $this;
     }
@@ -313,6 +148,60 @@ class Content implements UploadableInterface, DisableableInterface, SortableInte
     public function setYoutubeEmbed(?string $youtubeEmbed): static
     {
         $this->youtubeEmbed = $youtubeEmbed;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ContentWidget>
+     */
+    public function getWidgets(): Collection
+    {
+        return $this->widgets;
+    }
+
+    public function addWidget(ContentWidget $widget): static
+    {
+        if (!$this->widgets->contains($widget)) {
+            $this->widgets->add($widget);
+            $widget->setContent($this);
+        }
+
+        return $this;
+    }
+
+    public function removeWidget(ContentWidget $widget): static
+    {
+        if ($this->widgets->removeElement($widget)) {
+            // set the owning side to null (unless already changed)
+            if ($widget->getContent() === $this) {
+                $widget->setContent(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(string $title): static
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getYoutubeEmbedUrl(): ?string
+    {
+        return $this->youtubeEmbedUrl;
+    }
+
+    public function setYoutubeEmbedUrl(?string $youtubeEmbedUrl): static
+    {
+        $this->youtubeEmbedUrl = $youtubeEmbedUrl;
 
         return $this;
     }

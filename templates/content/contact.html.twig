@@ -11,7 +11,9 @@
         {{ include('components/carrousel.html.twig') }}
         <div class="wrapper-content">
             <div class="reveal" data-controller="reveal">
-                {{ content.content | raw}}
+                {% for article in content.articles %}
+                    {{ article.text | raw}}
+                {% endfor %}
                 {{ form_start(form) }}
                 <div class="form-group">
                     {{ form_row(form.firstName) }}

@@ -18,7 +18,7 @@ class BoardRoleType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Foncton',
+                'label' => 'Fonction',
             ])
             ->add('board', CheckboxType::class, [
                 'block_prefix' => 'switch',

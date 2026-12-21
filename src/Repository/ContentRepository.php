@@ -27,6 +27,29 @@ class ContentRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Content::class);
     }
+    
+    public function save(Content $content, bool $flush = true): void
+    {
+        $this->getEntityManager()->persist($content);
+
+        if ($flush) {
+            $this->getEntityManager()->flush();
+        }
+    }
+
+    public function flush(): void
+    {
+        $this->getEntityManager()->flush();
+    }
+
+    public function remove(Content $content, bool $flush = true): void
+    {
+        $this->getEntityManager()->remove($content);
+
+        if ($flush) {
+            $this->getEntityManager()->flush();
+        }
+    }
 
     public function findContentQuery(?string $route = null, ?ContentKindEnum $kind = null): QueryBuilder
     {
@@ -34,11 +57,9 @@ class ContentRepository extends ServiceEntityRepository
 
         $andX = $qb->expr()->andX();
         if (null !== $route) {
-            $andX->add($qb->expr()->eq('c.route', ':route'));
-            $andX->add($qb->expr()->isNotNull('c.parent'));
+            $andX->add($qb->expr()->eq('c.id', ':route'));
         } else {
-            $andX->add($qb->expr()->neq('c.route', ':route'));
-            $andX->add($qb->expr()->isNull('c.parent'));
+            $andX->add($qb->expr()->neq('c.id', ':route'));
             $route = 'home';
         }
 
@@ -58,7 +79,7 @@ class ContentRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('c')
             ->andWhere(
-                (new Expr())->eq('c.route', ':route'),
+                (new Expr())->eq('c.id', ':route'),
                 (new Expr())->eq('c.kind', ':kind')
             )
             ->setParameters(new ArrayCollection([
@@ -75,8 +96,7 @@ class ContentRepository extends ServiceEntityRepository
         $maxOrder = $this->createQueryBuilder('c')
             ->select('MAX(c.orderBy)')
             ->andWhere(
-                (new Expr())->eq('c.route', ':route'),
-                (new Expr())->isNotNull('c.parent'),
+                (new Expr())->eq('c.id', ':route'),
                 (new Expr())->eq('c.kind', ':kind')
             )
             ->setParameters(new ArrayCollection([
@@ -98,10 +118,9 @@ class ContentRepository extends ServiceEntityRepository
     public function findOneByRoute(string $route): ?Content
     {
         try {
-            return $this->createQueryBuilder('l')
+            return $this->createQueryBuilder('c')
                 ->andWhere(
-                    (new Expr())->eq('l.route', ':route'),
-                    (new Expr())->isNull('l.parent'),
+                    (new Expr())->eq('c.id', ':route'),
                 )
                 ->setParameter('route', $route)
                 ->getQuery()
@@ -112,33 +131,24 @@ class ContentRepository extends ServiceEntityRepository
         }
     }
 
-    public function findHomeContents(): array
+    public function getContentQuery(): QueryBuilder
     {
-        $today = new DateTime();
-        $qb = $this->createQueryBuilder('c');
+        return $this->createQueryBuilder('co');
+    }
 
-        return $qb
+    public function filterTitle(QueryBuilder $qb, string $term): void
+    {
+        $qb
             ->andWhere(
-                $qb->expr()->eq('c.route', ':route'),
-                $qb->expr()->isNotNull('c.parent'),
-                $qb->expr()->orX(
-                    $qb->expr()->andX(
-                        $qb->expr()->isNull('c.startAt'),
-                        $qb->expr()->isNull('c.endAt')
-                    ),
-                    $qb->expr()->andX(
-                        $qb->expr()->lte('c.startAt', ':today'),
-                        $qb->expr()->gte('c.endAt', ':today')
-                    )
-                )
+                $qb->expr()->like('LOWER(co.title)', ':term')
             )
-            ->setParameters(new ArrayCollection([
-                new Parameter('route', 'home'),
-                new Parameter('today', $today->format('Y-m-d h:i:s'))
-            ]))
-            ->orderBy('c.orderBy', 'ASC')
-            ->getQuery()
-            ->getResult()
-            ;
+            ->setParameter('term', '%' . strtolower($term) . '%');
+    }
+
+    public function filterSortByName(QueryBuilder $qb, string $sort): void
+    {
+        $direction = strtoupper($sort) === 'ASC' ? 'ASC' : 'DESC';
+        $qb
+            ->orderBy('co.title', $direction);
     }
 }

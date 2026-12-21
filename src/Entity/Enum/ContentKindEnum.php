@@ -24,9 +24,16 @@ enum ContentKindEnum: string implements TranslatableInterface
 
     use EnumTrait;
 
+    private const array HOME_KINDS = [self::HOME_FLASH, self::HOME_CONTENT, self::BACKGROUND_ONLY];
+
     public function homeKinds(): array
     {
-        return [self::HOME_FLASH, self::HOME_CONTENT, self::BACKGROUND_ONLY];
+        return self::HOME_KINDS;
+    }
+
+    public function isHomeKind(): bool
+    {
+        return in_array($this, self::HOME_KINDS);
     }
 
     public function requireBackgrounds(): bool
@@ -36,6 +43,15 @@ enum ContentKindEnum: string implements TranslatableInterface
         }
 
         return false;
+    }
+
+    public function icon(): string
+    {
+        return match ($this) {
+            self::HOME_FLASH => 'lucide:zap',
+            self::HOME_CONTENT => 'lucide:house',
+            default => 'lucide:square-text'
+        };
     }
 
     public function trans(TranslatorInterface $translator, ?string $locale = null): string

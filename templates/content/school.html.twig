@@ -1,20 +1,20 @@
 {% extends 'base.html.twig' %}
 
-{% set title = constant('App\\Entity\\content::ROUTES')[app.request.get('_route')] %}
+{% set title = content.title %}
 
-{% block title %}{{ title | trans }}{% endblock %}
+{% block title %}{{ title }}{% endblock %}
 
 {% block stylesheets %}
     {{ parent()}}
 {% endblock %}
 {% block body %}
     <div class="wrapper background-{{ background_color }} background-color col-content">
-        {% if content.kind == enum('App\\Entity\\Enum\\ContentKindEnum').CARROUSEL_AND_TEXT %}
+        {% if content.mediaType == enum('App\\Entity\\Enum\\ContentMediaType').CARROUSEL %}
             {{ include('components/carrousel.html.twig') }}
-        {% elseif content.kind == enum('App\\Entity\\Enum\\ContentKindEnum').VIDEO_AND_TEXT %}
+        {% elseif content.mediaType == enum('App\\Entity\\Enum\\ContentMediaType').YOUTUBE_EMBED %}
             <div class="wrapper-youtube lg:min-h-full w-full" data-controller="youtube-center">
                 <iframe 
-                    src="{{ content.url }}?autoplay=1&mute=1" 
+                    src="{{ content.youtubeEmbedUrl }}?autoplay=1&mute=1" 
                     frameborder="0"  
                     scrolling="no" 
                     class="mt-8 lg:mt-0 opacity-100 lg:opacity-0 lg:fixed w-full lg:w-auto transition-opacity h-[calc(100vw*0.5)] lg:h-[calc(100vw*0.25)]"
@@ -24,8 +24,9 @@
         {% endif %}
 
         <div class="wrapper-content">
+            {% for article in content.articles %}
             <div class="reveal" data-controller="reveal">
-                {{ content.content | raw}}
+                {{ article.text | raw}}
                 {% if app.request.get('_route') == 'school_practices' %}
                     <h3>A l'école VTT de Ludres il y a {{levels|length}} groupes</h3>
                     <ul class="list-outside">
@@ -64,6 +65,7 @@
                     </ul>                
                 {% endif %}
             </div>
+            {% endfor %}
         </div>
     </div>
 {% endblock %}

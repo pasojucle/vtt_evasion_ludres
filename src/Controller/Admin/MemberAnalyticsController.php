@@ -20,7 +20,7 @@ class MemberAnalyticsController extends AbstractController
     ) {
     }
 
-    #[Route('/synthese/saison', name: 'overview_season_list', methods: ['GET', 'POST'])]
+    #[Route('/synthese/saison/{filtered}/{tab}', name: 'overview_season_list', methods: ['GET', 'POST'], defaults:['filtered' => 0, 'tab' => 0])]
     #[IsGranted('USER_SHARE')]
     public function overviewSeasonMembers(
         Request $request,

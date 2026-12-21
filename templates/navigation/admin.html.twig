@@ -65,14 +65,14 @@
                         {% for menu in group.subMenus %}
                             {% set isActive = app.request.get('_route') matches menu.pattern %}
                             <a href="{{ path(menu.route) }}"
-                                class="flex items-center px-8 py-2 text-[14px] transition-all duration-200 border-l-2 {{ isActive ? 'bg-primary/10 text-white border-primary font-medium' : 'text-slate-400 border-transparent hover:text-slate-200 hover:bg-white/5' }}"
+                                class="flex items-center px-8 2xl:px-12 py-2 text-[14px] transition-all duration-200 border-l-2 {{ isActive ? 'bg-primary/10 text-white border-primary font-medium' : 'text-slate-400 border-transparent hover:text-slate-200 hover:bg-white/5' }}"
                             >
                                 {{ menu.label }}
                             </a>
                         {% endfor %}
                     </div>         
                 </div>
-            {% endif %}      
+            {% endif %}
         {% endfor %}
     </div>
 

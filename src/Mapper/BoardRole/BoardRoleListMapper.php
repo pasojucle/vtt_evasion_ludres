@@ -7,7 +7,6 @@ namespace App\Mapper\BoardRole;
 use App\Core\Contract\Filter\FilterConfigInterface;
 use App\Core\Dto\HandlerContext;
 use App\Dto\Enum\ColorVariant;
-use App\Dto\Enum\RoundedVariant;
 use App\Dto\Enum\Size;
 use App\Dto\Filter\BoardRoleFilter;
 use App\Dto\View\HtmlAttributeView;

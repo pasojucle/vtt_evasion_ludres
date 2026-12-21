@@ -130,13 +130,13 @@ class MenuAdminService
         return $this->getMenusGranted([
             [
                 'label' => 'Page d\'accueil',
-                'route' => 'admin_home_contents',
+                'route' => 'admin_home_content_list',
                 'pattern' => '/admin_home/',
                 'role' => 'ROLE_ADMIN',
             ],
             [
                 'label' => 'Contenu des pages',
-                'route' => 'admin_contents',
+                'route' => 'admin_content_list',
                 'pattern' => '/admin_content/',
                 'role' => 'ROLE_ADMIN',
             ],

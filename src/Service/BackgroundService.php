@@ -21,6 +21,7 @@ class BackgroundService
     public function getDefault(): ?string
     {
         $defaults = $this->getDefaults();
+        dump($defaults);
     
         return (!$defaults->isEmpty()) ? '/images/background/landscape_xl/' . $defaults->first()->getFilename() : null;
     }

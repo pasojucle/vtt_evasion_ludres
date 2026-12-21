@@ -7,6 +7,7 @@ namespace App\Dto\DtoTransformer;
 use App\Dto\ContentDto;
 use App\Dto\ContentsDto;
 use App\Entity\Content;
+use App\Entity\ContentWidget;
 use App\Service\ProjectDirService;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Tools\Pagination\Paginator;
@@ -20,17 +21,18 @@ class ContentDtoTransformer
     ) {
     }
 
-    public function fromEntity(?Content $content): ContentDto
+    public function fromEntity(?ContentWidget $content): ContentDto
     {
         $contentDto = new ContentDto();
+        $route = $content->getContent()->getId();
 
         if ($content) {
             $contentDto->id = $content->getId();
-            $contentDto->route = $content->getRoute();
-            $contentDto->routeName = ($content->getRoute()) ? sprintf('content.route.%s', $content->getRoute()) : 'content.route.home';
+            $contentDto->route = $route;
+            $contentDto->routeName = ($route) ? sprintf('content.route.%s', $route) : 'content.route.home';
             $contentDto->title = ($content->getTitle()) ? $content->getTitle() : $contentDto->routeName;
-            $contentDto->kind = $content->getKind()->value;
-            $contentDto->content = $content->getContent();
+            $contentDto->kind = $content->getType()->value;
+            $contentDto->content = $content->getText();
             $contentDto->fileName = $this->getPath($content->getFileName());
             $contentDto->fileTag = $this->getFileTag($content->getFileName());
             $contentDto->fileRatio = $this->getFileRatio($contentDto->fileName, $contentDto->fileTag);
@@ -52,7 +54,7 @@ class ContentDtoTransformer
         foreach ($contentEntities as $contentEntity) {
             $content = $this->fromEntity($contentEntity);
             $contentsDto->contents[] = $content;
-            $contentsDto->homeContents[$contentEntity->getKind()->name][] = $content;
+            $contentsDto->homeContents[$contentEntity->getType()->name][] = $content;
         }
 
         return $contentsDto;

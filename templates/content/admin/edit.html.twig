@@ -12,9 +12,9 @@
             <span class="tool-group">
                 {% include 'components/dropdown_settings.html.twig' %}
                 {% if content.route == 'home' %}
-                    <a href="{{ path('admin_home_contents', {'route': content.route, 'kind': content.kind}) }}" class="btn btn-ico" title="Retour à la gestion de la page d'accueil"><i class="fas fa-chevron-left"></i></a>
+                    <a href="{{ path('admin_home_content_list', {'route': content.route, 'kind': content.kind}) }}" class="btn btn-ico" title="Retour à la gestion de la page d'accueil"><i class="fas fa-chevron-left"></i></a>
                 {% else %}
-                    <a href="{{ path('admin_contents', {'route': content.route}) }}" class="btn btn-ico" title="Retour à la liste des contenus"><i class="fas fa-chevron-left"></i></a>
+                    <a href="{{ path('admin_content_list', {'route': content.route}) }}" class="btn btn-ico" title="Retour à la liste des contenus"><i class="fas fa-chevron-left"></i></a>
                 {% endif %}
             </span>
         </div> 

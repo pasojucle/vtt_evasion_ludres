@@ -25,7 +25,7 @@ export default class extends Controller {
                 setTimeout(() => {
                     inputs.forEach(input => input.disabled = false);
                 }, 100);
-            }, 500);
+            }, 400);
 
         }
     }

@@ -14,7 +14,7 @@
     {% if item.url %}
         <a 
             href="{{ item.url.path }}" 
-            class="absolute inset-0 z-10 mr-10{% if item.action %} lg:w-[calc(100%-112px)]{% endif %}" 
+            class="absolute inset-0 z-10 mr-10{% if item.action %} w-[calc(100%-112px)]{% endif %}" 
             title="Voir l'élément" 
             {% for attribute in item.url.htmlAttributes %}
                 {{ attribute.name }}="{{ attribute.value }}"

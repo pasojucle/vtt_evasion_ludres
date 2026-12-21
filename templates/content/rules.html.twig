@@ -17,7 +17,9 @@
         </div>
         <div class="wrapper-body ">
             <div class="block background-clear">
-                {{ content.content | raw}}
+                {% for article in content.articles %}
+                    {{ article.text | raw}}
+                {% endfor %}
             </div>
         </div>
     </div>

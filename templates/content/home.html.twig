@@ -9,7 +9,7 @@
 {% block body %}
     <div class="wrapper wrapper-home wrapper-full-width">
         <div class="news-container">
-            {% set flash = enum('App\\Entity\\Enum\\ContentKindEnum').HOME_FLASH.name %}
+            {% set flash = enum('App\\Entity\\Enum\\ContentWidgetType').FLASH.name %}
             {% if home_contents[flash] is defined %}
                 {% for content in home_contents[flash]%}
                     <div class="block background-color background-primary block-flash reveal" data-controller="reveal" data-toggle="block-body">   
@@ -25,7 +25,7 @@
                     </div>
                 {% endfor %}
             {% endif %}
-            {% set content = enum('App\\Entity\\Enum\\ContentKindEnum').HOME_CONTENT.name %}
+            {% set content = enum('App\\Entity\\Enum\\ContentWidgetType').TEXT.name %}
             {% if home_contents[content] is defined %}
                 {% for content in home_contents[content] %}
                     <div class="block reveal{% if not(content.content matches '/iframe/') %} background-clear{% endif %}" data-controller="reveal">        

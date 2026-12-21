@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Filter;
 
+use App\Core\Contract\Filter\AdvancedFilterFlields;
 use App\Core\Contract\Filter\FilterConfigInterface;
 use App\Core\Filter\FilterFieldConfig;
 use App\Dto\Filter\BoardRoleFilter;
@@ -54,34 +55,19 @@ class BoardRoleFilterConfig implements FilterConfigInterface
 
     public function getAdvancedFields(): array
     {
-        return [new FilterFieldConfig(
-            name: 'showDeleted',
-            type: CheckboxType::class,
-            options: [
+        return [
+            new FilterFieldConfig(
+                name: 'showDeleted',
+                type: CheckboxType::class,
+                options: [
                     'label' => 'Afficher les éléments supprimés',
                     'required' => false,
                     'block_prefix' => 'switch',
                     'row_attr' => ['class' => 'form-group not-last:border-border not-last:border-b not-last:pb-4 flex gap-2 flex-row'],
-                    'attr' => [
-                        'class' => 'form-control',
-                    ],
                 ],
-            computedChip: true,
-        ),
-            new FilterFieldConfig(
-                name: 'sort',
-                type: ChoiceType::class,
-                options: [
-                    'label' => 'Tri',
-                    'choices' => [
-                        'Nom (de A à Z)' => 'ASC',
-                        'Nom (de Z à A)' => 'DESC',
-                    ],
-                    'required' => false,
-                    'row_attr' => ['class' => 'form-group not-last:border-border not-last:border-b not-last:pb-4'],
-                    'attr' => ['class' => 'form-control'],
-                ],
+                computedChip: true,
             ),
+            AdvancedFilterFlields::createSortStringField(),
         ];
     }
 

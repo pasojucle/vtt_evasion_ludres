@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Core\Handler\ActionDirectHandler;
+use App\Core\Handler\ListPaginatedHandler;
 use App\Dto\DtoTransformer\ContentDtoTransformer;
 use App\Dto\DtoTransformer\PaginatorDtoTransformer;
 use App\Entity\Content;
@@ -15,6 +17,9 @@ use App\Repository\MessageRepository;
 use App\Service\OrderByService;
 use App\Service\PaginatorService;
 use App\Service\ProjectDirService;
+use App\State\Content\Processor\ContentToggleProcessor;
+use App\State\Content\Provider\ContentListProvider;
+use App\State\Content\Provider\ContentToggleProvider;
 use App\UseCase\Content\SetContent;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -38,14 +43,17 @@ class ContentController extends AbstractController
     ) {
     }
 
-    #[Route('/page/accueil/contenus/{kind}', name: 'admin_home_contents', methods: ['GET', 'POST'], defaults:['route' => 'home', 'kind' => ContentKindEnum::HOME_FLASH->value])]
+    #[Route('/page/accueil/contenus', name: 'admin_home_content_list', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function listHome(
-        PaginatorService $paginator,
         Request $request,
-        ?string $route,
-        ContentKindEnum $kind
+        ContentListProvider $provider,
+        ListPaginatedHandler $handler,
     ): Response {
+        return $handler->handle(
+            $request,
+            $provider,
+        );
         $form = $this->createForm(HomeBackgroundsType::class, $this->contentRepository->findOneByRoute('home'));
         $form->handleRequest($request);
         if ($request->isMethod('POST') && $form->isSubmitted() && $form->isValid()) {
@@ -65,21 +73,26 @@ class ContentController extends AbstractController
         ]);
     }
 
-    #[Route('/contenus', name: 'admin_contents', methods: ['GET'], defaults:['route' => null])]
+    #[Route('/contenus', name: 'admin_content_list', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function list(
-        PaginatorService $paginator,
-        Request $request,
-        ?string $route
-    ): Response {
-        $query = $this->contentRepository->findContentQuery($route, null);
-        $contents = $paginator->paginateFromRequest($query, $request, PaginatorService::PAGINATOR_PER_PAGE);
+        public function list(
+            Request $request,
+            ContentListProvider $provider,
+            ListPaginatedHandler $handler,
+        ): Response {
+            return $handler->handle(
+                $request,
+                $provider,
+            );
+        }
 
-        return $this->render('content/admin/list.html.twig', [
-            'contents' => $this->contentDtoTransformer->fromEntities($contents)->contents,
-            'paginator' => $this->paginatorDtoTransformer->fromEntities($contents, ['route' => $route]),
-            'current_route' => $route,
-        ]);
+    #[Route('/page/accueil/contenu', name: 'admin_home_content_add', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function adminHomeContentAdd(
+        Request $request,
+        ?Content $content
+    ): Response {
+        return new Response();
     }
 
     #[Route('/page/accueil/contenu/{content}', name: 'admin_home_content_edit', methods: ['GET', 'POST'], defaults:['content' => null])]
@@ -98,7 +111,7 @@ class ContentController extends AbstractController
             $contents = $this->contentRepository->findByRoute('home', $content->getKind());
             $this->orderByService->resetOrders($contents);
 
-            return $this->redirectToRoute('admin_home_contents', [
+            return $this->redirectToRoute('admin_home_content_list', [
                 'route' => $content->getRoute(),
                 'kind' => $content->getKind()->value,
             ]);
@@ -126,7 +139,7 @@ class ContentController extends AbstractController
         if ($request->isMethod('POST') && $form->isSubmitted() && $form->isValid()) {
             $this->setContent->execute($form, $request);
 
-            return $this->redirectToRoute('admin_contents');
+            return $this->redirectToRoute('admin_content_list');
         }
 
         return $this->render('content/admin/edit.html.twig', [
@@ -161,7 +174,7 @@ class ContentController extends AbstractController
                 $contents = $this->contentRepository->findByRoute($route, $kind);
                 $this->orderByService->resetOrders($contents);
 
-                return $this->redirectToRoute('admin_home_contents', [
+                return $this->redirectToRoute('admin_home_content_list', [
                 'kind' => $kind->value,
             ]);
             }
@@ -176,17 +189,16 @@ class ContentController extends AbstractController
         ], $response);
     }
 
-    #[Route('/ordonner/contenu/{content}', name: 'admin_content_order', methods: ['POST'], options:['expose' => true])]
+    #[Route('/reordonner/contenu', name: 'admin_content_reorder', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function adminContentOrder(
+    public function reorder(
         Request $request,
-        Content $content
     ): Response {
-        $route = $content->getRoute();
-        $newOrder = (int) $request->request->get('newOrder');
-        $contents = $this->contentRepository->findByRoute($route, $content->getKind());
+        // $route = $content->getRoute();
+        // $newOrder = (int) $request->request->get('newOrder');
+        // $contents = $this->contentRepository->findByRoute($route, $content->getKind());
 
-        $this->orderByService->setNewOrders($content, $contents, $newOrder);
+        // $this->orderByService->setNewOrders($content, $contents, $newOrder);
 
         return new Response();
     }
@@ -210,5 +222,22 @@ class ContentController extends AbstractController
             'content' => $content->getId(),
 
         ]);
+    }
+
+    #[Route('/toggle/{content}', name: 'admin_content_toggle', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function toggle(
+        Request $request,
+        ContentToggleProvider $provider,
+        ContentToggleProcessor $processor,
+        Content $content,
+        ActionDirectHandler $handler,
+    ): Response {
+        return $handler->handle(
+            $request,
+            $content,
+            $provider,
+            $processor
+        );
     }
 }

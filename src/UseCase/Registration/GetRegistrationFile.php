@@ -92,7 +92,7 @@ class GetRegistrationFile
             $html = $this->twig->render('registration/registrationPdf.html.twig', [
                 'user' => $userDto,
                 'all_membership_fee' => $this->allmembershipFee,
-                'membership_fee_content' => $this->contentRepository->findOneByRoute('registration_membership_fee')?->getContent(),
+                'membership_fee_content' => $this->contentRepository->findOneByRoute('registration_membership_fee')?->getArticles(),
                 'progress' => ['current' => $step],
                 'form' => $form?->createView(),
                 'media' => DisplayModeEnum::FILE,

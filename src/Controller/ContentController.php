@@ -15,6 +15,7 @@ use App\Entity\SlideshowImage;
 use App\Form\ContactType;
 use App\Repository\BikeRideRepository;
 use App\Repository\ContentRepository;
+use App\Repository\ContentWidgetRepository;
 use App\Repository\DocumentationRepository;
 use App\Repository\LevelRepository;
 use App\Repository\LinkRepository;
@@ -47,16 +48,17 @@ class ContentController extends AbstractController
     #[Route('/accueil', name: 'home', methods: ['GET'])]
     public function home(
         LinkRepository $linkRepository,
-        ContentRepository $contentRepository,
+        ContentWidgetRepository $contentWidgetRepository,
         BikeRideRepository $bikeRideRepository,
         ContentDtoTransformer $contentDtoTransformer,
         BikeRideDtoTransformer $bikeRideDtoTransformer,
     ): Response {
-        $homeContents = $contentRepository->findHomeContents();
+        $homeContents = $contentWidgetRepository->findHomeContentWidgets();
         $linksBikeRide = $linkRepository->findByPosition(Link::POSITION_HOME_BIKE_RIDE);
         $linksFooter = $linkRepository->findByPosition(Link::POSITION_HOME_FOOTER);
         $bikeRides = $bikeRideRepository->findEnableView();
-        $homeContent = $homeContents[0]->getParent();
+        $homeContent = $homeContents[0]->getContent();
+        dump($homeContents);
 
         return $this->render('content/home.html.twig', [
             'backgrounds' => $homeContent->getBackgrounds(),
