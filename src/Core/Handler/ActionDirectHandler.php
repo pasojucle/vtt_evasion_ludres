@@ -30,7 +30,7 @@ readonly class ActionDirectHandler
         $context = HandlerContext::fromRequest($request);
         $result = $processor->process(new ActionDirectPayload(
             data: $data,
-            token: $request->query->get('csrfToken')
+            token: $context->csrfToken,
         ));
         $flash = $result->messageKey ? new FlashMessage($result->flashType, $result->messageKey) : null;
         $streamView = $provider->getStreamView(data: $result->data, flashMessage: $flash, context: $context);

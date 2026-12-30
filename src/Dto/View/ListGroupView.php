@@ -34,4 +34,14 @@ readonly class ListGroupView implements ListViewInterface
         public ?LinkView $fallback = null,
     ) {
     }
+
+    public function getName(): string
+    {
+        return 'list';
+    }
+
+    public function getTemplate(): string
+    {
+        return 'components/list/_list.html.twig';
+    }
 }

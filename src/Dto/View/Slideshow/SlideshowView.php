@@ -6,15 +6,15 @@ namespace App\Dto\View\Slideshow;
 
 use App\Core\Contract\View\ComponentFormViewInterface;
 use App\Dto\View\DropdownView;
+use App\Dto\View\ImageView;
 use App\Dto\View\LinkView;
-use App\Dto\View\Slideshow\SlideshowImageView;
 use App\Dto\View\WidgetView;
 
 class SlideshowView implements ComponentFormViewInterface
 {
     /**
      * @param WidgetView[] $widgets
-     * @param SlideshowImageView[] $images
+     * @param ImageView[] $images
      */
     public function __construct(
         public string $id,

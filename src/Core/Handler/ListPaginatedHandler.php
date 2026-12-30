@@ -58,13 +58,15 @@ readonly class ListPaginatedHandler
         FilterConfigInterface $filterConfig,
         HandlerContext $context
     ): string {
-        return $this->twig->render('components/list/_list.html.twig', [
+        $view = $provider->getCollection(
+            $filter,
+            $filterConfig,
+            $context,
+        );
+
+        return $this->twig->render($view->getTemplate(), [
             'form' => $form->createView(),
-            'list' => $provider->getCollection(
-                $filter,
-                $filterConfig,
-                $context,
-            ),
+            $view->getName() => $view,
         ]);
     }
 }

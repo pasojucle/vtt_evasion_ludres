@@ -49,8 +49,13 @@ trait DisableableTrait
         return null !== $this->disabledAt;
     }
 
-    public function getStatus(): PublishStatus
+    public function getDisableableStatus(): PublishStatus
     {
         return $this->isDisabled() ? PublishStatus::DISABLED : PublishStatus::ENABLED;
+    }
+
+    public function getDisableableId(): string
+    {
+        return sprintf('toggle-status-%s', $this->getId());
     }
 }

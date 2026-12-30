@@ -8,10 +8,9 @@ use App\Core\Contract\Provider\TurboStreamProviderInterface;
 use App\Core\Dto\FlashMessage;
 use App\Core\Dto\HandlerContext;
 use App\Dto\View\FlashesView;
-use App\Dto\View\ListItemUpdateView;
+use App\Dto\View\ListItemUpdateStatusView;
 use App\Entity\Agreement;
-use App\Mapper\Agreement\AgreementMapper;
-use App\Service\UrlContextService;
+use App\Mapper\DisableableStatusMapper;
 
 /**
  * @implements TurboStreamProviderInterface<Agreement>
@@ -19,23 +18,17 @@ use App\Service\UrlContextService;
 class AgreementToggleProvider implements TurboStreamProviderInterface
 {
     public function __construct(
-        private AgreementMapper $AgreementMapper,
-        private UrlContextService $urlContextService,
+        private DisableableStatusMapper $disableableStatusMapper,
     ) {
     }
 
-
-    public function getStreamView(object $data, ?FlashMessage $flashMessage = null, ?HandlerContext $context = null): ListItemUpdateView
+    public function getStreamView(object $data, ?FlashMessage $flashMessage = null, ?HandlerContext $context = null): ListItemUpdateStatusView
     {
-        $targetUrl = $this->urlContextService->decodeUrl($context->encodedFallback);
-    
-        return new ListItemUpdateView(
-            item: $this->AgreementMapper->mapToView(
+        return new ListItemUpdateStatusView(
+            status: $this->disableableStatusMapper->mapToView(
                 $data,
-                $this->urlContextService->decodeUrl($context->encodedFallback),
             ),
             flashesView: ($flashMessage) ? FlashesView::create($flashMessage->type, $flashMessage->messageKey) : null,
-            sortableUrl: $this->urlContextService->generateUrl('admin_agreement_order', ['agreement' => 0], $targetUrl),
         );
     }
 }

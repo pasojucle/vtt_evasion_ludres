@@ -68,7 +68,7 @@
         "type": "js"
     },
     "\/assets\/controllers\/toggle_status_controller.js": {
-        "path": "\/assets\/controllers\/toggle_status_controller-bq7mSVn.js",
+        "path": "\/assets\/controllers\/toggle_status_controller-kcNa22_.js",
         "type": "js"
     },
     "\/assets\/controllers\/progress_step_center_controller.js": {
@@ -188,7 +188,7 @@
         "type": "js"
     },
     "\/assets\/styles\/app.css": {
-        "path": "\/assets\/styles\/app-wLGK1kU.css",
+        "path": "\/assets\/styles\/app-Y5-kpw4.css",
         "type": "css"
     },
     "\/assets\/styles\/front.css": {
@@ -312,7 +312,7 @@
         "type": "css"
     },
     "app.css": {
-        "path": "\/assets\/app.built-wLGK1kU.css",
+        "path": "\/assets\/app.built-Y5-kpw4.css",
         "type": "js"
     },
     "@hotwired\/stimulus": {

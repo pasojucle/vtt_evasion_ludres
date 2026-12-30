@@ -27,8 +27,13 @@ enum ContentWidgetType: string implements TranslatableInterface
         return  'lucide:square-text';
     }
 
+    public function title(TranslatorInterface $translator, ?string $locale = null): string
+    {
+        return $translator->trans('content.widget.title.' . $this->value, locale: $locale);
+    }
+
     public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
-        return $translator->trans('content.widgetType.' . $this->value, locale: $locale);
+        return $translator->trans('content.widget.type.' . $this->value, locale: $locale);
     }
 }

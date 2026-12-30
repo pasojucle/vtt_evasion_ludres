@@ -42,7 +42,7 @@ class MemberParticipationReadProvider implements ListLoadMoreProviderInterface, 
     public function getView(object $data, ?HandlerContext $context = null): SheetView
     {
         return new SheetView(
-            title: 'Modifier',
+            title: 'Filtrer',
             description: 'Modifier le filtre de recherche',
             action: 'Modifier'
         );

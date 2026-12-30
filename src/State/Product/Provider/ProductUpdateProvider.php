@@ -10,9 +10,10 @@ use App\Dto\View\Product\Tab\MainView;
 use App\Dto\View\Product\Tab\SizesView;
 use App\Dto\View\SheetFormWrapperView;
 use App\Dto\View\SheetTabsView;
+use App\Dto\View\TabMediaView;
 use App\Dto\View\TabView;
 use App\Entity\Product;
-use App\Mapper\Product\MediaMapper;
+use App\Mapper\MediaMapper;
 
 /**
  * @implements FormComponentProviderInterface<Product>
@@ -42,11 +43,14 @@ class ProductUpdateProvider implements FormComponentProviderInterface
                     view: new MainView(),
                 ),
                 new TabView(
-                    title: 'Média',
+                    title: 'Médias',
                     index: 2,
                     isActive: 2 === $currentTab,
                     icon: 'lucide:image',
-                    view: $this->mediaMapper->mapToView($data),
+                    view: new TabMediaView(
+                        tabId: 'conten-widget-media',
+                        uploadFile:$this->mediaMapper->mapToView($data, 'Image de présentation'),
+                    )
                 ),
                 new TabView(
                     title: 'Tailles',

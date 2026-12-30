@@ -12,6 +12,8 @@ trait UserListDataTrait
     private function getQueryBuilder(UserFilter $filter): QueryBuilder
     {
         $qb = $this->memberRepository->getMemberQuery();
+        
+        $this->memberRepository->filterLicenceYearly($qb);
 
         if ($filter->member) {
             $this->memberRepository->filterMember($qb, $filter->member->getId());

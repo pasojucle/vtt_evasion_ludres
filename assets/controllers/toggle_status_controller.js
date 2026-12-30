@@ -24,31 +24,21 @@ export default class extends Controller {
 
         const data = new FormData();
         data.append("csrfToken", this.tokenValue);
-                    console.log("data", data)
-
 
         try {
             const response = await fetch(this.urlValue, {
                 method: 'POST',
                 body: data,
+                headers: {
+                    Accept: 'text/vnd.turbo-stream.html',
+                },
             });
 
             if (!response.ok) {
                 throw new Error('Something went wrong.');  
             }
-            const htmlResult = await response.text();
-
-            console.log("htmlResult", htmlResult)
-            console.log("frame", this.hasStatusTarget)
-            if (this.hasStatusTarget) {
-                console.log("frame", this.statusTarget)
-                this.statusTarget.outerHTML = htmlResult;;
-            }
-            const flashFrame = document.getElementById('turbo_flash_messages');
-            if (flashFrame) {
-                flashFrame.src = '/admin/flashes';
-                flashFrame.reload();
-            }
+            const streamHtml = await response.text();
+            Turbo.renderStreamMessage(streamHtml);
         } catch (error) {
             this.inputTarget.checked = !this.inputTarget.checked;
             this.inputTarget.disabled = false;

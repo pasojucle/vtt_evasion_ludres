@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace App\Dto\View\Slideshow;
 
 use App\Core\Contract\View\TurboStreamViewInterface;
+use App\Dto\View\ImageView;
 use App\Dto\View\LinkView;
-use App\Dto\View\Slideshow\SlideshowImageView;
 use App\Dto\View\WidgetView;
 
 class SlideshowUpdateView implements TurboStreamViewInterface
 {
     /**
      * @param WidgetView[] $widgets
-     * @param SlideshowImageView[] $images
+     * @param ImageView[] $images
      */
     public function __construct(
         public string $id,

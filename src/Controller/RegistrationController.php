@@ -130,7 +130,7 @@ class RegistrationController extends AbstractController
             'form' => (null !== $form) ? $form->createView() : null,
             'maxStep' => $request->getSession()->get('registrationMaxStep'),
             'all_membership_fee' => $membershipFeeRepository->findAll(),
-            'membership_fee_content' => $this->contentRepository->findOneByRoute('registration_membership_fee')?->getContent(),
+            'membership_fee_content' => $this->contentRepository->findOneByRoute('registration_membership_fee')?->getArticles(),
             'media' => DisplayModeEnum::SCREEN,
         ]);
     }

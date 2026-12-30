@@ -9,6 +9,7 @@ use App\Core\Handler\ActionFormHandler;
 use App\Core\Handler\ListPaginatedHandler;
 use App\Entity\Notification;
 use App\Form\Admin\NotificationType;
+use App\State\DisableableToggleProvider;
 use App\State\Notification\Processor\NotificationToggleProcessor;
 use App\State\Notification\Processor\NotificationUpdateProcessor;
 use App\State\Notification\Provider\NotificationAdminListProvider;
@@ -75,7 +76,7 @@ class NotificationController extends AbstractController
     #[IsGranted('MODAL_WINDOW_EDIT', 'notification')]
     public function toggle(
         Request $request,
-        NotificationToggleProvider $provider,
+        DisableableToggleProvider $provider,
         NotificationToggleProcessor $processor,
         Notification $notification,
         ActionDirectHandler $handler,

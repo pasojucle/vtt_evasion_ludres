@@ -26,7 +26,7 @@ enum ContentMediaType: string implements TranslatableInterface
         return match ($this) {
             self::BACKGROUND => 'lucide:fullscreen',
             self::CARROUSEL => 'lucide:image-play',
-            self::VIDEO => 'image-play',
+            self::YOUTUBE_EMBED => 'lucide:image-play',
             default => 'lucide:square-off'
         };
     }

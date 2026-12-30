@@ -1,0 +1,17 @@
+<turbo-stream action="append" target="load-more-items-{{ view.id }}">
+    <template>
+        {% for item in view.items %}
+            {% include item.template with {(item.name): item, sortable_url: null} %}
+        {% endfor %}
+    </template>
+</turbo-stream>
+
+<turbo-stream action="replace" target="load-more-action-{{ view.id }}">
+    <template>
+        <div id="load-more-action-{{ view.id }}" class="mt-4 text-center">
+            {% if view.loadMoreAction %}
+                {% include view.loadMoreAction.template with {(view.loadMoreAction.name): view.loadMoreAction} %}
+            {% endif %}
+        </div>
+    </template>
+</turbo-stream>

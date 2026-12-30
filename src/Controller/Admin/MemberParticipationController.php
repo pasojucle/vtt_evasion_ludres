@@ -20,7 +20,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[Route('/admin/member/participation', name: 'admin_member_participation')]
 class MemberParticipationController extends AbstractController
 {
-    #[Route('/list/{member}', name: '_list', methods: ['GET'])]
+    #[Route('/list/{member}', name: '_list', requirements:['member' => '\d+'], methods: ['GET'])]
     #[IsGranted('USER_EDIT', 'member')]
     public function show(
         Request $request,

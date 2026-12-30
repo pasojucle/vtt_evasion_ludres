@@ -8,10 +8,9 @@ use App\Core\Contract\Provider\TurboStreamProviderInterface;
 use App\Core\Dto\FlashMessage;
 use App\Core\Dto\HandlerContext;
 use App\Dto\View\FlashesView;
-use App\Dto\View\ListItemUpdateView;
+use App\Dto\View\ListItemUpdateStatusView;
 use App\Entity\Product;
-use App\Mapper\Product\ProductMapper;
-use App\Service\UrlContextService;
+use App\Mapper\Product\ProductStatusMapper;
 
 /**
  * @implements TurboStreamProviderInterface<Product>
@@ -19,17 +18,15 @@ use App\Service\UrlContextService;
 class ProductToggleProvider implements TurboStreamProviderInterface
 {
     public function __construct(
-        private ProductMapper $ProductMapper,
-        private UrlContextService $urlContextService,
+        private ProductStatusMapper $productStatusMapper,
     ) {
     }
 
-    public function getStreamView(object $data, ?FlashMessage $flashMessage = null, ?HandlerContext $context = null): ListItemUpdateView
+    public function getStreamView(object $data, ?FlashMessage $flashMessage = null, ?HandlerContext $context = null): ListItemUpdateStatusView
     {
-        return new ListItemUpdateView(
-            item: $this->ProductMapper->mapToView(
+        return new ListItemUpdateStatusView(
+            status: $this->productStatusMapper->mapToView(
                 $data,
-                $this->urlContextService->decodeUrl($context->encodedFallback),
             ),
             flashesView: ($flashMessage) ? FlashesView::create($flashMessage->type, $flashMessage->messageKey) : null,
         );

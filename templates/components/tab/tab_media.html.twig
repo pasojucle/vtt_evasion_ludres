@@ -1,0 +1,6 @@
+<div 
+    data-id="{{ content.tabId}}" 
+    class="grid grid-cols-1 gap-4 2xl:gap-10"
+>
+    {% include content.uploadFile.template with {(content.uploadFile.name): content.uploadFile} %}
+</div>

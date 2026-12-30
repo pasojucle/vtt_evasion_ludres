@@ -34,7 +34,7 @@ final class Version20261220164126 extends AbstractMigration
 
         $this->connection->executeQuery('INSERT INTO content_tmp_background (content_tmp_id, background_id) SELECT c.route, cb.background_id FROM content_background as cb INNER JOIN content as c ON c.id = cb.content_id WHERE c.id = cb.content_id');
 
-        $this->connection->executeQuery('INSERT INTO content_article (content_id, title, text) SELECT route, title, content FROM content  WHERE content !=\'\''); 
+        $this->connection->executeQuery('INSERT INTO content_article (content_id, title, text) SELECT route, title, content FROM content  WHERE content !=\'\' AND parent_id IS NULL'); 
 
         $this->connection->executeQuery('INSERT INTO content_widget (content_id, disabled_by_id, title, text, type, start_at, end_at, filename, url, button_label, order_by, disabled_at)
           SELECT route, disabled_by_id, title, COALESCE(content, \'\'), \'flash\', start_at, end_at, filename, url, button_label, order_by, disabled_at FROM content WHERE kind =\'home-flash\''); 

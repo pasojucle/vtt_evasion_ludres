@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\State\Content\Provider;
 
 use App\Core\Contract\Filter\FilterConfigInterface;
+use App\Core\Contract\Provider\FilterInitializerInterface;
 use App\Core\Contract\Provider\ListProviderInterface;
 use App\Core\Dto\HandlerContext;
 use App\Core\Filter\FilterHydratorTrait;
@@ -16,7 +17,7 @@ use App\Repository\ContentRepository;
 use App\Service\PaginatorService;
 use Doctrine\ORM\QueryBuilder;
 
-class ContentListProvider implements ListProviderInterface
+class ContentListProvider implements ListProviderInterface, FilterInitializerInterface
 {
     use FilterHydratorTrait;
 
@@ -46,6 +47,13 @@ class ContentListProvider implements ListProviderInterface
         );
     }
 
+    /**
+     * @param ContentFilter $filter
+     */
+    public function initializeFilters(AbstractFilter $filter, ?HandlerContext $context): void
+    {
+        $filter->setDefaultOrder('ASC');
+    }
 
     private function getQueryBuilder(ContentFilter $filter): QueryBuilder
     {

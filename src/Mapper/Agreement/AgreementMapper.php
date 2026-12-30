@@ -14,14 +14,13 @@ use App\Dto\View\LinkView;
 use App\Dto\View\ListItemView;
 use App\Dto\View\ToggleStatusView;
 use App\Entity\Agreement;
-use App\Entity\Enum\AgreementKindEnum;
 use App\Entity\Enum\LicenceCategoryEnum;
 use App\Entity\Enum\LicenceMembershipEnum;
+use App\Mapper\DisableableStatusMapper;
 use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class AgreementMapper
 {
@@ -30,7 +29,7 @@ class AgreementMapper
         private UrlGeneratorInterface $urlGenerator,
         private CsrfTokenService $csrfTokenService,
         private CsrfTokenManagerInterface $csrfTokenManager,
-        private TranslatorInterface $translator,
+        private DisableableStatusMapper $disableableStatusMapper,
     ) {
     }
 
@@ -48,7 +47,7 @@ class AgreementMapper
                 new LabelView($agreement->getTitle()),
             ],
             indicators: $this->indicators($agreement),
-            status: $this->getStatus($agreement, $tokenId),
+            status: $this->disableableStatusMapper->mapToView($agreement),
             dropdown: $this->dropDown($agreement, $targetUrl),
             action: $this->action($agreement, $tokenValue),
             gridTemplateRow: 'grid-cols-[20px_1fr_50px]',
@@ -56,6 +55,7 @@ class AgreementMapper
             gridTemplateBadges: 'grid-cols-[1fr_70px]',
         );
     }
+
     private function dropDown(Agreement $agreement, string $targetUrl): DropdownView
     {
         return  new DropdownView(
@@ -73,17 +73,6 @@ class AgreementMapper
             ]
         );
     }
-
-    private function getStatus(Agreement $agreement, string $tokenId): BadgeView
-    {
-        $status = $agreement->getStatus();
-        return new BadgeView(
-            value: $status->trans($this->translator),
-            variant: $status->variant(),
-            toggleStatusId:$tokenId,
-        );
-    }
-
 
     private function indicators(Agreement $agreement): array
     {

@@ -13,6 +13,7 @@ use App\Dto\View\ListItemUrlView;
 use App\Dto\View\ListItemView;
 use App\Dto\View\ToggleStatusView;
 use App\Entity\Survey;
+use App\Mapper\DisableableStatusMapper;
 use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -24,7 +25,7 @@ class SurveyMapper
         private UrlGeneratorInterface $urlGenerator,
         private UrlContextService $urlContextService,
         private SurveyAdminDropdownMapper $surveyAdminDropdownMapper,
-        private SurveyStatusMapper $surveyStatusMapper,
+        private DisableableStatusMapper $disableableStatusMapper,
         private CsrfTokenService $csrfTokenService,
         private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
@@ -42,7 +43,7 @@ class SurveyMapper
                 new LabelView($entity->getTitle()),
             ],
             indicators: $this->getIndicators($entity),
-            status: $this->surveyStatusMapper->mapToView($entity, $tokenId),
+            status: $this->disableableStatusMapper->mapToView($entity),
             action: $this->getAction($entity, $tokenValue),
             counter: new BadgeView(
                 (string) $entity->getRespondents()->count(),

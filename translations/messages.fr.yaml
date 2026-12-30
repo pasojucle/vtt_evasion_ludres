@@ -195,7 +195,13 @@ content:
     background-only: Images de fond
     carrousel-and-text: Diaporama
     video-and-text: Intégration d'une vidéo youtube
-
+  widget:
+    type:
+      text: contenu
+      flash: message flash
+    title:
+      text: contenus
+      flash: messages flash
 order:
   filter: 
     in_progress: En cours

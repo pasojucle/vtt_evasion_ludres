@@ -23,6 +23,11 @@ class SlideshowImage implements UploadableInterface
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
+    public function __toString(): string
+    {
+        return $this->filename;
+    }
+
     public function getId(): ?int
     {
         return $this->id;

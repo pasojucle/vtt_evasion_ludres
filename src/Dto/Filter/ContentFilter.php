@@ -15,4 +15,9 @@ class ContentFilter extends AbstractFilter
         public ?int $itemsPerPage = null,
     ) {
     }
+
+    public function setDefaultOrder(string $direction): void
+    {
+        $this->sort = $direction;
+    }
 }

@@ -18,6 +18,7 @@ use App\Entity\Product;
 use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class ProductMapper
 {
@@ -25,6 +26,7 @@ class ProductMapper
         private UrlGeneratorInterface $urlGenerator,
         private UrlContextService $urlContextService,
         private CsrfTokenService $csrfTokenService,
+        private CsrfTokenManagerInterface $csrfTokenManager,
         private ProductStatusMapper $productStatusMapper,
     ) {
     }
@@ -32,6 +34,8 @@ class ProductMapper
     public function mapToView(Product $product, string $targetUrl): ListItemView
     {
         $tokenId = $this->csrfTokenService->getTokenId($product);
+        $tokenValue = $this->csrfTokenManager->getToken($tokenId)->getValue();
+
         return  new ListItemView(
             id: (string) $product->getId(),
             prefix: 'product-item',
@@ -39,10 +43,10 @@ class ProductMapper
                 new LabelView($product->getName()),
             ],
             indicators: $product->getSizes()->map(fn ($size) => new BadgeView($size->getName()))->toArray(),
-            status: $this->productStatusMapper->mapToView($product, $tokenId),
+            status: $this->productStatusMapper->mapToView($product),
             dropdown: $this->getDropdown($product, $targetUrl),
             isDeleted: $product->isDeleted(),
-            action: $this->getAction($product, $tokenId),
+            action: $this->getAction($product, $tokenValue),
             url: new ListItemUrlView(
                 path: $this->urlContextService->generateUrl(
                     "admin_product",

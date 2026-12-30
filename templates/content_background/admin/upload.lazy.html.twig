@@ -1,0 +1,24 @@
+<turbo-stream action="update" target="{{ view.id }}">
+    <template>
+        <div class="px-4 bg-slate-300 flex items-center h-8">
+            <div class="text-xs font-semibold uppercase text-white flex gap-2">
+                <h2>{{ view.title}} - {{ view.counter }}</h2>
+            </div>
+        </div>
+        <div>
+            {% if view.items|length == 0 %}
+                <div 
+                    class="border border-border rounded-sm p-4"
+                    data-collection-target="empty"
+                >
+                    {% include "components/_empty.html.twig" with {message: view.empty.message, icon: view.empty.icon} %}
+                </div>
+            {% endif %}
+            <div accesskey=""class="grid grid-cols-2 gap-4 p-4 transition sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 2xl:p-6">
+                {% for item in view.items %}
+                    {% include item.template with {(item.name): item} %}
+                {% endfor %}
+            </div>
+        </div>
+    </template>
+</turbo-stream>

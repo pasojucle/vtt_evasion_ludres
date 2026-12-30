@@ -8,8 +8,8 @@ use App\Dto\Enum\ColorVariant;
 use App\Dto\Enum\DropdownVariant;
 use App\Dto\View\DropdownView;
 use App\Dto\View\HtmlAttributeView;
+use App\Dto\View\ImageView;
 use App\Dto\View\LinkView;
-use App\Dto\View\Slideshow\SlideshowImageView;
 use App\Entity\SlideshowImage;
 use App\Service\UrlContextService;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -22,13 +22,12 @@ class SlideshowImageMapper
     ) {
     }
 
-
     public function mapToView(
         SlideshowImage $image,
         string $location,
         string $targetUrl,
-    ): SlideshowImageView {
-        return new SlideshowImageView(
+    ): ImageView {
+        return new ImageView(
             path:$this->urlGenerator->generate('get_data_file', [
                 'directory' => $location,
                 'filename' => $image->getFilename(),

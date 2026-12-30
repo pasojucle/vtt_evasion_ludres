@@ -12,8 +12,8 @@ use Doctrine\Migrations\AbstractMigration;
  */
 final class Version20261221151723 extends AbstractMigration
 {
-        private const array ROUTES = [
-        'home' => 'Page d\'accueil',
+    private const array ROUTES = [
+        'home' => 'Accueil',
         'splash' => 'Page de lancement',
         'registration_detail' => 'Inscription',
         'club' => 'Le club',

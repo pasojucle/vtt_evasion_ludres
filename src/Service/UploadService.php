@@ -57,7 +57,7 @@ class UploadService
             $safeFilename = $this->slugger->slug($originalFilename);
             $newFilename = sprintf('%s-%s.%s', $safeFilename, uniqid(), $extension ?? $this->getExtention($pictureFile));
 
-            $directory = $this->resolver->getDirectoryPath($media);
+            $directory = $this->resolver->resolve($media)->getDirectoryPath();
             $this->fileService->mkdirIfNotExists($directory);
 
             try {

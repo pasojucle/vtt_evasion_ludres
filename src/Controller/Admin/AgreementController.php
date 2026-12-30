@@ -17,6 +17,7 @@ use App\State\Agreement\Processor\AgreementUpdateProcessor;
 use App\State\Agreement\Provider\AgreementListProvider;
 use App\State\Agreement\Provider\AgreementToggleProvider;
 use App\State\Agreement\Provider\AgreementUpdateProvider;
+use App\State\DisableableToggleProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -90,9 +91,9 @@ class AgreementController extends AbstractController
 
     #[Route('/admin/toggle/agreement/{agreement}', name: 'toggle', requirements:['agreement' => '\w+'], methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function adminAgreementToggle(
+    public function toggle(
         Request $request,
-        AgreementToggleProvider $provider,
+        DisableableToggleProvider $provider,
         AgreementToggleProcessor $processor,
         Agreement $agreement,
         ActionDirectHandler $handler,

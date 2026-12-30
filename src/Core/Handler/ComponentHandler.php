@@ -34,7 +34,7 @@ readonly class ComponentHandler
     private function renderView(ComponentViewInterface $view): string
     {
         return $this->twig->render($view->getTemplate(), [
-            'view' => $view
+            $view->getName() => $view
         ]);
     }
 }

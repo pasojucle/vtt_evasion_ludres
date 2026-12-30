@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Core\Handler;
 
+use App\Core\Contract\Provider\FilterInitializerInterface;
 use App\Core\Contract\Provider\ListLoadMoreProviderInterface;
 use App\Core\Contract\View\ComponentFormViewInterface;
 use App\Core\Dto\HandlerContext;
@@ -36,6 +37,9 @@ class ActionStreamFilterHandler
         }
         $dataClass = $filterConfig->getDataClass();
         $filter = $provider->getHydratedDto($context->queryParams, $dataClass);
+        if ($provider instanceof FilterInitializerInterface) {
+            $provider->initializeFilters($filter, $context);
+        }
 
         $form = $this->formFactory->create(FilterAdvancedType::class, $filter, [
             'action' => $request->getPathInfo(),
@@ -44,6 +48,7 @@ class ActionStreamFilterHandler
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $streamView = $provider->getStreamView($filter, null, $context);
+
             return new Response(
                 $this->twig->render(
                     $streamView->getStreamTemplate(),

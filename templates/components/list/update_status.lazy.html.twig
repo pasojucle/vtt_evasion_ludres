@@ -1,0 +1,13 @@
+<turbo-stream action="update" target="{{ view.status.toggleStatusId }}">
+    <template>
+        {% include view.status.template with {(view.status.name): view.status} %}
+    </template>
+</turbo-stream>
+
+{% if view.flashesView %}
+    <turbo-stream action="replace" target="turbo_flash_messages">
+        <template>
+            {% include 'components/_flashes_frame.html.twig' with {flashes: view.flashesView.flashes} %}
+        </template>
+</turbo-stream>
+{% endif %}

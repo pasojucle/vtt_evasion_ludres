@@ -8,7 +8,6 @@ use App\Dto\Enum\ColorVariant;
 use App\Dto\Enum\Size;
 use App\Dto\View\BadgeView;
 use App\Dto\View\DropdownView;
-use App\Dto\View\HtmlAttributeView;
 use App\Dto\View\LabelView;
 use App\Dto\View\LinkView;
 use App\Dto\View\ListItemView;
@@ -52,13 +51,9 @@ class ContentMapper
             menuItems: [
                 new LinkView(
                     label: 'Modifier',
-                    url: $this->urlContextService->generateUrl('admin_home_content_edit', ['content' => $content->getId()], $targetUrl),
+                    url: $this->urlContextService->generateUrl('admin_content_edit', ['content' => $content->getId()], $targetUrl),
                     icon: 'lucide:pencil',
                     variant: ColorVariant::DROPDOWN,
-                    htmlAttributes: [
-                        new HtmlAttributeView('data-turbo-frame', LinkView::SHEET_CONTENT),
-                        new HtmlAttributeView('data-action', 'click->dropdown#close'),
-                    ],
                 ),
             ]
         );

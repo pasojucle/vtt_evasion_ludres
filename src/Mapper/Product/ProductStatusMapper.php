@@ -16,21 +16,21 @@ class ProductStatusMapper
     ) {
     }
 
-    public function mapToView(Product $entity, string $toggleStatusId): BadgeView
+    public function mapToView(Product $entity): BadgeView
     {
         if ($entity->isDeleted()) {
             return new BadgeView(
                 value :'Supprimée',
                 variant: ColorVariant::DESTRUCTIVE,
-                toggleStatusId: $toggleStatusId,
+                toggleStatusId: $entity->getDisableableId(),
             );
         }
 
-        $status = $entity->getStatus();
+        $status = $entity->getDisableableStatus();
         return new BadgeView(
             value: $status->trans($this->translator),
             variant: $status->variant(),
-            toggleStatusId:$toggleStatusId,
+            toggleStatusId: $entity->getDisableableId(),
         );
     }
 }

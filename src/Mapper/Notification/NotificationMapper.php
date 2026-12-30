@@ -13,6 +13,7 @@ use App\Dto\View\LinkView;
 use App\Dto\View\ListItemView;
 use App\Dto\View\ToggleStatusView;
 use App\Entity\Notification;
+use App\Mapper\DisableableStatusMapper;
 use App\Mapper\Notification\NotificationStatusMapper;
 use App\Service\CsrfTokenService;
 use App\Service\UrlContextService;
@@ -24,7 +25,7 @@ class NotificationMapper
     public function __construct(
         private UrlGeneratorInterface $urlGenerator,
         private UrlContextService $urlContextService,
-        private NotificationStatusMapper $notificationStatusMapper,
+        private DisableableStatusMapper $disableableStatusMapper,
         private CsrfTokenService $csrfTokenService,
         private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
@@ -42,7 +43,7 @@ class NotificationMapper
                 new LabelView($notification->getTitle()),
                 new LabelView(sprintf('Du %s au %s', $notification->getStartAt()->format('d/m/y'), $notification->getEndAt()->format('d/m/y'))),
             ],
-            status: $this->notificationStatusMapper->mapToView($notification, $tokenId),
+            status: $this->disableableStatusMapper->mapToView($notification),
             dropdown: $this->getDropdown($notification, $targetUrl),
             action: $this->getAction($notification, $tokenValue),
             gridTemplateRow: 'grid-cols-[1fr_50px]',

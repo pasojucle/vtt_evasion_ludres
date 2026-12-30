@@ -57,6 +57,12 @@ class Content
         $this->backgrounds = new ArrayCollection();
         $this->widgets = new ArrayCollection();
     }
+
+    public function __tostring(): string
+    {
+        return $this->title;
+    }
+
     public function getId(): ?string
     {
         return $this->id;

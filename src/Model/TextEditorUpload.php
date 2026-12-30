@@ -13,6 +13,11 @@ class TextEditorUpload implements UploadableInterface
     ) {
     }
 
+    public function __toString(): string
+    {
+        return $this->filename;
+    }
+
     public function getFilename(): ?string
     {
         return $this->filename;

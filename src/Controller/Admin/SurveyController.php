@@ -12,6 +12,7 @@ use App\Dto\Payload\SurveyToggleDto;
 use App\Entity\History;
 use App\Entity\Survey;
 use App\Form\Admin\SurveyType;
+use App\State\DisableableToggleProvider;
 use App\State\Survey\Processor\SurveyDeleteProcessor;
 use App\State\Survey\Processor\SurveyToggleProcessor;
 use App\State\Survey\Processor\SurveyUpdateProcessor;
@@ -149,7 +150,7 @@ class SurveyController extends AbstractController
     #[IsGranted('SURVEY_EDIT', subject: 'survey')]
     public function adminProduitDisbaled(
         Request $request,
-        SurveyToggleProvider $provider,
+        DisableableToggleProvider $provider,
         SurveyToggleProcessor $processor,
         Survey $survey,
         ActionDirectHandler $handler,

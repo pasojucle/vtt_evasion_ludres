@@ -21,6 +21,11 @@ class SecondHandImage implements UploadableInterface
     #[ORM\JoinColumn(nullable: false)]
     private ?SecondHand $secondHand = null;
 
+    public function __toString(): string
+    {
+        return $this->filename;
+    }
+
     public function getId(): ?int
     {
         return $this->id;

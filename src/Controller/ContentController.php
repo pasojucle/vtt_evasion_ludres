@@ -58,7 +58,6 @@ class ContentController extends AbstractController
         $linksFooter = $linkRepository->findByPosition(Link::POSITION_HOME_FOOTER);
         $bikeRides = $bikeRideRepository->findEnableView();
         $homeContent = $homeContents[0]->getContent();
-        dump($homeContents);
 
         return $this->render('content/home.html.twig', [
             'backgrounds' => $homeContent->getBackgrounds(),

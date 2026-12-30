@@ -22,7 +22,7 @@ class IdentityMapper
     {
         $identity = $entity->getIdentity();
 
-        [$phones, $emergencyContact] = ($entity instanceof Member)
+        [$gardians, $emergencyContact] = ($entity instanceof Member)
             ? [
                 $entity->getMemberGardians()->map(fn ($gardian) => $this->gardianReadMapper->mapToView($gardian)),
                 $entity->getEmergencyContact()?->getId(),
@@ -33,7 +33,7 @@ class IdentityMapper
             identityId: $identity->getId(),
             passportPhoto: $this->passportPhotoMapper->mapToView($identity->getFilename()),
             fullName: $identity->getFullName(),
-            gardians: $phones,
+            gardians: $gardians,
             emergencyContactId: $emergencyContact,
         );
     }

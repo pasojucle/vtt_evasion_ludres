@@ -132,14 +132,14 @@ final class AdvancedFilterFlields
         );
     }
 
-    public static function createDateField(string $name, string $label, ?RangeChip $rangeChip): FilterFieldConfig
+    public static function createDateField(string $name, string $label, ?RangeChip $rangeChip, bool $required = false): FilterFieldConfig
     {
         return new FilterFieldConfig(
             name: $name,
             type: DateType::class,
             options: [
                 'label' => $label,
-                'required' => true,
+                'required' => $required,
                 'row_attr' => ['class' => 'not-last:border-border not-last:border-b not-last:pb-4'],
             ],
             rangeChip: $rangeChip,

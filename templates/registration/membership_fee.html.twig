@@ -1,4 +1,6 @@
-<p>{{ membership_fee_content|raw }}</p>
+{% for content in membership_fee_content %}
+    <p>{{ content|raw }}</p>
+{% endfor %}
 <br>
 <table class="table-border">
     <thead>

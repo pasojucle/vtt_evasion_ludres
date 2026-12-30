@@ -63,8 +63,8 @@ class ParticipationFilterConfig implements FilterConfigInterface
     {
         $period = AdvancedFilterFlields::createPeriodRangeChip();
         return [
-            AdvancedFilterFlields::createDateField('startAt', 'Date de début', $period),
-            AdvancedFilterFlields::createDateField('endAt', 'Date de fin', $period),
+            AdvancedFilterFlields::createDateField('startAt', 'Date de début', $period, true),
+            AdvancedFilterFlields::createDateField('endAt', 'Date de fin', $period, true),
             AdvancedFilterFlields::createLevelsField($this->levelChoiceProvider),
             new FilterFieldConfig(
                 name: 'practice',

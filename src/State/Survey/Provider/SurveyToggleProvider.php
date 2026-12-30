@@ -8,10 +8,9 @@ use App\Core\Contract\Provider\TurboStreamProviderInterface;
 use App\Core\Dto\FlashMessage;
 use App\Core\Dto\HandlerContext;
 use App\Dto\View\FlashesView;
-use App\Dto\View\ListItemUpdateView;
+use App\Dto\View\ListItemUpdateStatusView;
 use App\Entity\Survey;
-use App\Mapper\Survey\SurveyMapper;
-use App\Service\UrlContextService;
+use App\Mapper\DisableableStatusMapper;
 
 /**
  * @implements TurboStreamProviderInterface<Survey>
@@ -19,17 +18,15 @@ use App\Service\UrlContextService;
 class SurveyToggleProvider implements TurboStreamProviderInterface
 {
     public function __construct(
-        private SurveyMapper $SurveyMapper,
-        private UrlContextService $urlContextService,
+        private DisableableStatusMapper $disableableStatusMapper,
     ) {
     }
 
-    public function getStreamView(object $data, ?FlashMessage $flashMessage = null, ?HandlerContext $context = null): ListItemUpdateView
+    public function getStreamView(object $data, ?FlashMessage $flashMessage = null, ?HandlerContext $context = null): ListItemUpdateStatusView
     {
-        return new ListItemUpdateView(
-            item: $this->SurveyMapper->mapToView(
+        return new ListItemUpdateStatusView(
+            status: $this->disableableStatusMapper->mapToView(
                 $data,
-                $this->urlContextService->decodeUrl($context->encodedFallback),
             ),
             flashesView: ($flashMessage) ? FlashesView::create($flashMessage->type, $flashMessage->messageKey) : null,
         );

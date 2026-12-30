@@ -35,6 +35,11 @@ class Background implements UploadableInterface
     {
         $this->contents = new ArrayCollection();
     }
+    
+    public function __toString(): string
+    {
+        return $this->filename;
+    }
 
     public function getId(): ?int
     {

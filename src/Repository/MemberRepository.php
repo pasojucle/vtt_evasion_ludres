@@ -929,6 +929,15 @@ class MemberRepository extends ServiceEntityRepository implements PasswordUpgrad
             ->setParameter('season', $season);
     }
     
+    public function filterLicenceYearly(QueryBuilder $qb): void
+    {
+        $qb
+            ->andWhere(
+                $qb->expr()->like('li.state', ':yearly')
+            )
+            ->setParameter('yearly', 'yearly%');
+    }
+    
     public function filterMember(QueryBuilder $qb, int $id): void
     {
         $qb

@@ -8,16 +8,22 @@ use App\Dto\ContentDto;
 use App\Dto\ContentsDto;
 use App\Entity\Content;
 use App\Entity\ContentWidget;
+use App\Service\FileLocation\ContentWindgetFileLocation;
+use App\Service\FileService;
 use App\Service\ProjectDirService;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use setasign\Fpdi\Fpdi;
 use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class ContentDtoTransformer
 {
     public function __construct(
         private ProjectDirService $projectDirService,
+        private UrlGeneratorInterface $urlGenerator,
+        private ContentWindgetFileLocation $location,
+        private FileService $fileService,
     ) {
     }
 
@@ -70,9 +76,18 @@ class ContentDtoTransformer
         return $contents;
     }
 
-    private function getPath(?string $fileName): ?string
+    private function getPath(?string $filename): ?string
     {
-        return ($fileName) ? $this->projectDirService->dir('', 'uploads', $fileName) : null;
+        if (null == $filename) {
+            return null;
+        }
+
+        $directoy = $this->location->getBaseDirectoryName();
+
+        return $this->urlGenerator->generate('get_data_file', [
+                'directory' => $directoy,
+                'filename' => $filename,
+            ]);
     }
 
     private function getFileTag(?string $fileName): ?string
@@ -80,7 +95,8 @@ class ContentDtoTransformer
         if (!$fileName) {
             return null;
         }
-        $path = $this->projectDirService->path('uploads_directory_path', $fileName);
+
+        $path = $this->fileService->join($this->location->getBaseDirectoryPath(), $fileName);
         if (file_exists($path)) {
             $file = new File($path);
 

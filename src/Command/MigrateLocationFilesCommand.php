@@ -7,6 +7,7 @@ namespace App\Command;
 use App\Entity\Background;
 use App\Entity\BikeRide;
 use App\Entity\Content;
+use App\Entity\ContentWidget;
 use App\Entity\Identity;
 use App\Entity\Interface\UploadableInterface;
 use App\Entity\Product;
@@ -50,7 +51,7 @@ class MigrateLocationFilesCommand extends Command
             ['name' => 'boutique', 'oldDir' => ['uploads', 'products'], 'newDir' => 'product', 'entityClass' => Product::class],
             ['name' => 'image de fond', 'oldDir' => ['images', 'background'], 'newDir' => 'background', 'entityClass' => Background::class],
             ['name' => 'bikeRide', 'oldDir' => ['uploads'], 'newDir' => 'bike-ride', 'entityClass' => BikeRide::class],
-            ['name' => 'contenu', 'oldDir' => ['uploads'], 'newDir' => 'content', 'entityClass' => Content::class],
+            ['name' => 'contenu', 'oldDir' => ['uploads'], 'newDir' => 'content', 'entityClass' => ContentWidget::class],
             ['name' => 'identité', 'oldDir' => ['uploads'], 'newDir' => 'identity', 'entityClass' => Identity::class],
             ['name' => 'étape d\'inscription', 'oldDir' => ['files'], 'newDir' => 'registration_step', 'entityClass' => RegistrationStep::class],
         ];
